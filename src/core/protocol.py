@@ -1,4 +1,5 @@
 """Content-addressed calculation records and source checks."""
+from functools import cache
 import hashlib
 import importlib.metadata
 import json
@@ -11,12 +12,17 @@ ACTIVE_SP = {"xc": "wb97m-v", "basis": "def2-tzvpd", "dispersion": None,
 GEOMETRY = {**ACTIVE_SP, "xc": "r2scan", "basis": "def2-svp", "dispersion": "d4"}
 
 
+SCREEN_GEOMETRY = {**GEOMETRY, "xc": "pbe", "grid_level": 2, "conv_tol": 1e-7,
+                   "only_dfj": True, "auxbasis": "def2-universal-jfit"}
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
 def file_hash(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def geometry_hash(path):
@@ -24,6 +30,12 @@ def geometry_hash(path):
 
 
 def runtime_versions():
+    # Callers can add backend-specific entries without changing the process snapshot.
+    return dict(_runtime_versions())
+
+
+@cache
+def _runtime_versions():
     result = {}
     packages = ("rapforrtfb", "numpy", "ase", "pyscf", "pyscf-dispersion",
                 "gpu4pyscf", "gpu4pyscf-cuda11x", "gpu4pyscf-cuda12x", "gpu4pyscf-cuda13x",
@@ -37,6 +49,7 @@ def runtime_versions():
     return result
 
 
+@cache
 def source_hash():
     root = Path(__file__).parent
     return digest({str(p.relative_to(root)): file_hash(p) for p in sorted(root.rglob("*.py"))})

@@ -74,9 +74,42 @@ def relax_one(calc, atoms, charge, mult, fmax=0.02, steps=300, directory=None):
     if not np.isfinite(forces).all() or not np.isfinite(energy):
         raise RuntimeError("UMA returned nonfinite energy or forces")
     maximum = float(np.linalg.norm(forces, axis=1).max())
-    return atoms, {"energy_eV": energy, "fmax_eV_A": maximum,
+    hessian_file = None
+    if directory and converged and optimizer.nsteps > 1:
+        from ase.units import Bohr, Hartree
+        state = getattr(optimizer, "state", None)
+        matrix = getattr(state, "hessian", None)
+        if matrix is None:
+            matrix = getattr(optimizer, "H", None)
+        if matrix is not None and np.shape(matrix) == (3 * len(atoms), 3 * len(atoms)) and np.isfinite(matrix).all():
+            hessian_file = str((directory / "uma_bfgs_hessian.npy").resolve())
+            np.save(hessian_file, matrix * Bohr**2 / Hartree)
+    return atoms, {"optimizer_hessian": hessian_file, "energy_eV": energy, "fmax_eV_A": maximum,
                    "converged": bool(converged and maximum <= fmax),
                    "steps": optimizer.nsteps, "charge": int(charge), "mult": int(mult)}
+
+
+def force_hessian(xyz, charge, mult, model=DEFAULT_MODEL, step=0.005):
+    """Central differences of UMA forces in Hartree/Bohr^2 for an optimizer seed."""
+    from ase.units import Bohr, Hartree
+    atoms = read(xyz)
+    atoms.info.update(charge=int(charge), spin=int(mult))
+    atoms.calc = load_model(model)
+    center = atoms.positions.copy()
+    dim = center.size
+    matrix = np.empty((dim, dim))
+    for column in range(dim):
+        positions = center.copy()
+        positions.flat[column] += step
+        atoms.set_positions(positions)
+        plus = atoms.get_forces().ravel().copy()
+        positions.flat[column] -= 2 * step
+        atoms.set_positions(positions)
+        minus = atoms.get_forces().ravel()
+        matrix[:, column] = (minus - plus) / (2 * step)
+    if not np.isfinite(matrix).all():
+        raise ValueError("nonfinite UMA force derivatives")
+    return (matrix + matrix.T) * (0.5 * Bohr**2 / Hartree)
 
 
 def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
@@ -104,10 +137,13 @@ def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
                     start = read(work / "checkpoint.xyz") if (work / "checkpoint.xyz").exists() else initial
                     atoms, result = relax_one(calc, start, charge, mult, fmax, steps, work)
                     write_xyz(atoms, work / "opt.xyz")
+                    sources = {str(path): file_hash(path), str((work / "opt.xyz").resolve()): file_hash(work / "opt.xyz")}
+                    if result["optimizer_hessian"]:
+                        sources[result["optimizer_hessian"]] = file_hash(result["optimizer_hessian"])
                     record = write_record(record_file, {
                         **result, "status": "complete" if result["converged"] else "unconverged",
                         "protocol_hash": key, "method": settings,
-                        "sources": {str(path): file_hash(path), str((work / "opt.xyz").resolve()): file_hash(work / "opt.xyz")},
+                        "sources": sources,
                         "geometry": str((work / "opt.xyz").resolve()), "input_conformer": path.name})
                 except Exception as exc:
                     failures.append({"conformer": path.name, "mult": mult, "error": str(exc)})
@@ -120,12 +156,13 @@ def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
         raise RuntimeError(f"No converged UMA conformers: {failures}")
     best = min(selected, key=lambda r: r["energy_eV"])
     write_xyz(read(best["geometry"]), directory / "opt.xyz")
+    sources = {path: digest for item in selected for path, digest in item["sources"].items()}
     return write_record(directory / "result.json", {
         **best, "geometry": str((directory / "opt.xyz").resolve()),
-        "sources": {**best["sources"], str((directory / "opt.xyz").resolve()): file_hash(directory / "opt.xyz")},
+        "sources": {**sources, str((directory / "opt.xyz").resolve()): file_hash(directory / "opt.xyz")},
         "scope": "gas-phase ML preoptimization, not a DFT ground-state decision",
         "sampling_complete": not failures, "failed_attempts": failures,
-        "conformers": [{k: r[k] for k in ("geometry", "mult", "energy_eV", "input_conformer")} for r in selected]})
+        "conformers": [{k: r.get(k) for k in ("geometry", "mult", "energy_eV", "input_conformer", "optimizer_hessian")} for r in selected]})
 
 
 def run_batch(**kwargs):

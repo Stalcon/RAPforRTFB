@@ -92,6 +92,11 @@ fi
 case "$dft_target" in
     cuda)
         "$CONDA" run -n "$ENV_NAME" python -m pip install gpu4pyscf-cuda12x cutensor-cu12
+        tensor_probe='from gpu4pyscf.lib import cutensor; import sys; sys.exit(getattr(cutensor, "contract_engine", None) == "cupy")'
+        if ! "$CONDA" run -n "$ENV_NAME" python -c "$tensor_probe"; then
+            "$CONDA" run -n "$ENV_NAME" python -m pip install 'cupy-cuda12x==13.4.1' 'cutensor-cu12==2.2.0.*'
+            "$CONDA" run -n "$ENV_NAME" python -c "$tensor_probe"
+        fi
         ;;
     rocm)
         if ! "$CONDA" run -n "$ENV_NAME" python -c 'import sys, cupy; sys.exit(not (cupy.cuda.runtime.is_hip and cupy.cuda.runtime.getDeviceCount() > 0))'; then

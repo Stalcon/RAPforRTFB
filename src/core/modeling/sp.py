@@ -28,7 +28,7 @@ def make_mf(atoms, charge, mult, settings=None, *, memory_mb=4000, threads=4, df
     if settings.get("dispersion"):
         mf.disp = settings["dispersion"]
     if settings["density_fit"]:
-        mf = mf.density_fit(only_dfj=settings["only_dfj"])
+        mf = mf.density_fit(auxbasis=settings.get("auxbasis"), only_dfj=settings["only_dfj"])
     mf.grids.level = settings["grid_level"]
     if settings.get("solvent"):
         mf = mf.SMD()
@@ -47,12 +47,29 @@ def electronic_checks(mf):
     actual = float(mf.spin_square()[0])
     error = abs(actual - spin * (spin + 1))
     if not np.isfinite(actual) or error > 0.1:
-        raise RuntimeError(f"spin contamination: |S²-S(S+1)|={error}")
+        raise RuntimeError(f"spin contamination: |S^2-S(S+1)|={error}")
     return {"scf_converged": True, "s2": actual, "spin_error": error,
             "spin_ordering_verified": False}
 
 
-def single_point(xyz, charge, mult, *, settings=None, out=None, memory_mb=4000, threads=4):
+def solve_checked(mf, checkpoint=None):
+    from pyscf.scf import hf, uhf
+    if checkpoint:
+        try:
+            guess = (hf if mf.mol.spin == 0 else uhf).init_guess_by_chkfile(
+                mf.mol, str(checkpoint), project=True)
+            if backend.is_gpu_mean_field(mf):
+                import cupy
+                guess = cupy.asarray(guess)
+            mf.kernel(dm0=guess)
+            return electronic_checks(mf), "projected"
+        except (ValueError, RuntimeError, OSError, KeyError, np.linalg.LinAlgError):
+            pass
+    mf.kernel()
+    return electronic_checks(mf), "default"
+
+
+def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None, memory_mb=4000, threads=4):
     xyz = Path(xyz).resolve()
     settings = {**ACTIVE_SP, **(settings or {})}
     engine = backend.get_sp_backend_name()
@@ -64,8 +81,9 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, memory_mb=4000, 
         import gpu4pyscf
         versions.update(cupy=cupy.__version__, gpu4pyscf=gpu4pyscf.__version__,
                         hip_runtime=cupy.cuda.runtime.runtimeGetVersion())
-    method = {**settings, "engine": engine, "implementation_versions": versions}
-    key = protocol_hash(file_hash(xyz), charge, mult, method)
+    method = {**settings, "engine": engine, "accelerator": "rocm" if dft_module else backend.resolve_dft_backend(),
+              "implementation_versions": versions}
+    key = protocol_hash(file_hash(xyz), charge, mult, {**method, "initial_checkpoint": file_hash(checkpoint) if checkpoint else None})
     if out and Path(out).exists():
         try:
             old = load_record(out)
@@ -79,10 +97,9 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, memory_mb=4000, 
     if out:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         mf.chkfile = str(Path(out).with_suffix(".chk"))
-    mf.kernel()
-    checks = electronic_checks(mf)
+    checks, initial_guess = solve_checked(mf, checkpoint)
     record = {"status": "complete", "quantity": "electronic_energy", "energy_eV": float(mf.e_tot) * HARTREE_EV,
-              "charge": int(charge), "mult": int(mult), "method": method, "qc": checks,
+              "charge": int(charge), "mult": int(mult), "method": method, "initial_guess": initial_guess, "qc": checks,
               "geometry": str(xyz), "protocol_hash": key, "sources": {str(xyz): file_hash(xyz)}}
     if settings.get("solvent"):
         record["e_smd_eV"] = record["energy_eV"]
@@ -104,14 +121,15 @@ def fc_reference(oxidized, reduced):
             "scope": "caller must establish that this exact identity is ferrocene"}
 
 
-def run_batch(**kwargs):
+def run_batch(*, screening=False, **kwargs):
+    dft_root = DFT / "screening" if screening else DFT
     def worker(row, directory, **options):
-        source = DFT / row["id"] / row["state"] / "result.json"
+        source = dft_root / row["id"] / row["state"] / "result.json"
         geometry = load_record(source)
         if geometry.get("optimization_status") != "passed":
             raise ValueError("DFT optimization must pass before the active single point")
         record = single_point(geometry["geometry"], int(row["charge"]), int(geometry["mult"]),
-                              out=directory / "electronic.json", **options)
+                              out=directory / "electronic.json", checkpoint=geometry.get("scf_checkpoint"), **options)
         record.update(identity=row["smiles"], id=row["id"], state=row["state"],
                       sources={**record["sources"], str(source.resolve()): file_hash(source)})
         from collections import Counter
@@ -123,7 +141,7 @@ def run_batch(**kwargs):
             record["thermal_protocol"] = {**record["thermal_protocol"],
                                            "geometry_protocol": geometry["thermal_geometry_family"]}
         return write_record(directory / "result.json", record)
-    return run_rows(worker, SP, **kwargs)
+    return run_rows(worker, SP / "screening" if screening else SP, **kwargs)
 
 
 if __name__ == "__main__":

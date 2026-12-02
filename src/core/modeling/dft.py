@@ -7,8 +7,8 @@ from ase import Atoms
 from ase.io import read
 from core import backend
 from core.paths import DFT, UMA, LIBRARY, HARTREE_EV, write_xyz
-from core.protocol import GEOMETRY, file_hash, protocol_hash, load_record, write_record, runtime_versions
-from .sp import make_mf, electronic_checks
+from core.protocol import GEOMETRY, SCREEN_GEOMETRY, file_hash, protocol_hash, load_record, write_record, runtime_versions
+from .sp import make_mf, electronic_checks, solve_checked
 from .jobs import run_rows
 
 
@@ -114,67 +114,107 @@ def thermal_correction(mf, *, directory, temperature=298.15, pressure=101325.0,
 
 
 def optimize_state(xyz, charge, mult, *, directory, settings=None, thermal=False,
-                   thermal_model="rrho", maxsteps=100, memory_mb=4000, threads=4):
-    from pyscf.geomopt.geometric_solver import kernel
+                   thermal_model="rrho", seed_hessian=None, maxsteps=100, memory_mb=4000, threads=4):
     xyz = Path(xyz).resolve()
-    directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
     chosen = {**GEOMETRY, **(settings or {})}
-    if settings is None and charge < 0:
+    if charge < 0 and "basis" not in (settings or {}):
         chosen["basis"] = "def2-svpd"
     method = {**chosen, "engine": backend.get_dft_backend_name(),
               "accelerator": backend.resolve_dft_backend(), "implementation_versions": runtime_versions()}
-    request = {**method, "maxsteps": maxsteps, "thermal": thermal, "thermal_model": thermal_model}
+    request = {**method, "maxsteps": maxsteps, "seed_hessian": file_hash(seed_hessian) if seed_hessian else None}
     key = protocol_hash(file_hash(xyz), charge, mult, request)
+    directory = Path(directory)
     work = directory / "attempts" / key[:20]
     work.mkdir(parents=True, exist_ok=True)
-    cached = work / "result.json"
-    if cached.exists():
-        old = load_record(cached)
-        if old["status"] == "complete":
-            return write_record(directory / "result.json", old)
+    geometry_file = work / "geometry.json"
+    mf = None
+    if geometry_file.exists():
+        record = load_record(geometry_file)
+    else:
+        record, mf = _optimize_geometry(xyz, charge, mult, chosen, method, key, work,
+                                        maxsteps, memory_mb, threads, seed_hessian)
+        if "basis" not in (settings or {}):
+            record["thermal_geometry_family"]["basis"] = "def2-svpd if anionic; def2-svp otherwise"
+        write_record(geometry_file, record)
+    if thermal:
+        if thermal_model not in ("rrho", "qrrho"):
+            raise ValueError("unknown thermal model")
+        thermal_dir = work / thermal_model
+        cached = thermal_dir / "result.json"
+        if cached.exists():
+            return write_record(directory / "result.json", load_record(cached))
+        if mf is None:
+            mf = make_mf(read(record["geometry"]), charge, mult, chosen, memory_mb=memory_mb, threads=threads)
+            solve_checked(mf, record["scf_checkpoint"])
+            if abs(float(mf.e_tot) - record["energy_eV"] / HARTREE_EV) > 10 * chosen["conv_tol"]:
+                raise RuntimeError("thermal restart changed the electronic energy")
+        record.update(thermal_correction(mf, directory=thermal_dir, model=thermal_model))
+        for path in thermal_dir.glob("*.npy"):
+            record["sources"][str(path.resolve())] = file_hash(path)
+        write_record(cached, record)
+    return write_record(directory / "result.json", record)
+
+
+def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, memory_mb, threads, seed_hessian):
+    from pyscf.geomopt.geometric_solver import kernel
+    from pyscf.scf import chkfile
     restart = work / "checkpoint.xyz"
     atoms = read(restart if restart.exists() else xyz)
     mf = make_mf(atoms, charge, mult, chosen, memory_mb=memory_mb, threads=threads)
     mf.chkfile = str(work / "scf.chk")
     scanner = mf.nuc_grad_method()
     scanner.grid_response = True
+    last = {}
+
     def checkpoint(env):
         write_xyz(_atoms(env["mol"]), restart)
+        last.update(coords=env["mol"].atom_coords().copy(), mf=env["g_scanner"].base,
+                    gradient=np.asarray(backend.host_array(env["gradients"])).copy())
+
+    options = {}
+    if seed_hessian and not restart.exists():
+        options["hess_data"] = np.load(seed_hessian, allow_pickle=False).tolist()
     converged, molecule = kernel(scanner, maxsteps=maxsteps, callback=checkpoint,
-                                 assert_convergence=True, convergence_gmax=4.5e-4)
-    write_xyz(_atoms(molecule), work / "opt.xyz")
-    mf = make_mf(_atoms(molecule), charge, mult, chosen, memory_mb=memory_mb, threads=threads)
-    mf.chkfile = str(work / "optimized.chk")
-    mf.kernel()
-    qc = electronic_checks(mf)
-    gradient = mf.nuc_grad_method()
-    gradient.grid_response = True
-    maximum = float(np.max(np.abs(backend.host_array(gradient.kernel()))))
+                                 assert_convergence=True, convergence_gmax=4.5e-4, **options)
+    geometry = (work / "opt.xyz").resolve()
+    write_xyz(_atoms(molecule), geometry)
+    if last and np.array_equal(last["coords"], molecule.atom_coords()) and last["mf"].converged:
+        mf = last["mf"]
+        qc = electronic_checks(mf)
+        maximum = float(np.max(np.abs(last["gradient"])))
+    else:
+        mf = make_mf(_atoms(molecule), charge, mult, chosen, memory_mb=memory_mb, threads=threads)
+        qc, _ = solve_checked(mf)
+        gradient = mf.nuc_grad_method()
+        gradient.grid_response = True
+        maximum = float(np.max(np.abs(backend.host_array(gradient.kernel()))))
     if not converged or not np.isfinite(maximum) or maximum > 4.5e-4:
         raise RuntimeError(f"geometry optimization failed (max gradient {maximum})")
+    orbitals = work / "optimized.chk"
+    chkfile.dump_scf(mf.mol, str(orbitals), float(mf.e_tot), backend.host_array(mf.mo_energy),
+                     backend.host_array(mf.mo_coeff), backend.host_array(mf.mo_occ), overwrite_mol=True)
     record = {"status": "complete", "optimization_status": "passed", "thermal_status": "not_requested",
               "charge": int(charge), "mult": int(mult), "method": method, "protocol_hash": key,
               "energy_eV": float(mf.e_tot) * HARTREE_EV,
-              "qc": {**qc, "gradient_max_Ha_bohr": maximum},
-              "geometry": str((work / "opt.xyz").resolve()),
-              "sources": {str(xyz): file_hash(xyz), str((work / "opt.xyz").resolve()): file_hash(work / "opt.xyz")}}
+              "qc": {**qc, "gradient_max_Ha_bohr": maximum}, "geometry": str(geometry),
+              "sources": {str(xyz): file_hash(xyz), str(geometry): file_hash(geometry)}}
     if chosen.get("solvent"):
         record["e_smd_eV"] = record["energy_eV"]
-    record["thermal_geometry_family"] = ({**method, "basis": "def2-svpd if anionic; def2-svp otherwise"}
-                                         if settings is None else method)
-    # Save the optimized geometry now so a failed Hessian run leaves it available.
-    write_record(work / "geometry.json", record)
-    if thermal:
-        record.update(thermal_correction(mf, directory=work, model=thermal_model))
-        for path in work.glob("*.npy"):
-            record["sources"][str(path.resolve())] = file_hash(path)
-    write_record(cached, record)
-    return write_record(directory / "result.json", record)
+    record["thermal_geometry_family"] = dict(method)
+    record["scf_checkpoint"] = str(orbitals.resolve())
+    record["sources"][str(orbitals.resolve())] = file_hash(orbitals)
+    return record, mf
 
 
-def run_batch(*, from_library=False, **kwargs):
+def run_batch(*, from_library=False, screening=False, parent_geometry=None, uma_conformers=None, uma_force_hessian=False, first_passing_hessian=False,
+              thermal=False, **kwargs):
+    if first_passing_hessian and not thermal:
+        raise ValueError("first_passing_hessian requires thermal calculations")
+    root = DFT / "screening" if screening else DFT
+
     def worker(row, directory, **options):
+        seeds = {}
+        uma_complete = True
         if from_library:
             paths = sorted((LIBRARY / row["id"] / "conformers").glob("conf_*.xyz"))
             mult = int(row["mult_hint"])
@@ -183,38 +223,97 @@ def run_batch(*, from_library=False, **kwargs):
             if record.get('status') != 'complete':
                 raise ValueError('UMA state did not complete with a valid graph')
             # Use the declared multiplicity until DFT establishes the spin ordering.
+            uma_complete = record.get("sampling_complete", True)
             mult = int(row["mult_hint"])
-            paths = [Path(c["geometry"]) for c in record["conformers"] if c["mult"] == mult]
+            conformers = sorted((c for c in record["conformers"] if c["mult"] == mult),
+                                key=lambda c: c["energy_eV"])
+            if uma_conformers is not None:
+                if uma_conformers < 1:
+                    raise ValueError("positive UMA conformer count required")
+                from core.properties.descriptors import rmsd
+                diverse, positions = [], []
+                for conformer in conformers:
+                    coords = read(conformer["geometry"]).positions
+                    if all(rmsd(coords, other) >= 0.1 for other in positions):
+                        diverse.append(conformer)
+                        positions.append(coords)
+                    if len(diverse) == uma_conformers:
+                        break
+                conformers = diverse
+            paths = [Path(c["geometry"]) for c in conformers]
+            seeds = {Path(c["geometry"]): c.get("optimizer_hessian") for c in conformers}
+            if uma_force_hessian:
+                from .uma import force_hessian
+                for path in paths:
+                    seed = directory / ("uma_hessian_" + protocol_hash(file_hash(path), int(row["charge"]),
+                                        mult, record["method"])[:20] + ".npy")
+                    if not seed.exists():
+                        matrix = force_hessian(path, row["charge"], mult, model=record["method"]["model"])
+                        temporary = seed.with_suffix(".tmp.npy")
+                        np.save(temporary, matrix)
+                        temporary.replace(seed)
+                    seeds[path] = seed
+        if screening:
+            options["settings"] = {k: SCREEN_GEOMETRY[k] for k in ("xc", "grid_level", "conv_tol", "auxbasis", "only_dfj")}
+        if parent_geometry:
+            paths.append(Path(parent_geometry))
+        paths = list({file_hash(path): path for path in paths}.values())
         if not paths:
             raise ValueError("no conformers for declared multiplicity")
-        completed, failures = [], []
+        from core.properties.integrity import assess
+
+        charge = int(row["charge"])
+        attempts = []
+        failures = []
         for index, path in enumerate(paths):
+            attempt = {"directory": directory / "conformers" / f"conf_{index:03}",
+                       "seed_hessian": seeds.get(path), **options}
             try:
-                completed.append(optimize_state(path, int(row["charge"]), mult,
-                                  directory=directory / "conformers" / f"conf_{index:03}", **options))
+                record = optimize_state(path, charge, mult, thermal=thermal and not first_passing_hessian,
+                                        **attempt)
+                integrity = assess(row["smiles"], read(record["geometry"]))
+                if integrity["passed"]:
+                    record["integrity"] = integrity
+                    attempts.append((path, attempt, record))
+                else:
+                    failures.append({"input": record["geometry"], "error": integrity["errors"]})
             except Exception as exc:
                 failures.append({"input": str(path), "error": str(exc)})
-        if not completed:
-            raise RuntimeError(f"all DFT conformers failed: {failures}")
-        from core.properties.integrity import assess
-        checked = []
-        for record in completed:
-            integrity = assess(row["smiles"], read(record["geometry"]))
-            if integrity["passed"]:
-                record["integrity"] = integrity
-                checked.append(record)
-            else:
-                failures.append({"input": record["geometry"], "error": integrity["errors"]})
-        if not checked:
-            raise RuntimeError(f"no DFT geometry preserves the declared graph: {failures}")
-        completed = checked
-        best = min(completed, key=lambda r: r["energy_eV"])
+        if not attempts:
+            raise RuntimeError(f"no conformer passed optimization and graph checks: {failures}")
+
+        thermal_coverage = []
+        if first_passing_hessian:
+            attempts.sort(key=lambda item: item[2]["energy_eV"])
+            best = None
+            for path, options_for_conformer, geometry in attempts:
+                status = "skipped_after_pass"
+                if best is None:
+                    try:
+                        best = optimize_state(path, charge, mult, thermal=True, **options_for_conformer)
+                        best["integrity"] = geometry["integrity"]
+                        status = "passed"
+                    except Exception as exc:
+                        failures.append({"input": geometry["geometry"], "stage": "thermal", "error": str(exc)})
+                        status = "failed"
+                thermal_coverage.append({"geometry": geometry["geometry"], "thermal_status": status})
+            if best is None:
+                raise RuntimeError(f"no conformer passed thermal checks: {failures}")
+        else:
+            best = min((record for _, _, record in attempts), key=lambda record: record["energy_eV"])
+
+        completed = [record for _, _, record in attempts]
         return write_record(directory / "result.json", {
             **best, "identity": row["smiles"], "id": row["id"], "state": row["state"],
-            "selection": "lowest geometry-level electronic energy among completed conformers",
-            "sampling_complete": not failures, "failed_attempts": failures,
+            "selection": ("lowest geometry-level electronic energy passing thermal checks"
+                          if first_passing_hessian else "lowest geometry-level electronic energy among completed conformers"),
+            "sampling_complete": uma_complete and not failures,
+            "failed_attempts": failures,
+            "thermal_coverage": thermal_coverage or [
+                {"geometry": record["geometry"], "thermal_status": record["thermal_status"]}
+                for record in completed],
             "conformers": [{k: r[k] for k in ("geometry", "energy_eV", "mult")} for r in completed]})
-    return run_rows(worker, DFT, **kwargs)
+    return run_rows(worker, root, **kwargs)
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ def pareto_shortlist(rows, objectives):
 
 
 def raw_pareto_front(candidates, *, pool, e_key="E", cap_key="cap"):
-    """Return the voltage–capacity front for a set already chosen for one electrode.
+    """Return the voltage-capacity front for a set already chosen for one electrode.
 
     Pass candidates from the same operating context and mass convention.
     Rows with missing objective values are skipped. Ties keep their input order.

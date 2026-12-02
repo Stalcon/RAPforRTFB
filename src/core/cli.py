@@ -103,12 +103,18 @@ def main(argv=None):
     p = commands.add_parser('prepare-config', help='build a curated GROUPS configuration with state overrides')
     p.add_argument('name', choices=('redox_groups', 'starting_candidates'))
     p.add_argument('--conformers', type=int, default=1)
+    p = commands.add_parser("capacity", help="screen the capacity ceiling of a dry grafted polymer")
+    p.add_argument("--mass-g-mol", type=float, required=True, help="dry molar mass of the whole segment")
+    p.add_argument("--graft-count", type=int, required=True)
+    p.add_argument("--electrons-per-graft", type=int, required=True)
     for name in ("uma", "dft", "sp"):
         p = commands.add_parser(name)
         p.add_argument("--id", action="append", dest="ids")
         p.add_argument("--state", action="append", dest="states")
         p.add_argument("--limit", type=int)
         p.add_argument("--threads", type=int, default=4)
+        if name in ("dft", "sp"):
+            p.add_argument("--screening", action="store_true", help="use separate screening records")
         if name == "uma":
             p.add_argument("--model", default="uma-s-1p2")
             p.add_argument("--fmax", type=float, default=0.02)
@@ -132,6 +138,9 @@ def main(argv=None):
             result = prepare(args.smiles, args.name, graft=args.graft, conformers=args.conformers)
         elif args.command == 'prepare-config':
             result = prepare_config(args.name, args.conformers)
+        elif args.command == "capacity":
+            from .selection.scoring import screen_polymer_capacity
+            result = screen_polymer_capacity(args.mass_g_mol, args.graft_count, args.electrons_per_graft)
         elif args.command == "report":
             result = report(args.out)
         else:

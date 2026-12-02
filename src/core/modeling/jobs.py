@@ -22,8 +22,8 @@ def state_lock(directory):
             fcntl.flock(stream, fcntl.LOCK_UN)
 
 
-def run_rows(worker, root, *, ids=None, states=None, limit=None, **kwargs):
-    rows = [r for r in read_manifest() if (not ids or r["id"] in ids)
+def run_rows(worker, root, *, ids=None, states=None, limit=None, rows=None, **kwargs):
+    rows = [r for r in (read_manifest() if rows is None else rows) if (not ids or r["id"] in ids)
             and (not states or r["state"] in states)]
     if limit is not None:
         if limit < 1:
