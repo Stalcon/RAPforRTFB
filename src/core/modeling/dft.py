@@ -162,8 +162,10 @@ def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, m
     atoms = read(restart if restart.exists() else xyz)
     mf = make_mf(atoms, charge, mult, chosen, memory_mb=memory_mb, threads=threads)
     mf.chkfile = str(work / "scf.chk")
-    scanner = mf.nuc_grad_method()
-    scanner.grid_response = True
+    gradient = mf.nuc_grad_method()
+    gradient.grid_response = True
+    # geomeTRIC expects a scanner that evaluates energy and gradient at each geometry.
+    scanner = gradient.as_scanner()
     last = {}
 
     def checkpoint(env):
