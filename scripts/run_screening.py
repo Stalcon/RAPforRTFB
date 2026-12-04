@@ -1,0 +1,417 @@
+"""Run grafted candidate calculations on a shared queue of local GPUs."""
+import argparse
+from collections import defaultdict, deque
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from contextlib import ExitStack
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+from tempfile import mkdtemp
+from time import perf_counter
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+
+from core.paths import (
+    DFT, LIBRARY, ROOT, SP, UMA, atomic_write_json, free_energy, load_config,
+    read_manifest, safe_name, to_float, write_manifest,
+)
+from core.protocol import load_record
+
+
+def bind_worker(gpu, threads, cpus):
+    for variable in ("CUDA_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES"):
+        os.environ[variable] = gpu
+    if cpus:
+        os.sched_setaffinity(0, cpus)
+    from core import backend
+    backend.configure_threads(threads, threads)
+    accelerator = backend.resolve_dft_backend()
+    if accelerator not in ("cuda", "rocm"):
+        raise RuntimeError("GPU screening requires CUDA or ROCm")
+    backend.get_dft_module(accelerator)
+    if accelerator == "cuda":
+        from gpu4pyscf.lib import cutensor
+        print(f"GPU {gpu} tensor contraction engine: {getattr(cutensor, 'contract_engine', 'unreported')}", flush=True)
+    if backend.resolve_backend() != accelerator:
+        raise RuntimeError("UMA and DFT must use the selected GPU")
+    import torch
+    torch.set_num_threads(threads)
+
+
+def reference(final, threads, memory_mb):
+    from core.modeling.dft import optimize_state
+    from core.modeling.sp import single_point
+    from core.protocol import SCREEN_GEOMETRY
+    root = SP / "references" / ("final" if final else "screening")
+    records = []
+    for label, charge, spin in (("neutral", 0, 1), ("oxidized", 1, 2)):
+        seed = ROOT / "data/validation/ferrocene" / (label + ".xyz")
+        geom = optimize_state(seed, charge, spin, directory=root / label,
+                              settings=None if final else SCREEN_GEOMETRY, thermal=final,
+                              thermal_model="qrrho", threads=threads, memory_mb=memory_mb)
+        sp = single_point(geom["geometry"], charge, spin, out=root / label / "sp.json",
+                          checkpoint=geom["scf_checkpoint"], threads=threads, memory_mb=memory_mb)
+        sp.update(identity="ferrocene", charge=charge, thermal_status=geom["thermal_status"])
+        if final:
+            sp.update(g_thermal_eV=geom["g_thermal_eV"], thermal_protocol={
+                **geom["thermal_protocol"], "geometry_protocol": geom["thermal_geometry_family"]})
+        records.append(sp)
+    return records
+
+
+def failed_first_waves(rows, evidence, window):
+    """Only a qualified interval wholly outside the operating window can stop a branch."""
+    direction_failures = set()
+    for row in rows:
+        delta = int(row["n_e"])
+        event = evidence.get(row["state"], {})
+        if abs(delta) != 1 or event.get("qualified") is not True:
+            continue
+        if (event.get("identity") != row["smiles"] or event.get("solvent") != "acetonitrile"
+                or event.get("reference") != "Fc+/Fc" or event.get("to_charge") != int(row["charge"])
+                or event.get("from_charge") != int(row["charge"]) - delta):
+            raise ValueError("first-wave evidence differs from the queued couple")
+        low, high = map(to_float, event["interval_V"])
+        if low > high:
+            raise ValueError("reversed first-wave interval")
+        if high < window[0] or low > window[1]:
+            direction_failures.add(delta)
+    return direction_failures
+
+
+def run_candidate(rows, args, fc, blocked):
+    from core.modeling import uma, dft, sp
+    from core.modeling.jobs import state_lock
+    final = bool(args.finalists)
+    root = DFT if final else DFT / "screening"
+    sp_root = SP if final else SP / "screening"
+    gid = rows[0]["id"]
+    from core.properties.potentials import redox_potential
+    from core.properties.context import require_compatible
+    geometries, records, waves, deferred, incomplete = {}, {}, [], [], []
+    if fc:
+        fc_reduced, fc_oxidized = fc
+        ref_delta = (free_energy(fc_oxidized) - free_energy(fc_reduced) if final else
+                     fc_oxidized["e_smd_eV"] - fc_reduced["e_smd_eV"])
+    # Hold ownership across UMA, DFT and SP so simultaneous launches cannot mix their outputs.
+    with state_lock(LIBRARY / gid / "screening_job"):
+        for row in sorted(rows, key=lambda r: abs(int(r["n_e"]))):
+            delta = int(row["n_e"])
+            if abs(delta) > 1 and (args.first_wave_only or (1 if delta > 0 else -1) in blocked):
+                deferred.append(row["state"])
+                continue
+            neighbor = delta - (1 if delta > 0 else -1)
+            outcome = uma.run_batch(rows=[row])[0]
+            if outcome["status"] != "complete":
+                raise RuntimeError(str(outcome))
+            if args.uma_only:
+                records[delta] = load_record(UMA / gid / row["state"] / "result.json")
+                if not records[delta].get("sampling_complete", True):
+                    incomplete.append(row["state"])
+                if delta and neighbor in records:
+                    ox, red = sorted((delta, neighbor), reverse=True)
+                    waves.append({"from_delta": neighbor, "to_delta": delta,
+                                  "gas_phase_delta_eV": records[ox]["energy_eV"] - records[red]["energy_eV"]})
+                continue
+            options = dict(rows=[row], threads=args.threads, memory_mb=args.memory_mb, screening=not final)
+            stages = [(dft.run_batch, {**options, "thermal": final, "thermal_model": "qrrho",
+                                       "first_passing_hessian": final and not args.all_finalist_hessians,
+                                       "uma_conformers": None if final else args.uma_conformers,
+                                       "uma_force_hessian": args.uma_force_hessian,
+                                       "parent_geometry": geometries.get(neighbor) if delta else None}),
+                      (sp.run_batch, options)]
+            for stage, kwargs in stages:
+                outcome = stage(**kwargs)[0]
+                if outcome["status"] != "complete":
+                    raise RuntimeError(str(outcome))
+            geo = load_record(root / gid / row["state"] / "result.json")
+            if not geo.get("sampling_complete", True):
+                incomplete.append(row["state"])
+            geometries[delta] = geo["geometry"]
+            record = load_record(sp_root / gid / row["state"] / "result.json")
+            records[delta] = record
+            if delta and neighbor in records:
+                oxidized, reduced = sorted((delta, neighbor), reverse=True)
+                ox, red = records[oxidized], records[reduced]
+                if final:
+                    potential = redox_potential(ox, red, fc_oxidized, fc_reduced)["E_vs_Fc_V"]
+                else:
+                    require_compatible([ox, red, fc_oxidized, fc_reduced])
+                    potential = ox["e_smd_eV"] - red["e_smd_eV"] - ref_delta
+                waves.append({"from_delta": neighbor, "to_delta": delta, "potential_V_vs_Fc": potential})
+        if args.uma_only:
+            name = "first_wave.json" if args.first_wave_only else "waves.json"
+            atomic_write_json(UMA / gid / name, {"id": gid, "energy_basis": "UMA gas-phase electronic",
+                              "waves": waves, "deferred_states": deferred, "incomplete_conformer_sampling": incomplete})
+            return gid
+        atomic_write_json(sp_root / gid / ("first_wave.json" if args.first_wave_only else "waves.json"),
+                          {"id": gid, "energy_basis": "G" if final else "electronic",
+                           "Fc_oxidized_minus_reduced_eV": ref_delta, "waves": waves, "deferred_states": deferred,
+                           "incomplete_conformer_sampling": incomplete})
+    return gid
+
+
+def run(args):
+    groups = defaultdict(list)
+    for row in read_manifest(args.manifest):
+        groups[row["id"]].append(row)
+    selected = set(args.finalists or args.ids or groups)
+    if selected - groups.keys():
+        raise ValueError(f"unknown candidate IDs: {sorted(selected - groups.keys())}")
+    evidence = json.loads(args.first_wave_evidence.read_text()) if args.first_wave_evidence else {}
+    window = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
+    blocked = {gid: failed_first_waves(groups[gid], evidence.get(gid, {}), window) for gid in selected}
+    large, small = deque(), deque()
+    sizes = {}
+    for gid in selected:
+        xyz = next((LIBRARY / gid / "conformers").glob("conf_*.xyz"))
+        with xyz.open() as stream:
+            sizes[gid] = int(stream.readline())
+    for gid in sorted(selected, key=lambda g: (-sizes[g], g)):
+        (large if sizes[gid] > 30 else small).append(gid)
+    print(f"{len(selected)} candidates, {len(large)} above 30 atoms, {len(small)} at or below", flush=True)
+    if args.dry_run or not selected:
+        return 0
+    devices = args.gpus.split(",")
+    if len(set(devices)) != len(devices) or any(not d.isdigit() for d in devices):
+        raise ValueError("supply unique numeric GPU IDs")
+    if args.cpu_sets and len(args.cpu_sets) != len(devices):
+        raise ValueError("supply one CPU affinity list per GPU")
+    active, failures = {}, []
+    with ExitStack() as stack:
+        pools = []
+        for index, gpu in enumerate(devices):
+            cpus = set()
+            if args.cpu_sets:
+                for part in args.cpu_sets[index].split(","):
+                    bounds = list(map(int, part.split("-")))
+                    cpus.update(range(bounds[0], bounds[-1] + 1))
+            pools.append(stack.enter_context(ProcessPoolExecutor(
+                max_workers=args.small_workers, mp_context=multiprocessing.get_context("spawn"),
+                initializer=bind_worker, initargs=(gpu, args.threads, cpus))))
+        from core.modeling.jobs import state_lock
+        fc = None
+        if not args.uma_only:
+            with state_lock(SP / "references" / ("final" if args.finalists else "screening")):
+                fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb).result()
+        while large or small or active:
+            for index, pool in enumerate(pools):
+                running = [gid for device, gid in active.values() if device == index]
+                if large and not running:
+                    gid = large.popleft()
+                    active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid])] = (index, gid)
+                    continue
+                if any(sizes[g] > 30 for g in running):
+                    continue
+                for _ in range(args.small_workers - len(running)):
+                    if small:
+                        gid = small.popleft()
+                        active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid])] = (index, gid)
+            for future in wait(active, return_when=FIRST_COMPLETED).done:
+                _, gid = active.pop(future)
+                try:
+                    future.result()
+                except Exception as exc:
+                    failures.append(gid)
+                    print(f"{gid} failed: {exc}", flush=True)
+    if failures:
+        print("Retry candidate IDs:", *failures)
+    return int(bool(failures))
+
+
+DATABASES = {"D3TaLES", "ReSolved"}
+SIZE_BOUNDS = (30, 40, 50, 60, 80)
+
+
+def select_panel(rows, sources, library, count, seed):
+    groups = defaultdict(list)
+    for row in rows:
+        safe_name(row["state"])
+        groups[safe_name(row["id"])].append(row)
+
+    details = {}
+    bins = defaultdict(deque)
+    rng = random.Random(seed)
+    ids = sorted(groups)
+    rng.shuffle(ids)
+    for gid in ids:
+        states = groups[gid]
+        if not any(int(row["n_e"]) == 0 for row in states) or not any(
+            abs(int(row["n_e"])) == 1 for row in states
+        ):
+            continue
+        origins = {
+            database for source in sources.get(gid, [])
+            for database, _ in source["origins"]
+        } & DATABASES
+        files = sorted((library / gid / "conformers").glob("conf_*.xyz"))
+        if not origins or not files:
+            continue
+        if len(files) != int(states[0]["n_conf"]):
+            raise ValueError(f"{gid} conformer count differs from the prepared manifest")
+        with files[0].open() as stream:
+            atoms = int(stream.readline())
+        details[gid] = {"atoms": atoms, "sources": sorted(origins), "conformers": len(files)}
+        bins[sum(atoms > edge for edge in SIZE_BOUNDS)].append(gid)
+
+    # Start with the largest charged candidate, then cycle through the size bands.
+    charged = [gid for gid in details if any(int(row["charge"]) for row in groups[gid])]
+    if not charged:
+        raise ValueError("no prepared candidates with charged states were found")
+    largest = max(charged, key=lambda gid: details[gid]["atoms"])
+    ordered = []
+    while any(bins.values()):
+        for size in sorted(bins):
+            if bins[size]:
+                ordered.append(bins[size].popleft())
+
+    # Keep complete candidates together and require coverage of both databases.
+    selected = {(len(groups[largest]), frozenset(details[largest]["sources"])): (largest,)}
+    target = (count, frozenset(DATABASES))
+    for gid in ordered:
+        if target in selected:
+            break
+        if gid == largest:
+            continue
+        origins = frozenset(details[gid]["sources"])
+        for (size, covered), cohort in list(selected.items()):
+            next_size = size + len(groups[gid])
+            if next_size <= count:
+                selected.setdefault((next_size, covered | origins), (*cohort, gid))
+    if target not in selected:
+        raise ValueError(f"could not select {count} states from whole candidates across both databases")
+    panel = selected[target]
+    return [row for gid in panel for row in groups[gid]], {gid: details[gid] for gid in panel}
+
+
+def run_pilot(argv):
+    parser = argparse.ArgumentParser(
+        prog="run_screening.py pilot", description="Time the production workflow on 50 charge states.",
+    )
+    parser.add_argument("--manifest", type=Path, default=REPO / "library/screening/manifest.csv")
+    parser.add_argument("--preparation", type=Path, help="Defaults to preparation.json beside the manifest")
+    parser.add_argument("--library", type=Path, default=REPO / "library")
+    parser.add_argument("--states", type=int, default=50)
+    parser.add_argument("--seed", type=int, default=7800)
+    parser.add_argument("--backend", choices=("cuda", "rocm"), default="cuda")
+    parser.add_argument("--gpus", default="0")
+    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--memory-mb", type=int, default=4000)
+    parser.add_argument("--uma-conformers", type=int, default=2)
+    parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--uma-force-hessian", action="store_true")
+    parser.add_argument("--output", type=Path, default=REPO / "calcs/screening_pilot")
+    parser.add_argument("--dry-run", action="store_true", help="Save the panel without starting GPU work")
+    args = parser.parse_args(argv)
+
+    preparation = args.preparation or args.manifest.with_name("preparation.json")
+    try:
+        sources = json.loads(preparation.read_text())["sources"]
+        rows, panel = select_panel(read_manifest(args.manifest), sources, args.library,
+                                   args.states, args.seed)
+    except (OSError, KeyError, ValueError) as exc:
+        parser.error(str(exc))
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    workspace = Path(mkdtemp(prefix="run-", dir=args.output.resolve()))
+    manifest = workspace / "library/screening/manifest.csv"
+    write_manifest(rows, manifest)
+    atomic_write_json(workspace / "panel.json", {
+        "seed": args.seed, "manifest": str(args.manifest.resolve()),
+        "states": len(rows), "candidates": panel,
+    })
+    print(f"Selected {len(rows)} charge states across {len(panel)} candidates. Output: {workspace}", flush=True)
+    if args.dry_run:
+        return 0
+
+    shutil.copytree(REPO / "config", workspace / "config")
+    shutil.copytree(REPO / "data/validation/ferrocene", workspace / "data/validation/ferrocene")
+    for gid in panel:
+        shutil.copytree(args.library / gid / "conformers", workspace / "library" / gid / "conformers")
+    environment = os.environ.copy()
+    environment.update(RAP_ROOT=str(workspace), BACKEND=args.backend, DFT_BACKEND=args.backend,
+                       SP_BACKEND="auto")
+    environment["PYTHONPATH"] = os.pathsep.join(filter(None, (
+        str(REPO / "src"), environment.get("PYTHONPATH"),
+    )))
+    command = [
+        sys.executable, "-u", str(Path(__file__).resolve()), "--manifest", str(manifest),
+        "--gpus", args.gpus, "--threads", str(args.threads), "--memory-mb", str(args.memory_mb),
+        "--uma-conformers", str(args.uma_conformers), "--small-workers", str(args.small_workers),
+    ]
+    if args.uma_force_hessian:
+        command.append("--uma-force-hessian")
+    log = workspace / "screening.log"
+    print(f"Running production screening. Log: {log}", flush=True)
+    started = perf_counter()
+    with log.open("w", encoding="utf-8") as stream:
+        process = subprocess.run(command, env=environment, stdout=stream, stderr=subprocess.STDOUT)
+    seconds = perf_counter() - started
+    counts = {}
+    for stage in ("uma", "dft", "sp"):
+        root = workspace / "calcs" / stage
+        if stage != "uma":
+            root /= "screening"
+        counts[stage] = dict.fromkeys(("complete", "failed", "running", "unattempted"), 0)
+        for row in rows:
+            receipt = root / row["id"] / row["state"] / "status.json"
+            status = json.loads(receipt.read_text())["status"] if receipt.is_file() else "unattempted"
+            counts[stage][status] = counts[stage].get(status, 0) + 1
+    sp_complete = counts["sp"]["complete"]
+    complete_candidates = {
+        gid for gid in panel
+        if (workspace / "calcs/sp/screening" / gid / "waves.json").is_file()
+    }
+    completed_states = sum(row["id"] in complete_candidates for row in rows)
+    waves_complete = len(complete_candidates)
+    passed = process.returncode == 0 and sp_complete == len(rows) and waves_complete == len(panel)
+    summary = {
+        "status": "complete" if passed else "partial" if sp_complete else "failed",
+        "backend": args.backend, "returncode": process.returncode,
+        "selected_states": len(rows), "completed_states": completed_states,
+        "completed_candidate_reports": waves_complete,
+        "seconds_including_reference": seconds,
+        "completed_states_per_hour": completed_states * 3600 / seconds,
+        "single_points_per_hour": sp_complete * 3600 / seconds,
+        "state_counts": counts, "command": command, "log": str(log),
+    }
+    atomic_write_json(workspace / "timing.json", summary)
+    print(f"{sp_complete}/{len(rows)} single points in {seconds:.1f} s. Report: {workspace / 'timing.json'}")
+    return int(not passed)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["pilot"]:
+        raise SystemExit(run_pilot(sys.argv[2:]))
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use 'pilot --help' for the timing test.")
+    parser.add_argument("--manifest", type=Path, default=LIBRARY / "screening/manifest.csv")
+    parser.add_argument("--gpus", default="0")
+    parser.add_argument("--cpu-sets", nargs="+", help="Linux CPU lists, one per GPU in device order")
+    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--memory-mb", type=int, default=4000)
+    parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--uma-conformers", type=int, default=2)
+    parser.add_argument("--uma-only", action="store_true", help="stop after gas-phase UMA triage")
+    parser.add_argument("--uma-force-hessian", action="store_true", help="use finite differences of UMA forces for the optimizer seed")
+    parser.add_argument("--first-wave-evidence", type=Path, help="qualified first-wave intervals by product ID and state")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--ids", nargs="+", help="run the screening protocol for these product IDs")
+    selection.add_argument("--finalists", nargs="+", help="run the full thermal protocol for these IDs")
+    parser.add_argument("--all-finalist-hessians", action="store_true",
+                        help="check Hessians for every finalist conformer")
+    parser.add_argument("--first-wave-only", action="store_true", help="defer subsequent waves for a later run")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if args.uma_only and args.finalists:
+        parser.error("--uma-only and --finalists select different protocols")
+    if args.all_finalist_hessians and not args.finalists:
+        parser.error("--all-finalist-hessians requires --finalists")
+    if not args.manifest.is_file():
+        parser.error("prepare the screening manifest first")
+    raise SystemExit(run(args))
