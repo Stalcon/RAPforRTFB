@@ -1,0 +1,14 @@
+{
+  "id": "nitroxide_715e579abc26",
+  "name": null,
+  "families": [
+    "nitroxide"
+  ],
+  "fragment_families": [
+    "nitroxide"
+  ],
+  "attachment": "benzyl ester",
+  "fragment": "COc1cc(C(=O)O)c2c(c1)C(C)(C)N([O])C2(C)C",
+  "smiles": "COc1cc(C(=O)OCc2ccc(C)cc2)c2c(c1)C(C)(C)N([O])C2(C)C",
+  "created_utc": "2026-12-03T21:20:57+00:00"
+}

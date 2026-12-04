@@ -1,0 +1,14 @@
+{
+  "id": "nitroxide_d0e5f678b111",
+  "name": null,
+  "families": [
+    "nitroxide"
+  ],
+  "fragment_families": [
+    "nitroxide"
+  ],
+  "attachment": "S-benzyl thioether",
+  "fragment": "CC1(C)c2cccc(S)c2C(C)(C)N1[O]",
+  "smiles": "Cc1ccc(CSc2cccc3c2C(C)(C)N([O])C3(C)C)cc1",
+  "created_utc": "2026-12-03T21:20:50+00:00"
+}

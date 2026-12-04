@@ -1,0 +1,14 @@
+{
+  "id": "pyridinium_faabae776185",
+  "name": null,
+  "families": [
+    "pyridinium"
+  ],
+  "fragment_families": [
+    "other"
+  ],
+  "attachment": "N-benzyl pyridinium",
+  "fragment": "C#Cc1cc(Br)c2c(n1)OC(=O)CNC(=O)O2",
+  "smiles": "C#Cc1cc(Br)c2c([n+]1Cc1ccc(C)cc1)OC(=O)CNC(=O)O2",
+  "created_utc": "2026-12-03T21:45:57+00:00"
+}

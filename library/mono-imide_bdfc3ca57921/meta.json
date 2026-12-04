@@ -1,0 +1,14 @@
+{
+  "id": "mono-imide_bdfc3ca57921",
+  "name": null,
+  "families": [
+    "mono-imide"
+  ],
+  "fragment_families": [
+    "mono-imide"
+  ],
+  "attachment": "N-benzyl amine",
+  "fragment": "COc1ccccc1NCN1C(=O)c2ccc(F)cc2C1=O",
+  "smiles": "COc1ccccc1N(Cc1ccc(C)cc1)CN1C(=O)c2ccc(F)cc2C1=O",
+  "created_utc": "2026-12-03T21:04:33+00:00"
+}

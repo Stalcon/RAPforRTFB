@@ -1,0 +1,15 @@
+{
+  "id": "pyridinium+nitroxide_6c7e9fdeb529",
+  "name": null,
+  "families": [
+    "pyridinium",
+    "nitroxide"
+  ],
+  "fragment_families": [
+    "nitroxide"
+  ],
+  "attachment": "N-benzyl pyridinium",
+  "fragment": "CC1(C)c2cnncc2C(C)(C)N1[O]",
+  "smiles": "Cc1ccc(C[n+]2cc3c(cn2)C(C)(C)N([O])C3(C)C)cc1",
+  "created_utc": "2026-12-03T21:21:01+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "quinone+pyridinium_c8fa078d8d49",
+  "name": null,
+  "families": [
+    "quinone",
+    "pyridinium"
+  ],
+  "fragment_families": [
+    "quinone"
+  ],
+  "attachment": "N-benzyl pyridinium",
+  "fragment": "O=C1C(=O)C2=c3c(noc3=C1Br)-c1ncoc12",
+  "smiles": "Cc1ccc(C[n+]2oc3c4c2-c2ncoc2C=4C(=O)C(=O)C=3Br)cc1",
+  "created_utc": "2026-12-03T21:40:41+00:00"
+}

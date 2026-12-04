@@ -1,0 +1,14 @@
+{
+  "id": "pyridinium_538e9851c55b",
+  "name": null,
+  "families": [
+    "pyridinium"
+  ],
+  "fragment_families": [
+    "other"
+  ],
+  "attachment": "N-benzyl pyridinium",
+  "fragment": "O=c1ncc2ncnc-2c2c(Br)c(Br)ccn12",
+  "smiles": "Cc1ccc(C[n+]2cnc3cnc(=O)n4ccc(Br)c(Br)c4c2-3)cc1",
+  "created_utc": "2026-12-03T21:42:04+00:00"
+}

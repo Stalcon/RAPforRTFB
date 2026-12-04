@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "version": 1,
+    "top_k": 3,
+    "seed": 12648430,
+    "rdkit": "2026.09.3"
+  },
+  "message": "Embedding failed for Cc1ccc(C[n+]2cnc3c(Br)c(=O)c(cc4cc2N=C4)C=C3)cc1"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nitroxide_ab7d44d4b3b2",
+  "name": null,
+  "families": [
+    "nitroxide"
+  ],
+  "fragment_families": [
+    "nitroxide"
+  ],
+  "attachment": "N-benzyl amine",
+  "fragment": "CC1(C)CN(c2ccccc2N)C(=O)C(C)(C)[N+]1[O-]",
+  "smiles": "Cc1ccc(CNc2ccccc2N2CC(C)(C)[N+]([O-])C(C)(C)C2=O)cc1",
+  "created_utc": "2026-12-03T21:20:58+00:00"
+}

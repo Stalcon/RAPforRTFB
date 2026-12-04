@@ -1,0 +1,14 @@
+{
+  "id": "nitroxide_8a09039ed837",
+  "name": null,
+  "families": [
+    "nitroxide"
+  ],
+  "fragment_families": [
+    "nitroxide"
+  ],
+  "attachment": "O-benzyl ether",
+  "fragment": "CC1(C)CC(O)CC(C)(C)N1[O]",
+  "smiles": "Cc1ccc(COC2CC(C)(C)N([O])C(C)(C)C2)cc1",
+  "created_utc": "2026-12-03T21:20:44+00:00"
+}

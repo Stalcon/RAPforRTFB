@@ -1,0 +1,14 @@
+{
+  "id": "pyridinium_3c69e9008246",
+  "name": null,
+  "families": [
+    "pyridinium"
+  ],
+  "fragment_families": [
+    "pyridinium"
+  ],
+  "attachment": "benzyl ester",
+  "fragment": "O=C(O)C[n+]1ccccc1C(=O)[O-]",
+  "smiles": "Cc1ccc(COC(=O)C[n+]2ccccc2C(=O)[O-])cc1",
+  "created_utc": "2026-12-03T04:29:21+00:00"
+}

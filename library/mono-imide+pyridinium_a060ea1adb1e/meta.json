@@ -1,0 +1,15 @@
+{
+  "id": "mono-imide+pyridinium_a060ea1adb1e",
+  "name": null,
+  "families": [
+    "mono-imide",
+    "pyridinium"
+  ],
+  "fragment_families": [
+    "mono-imide"
+  ],
+  "attachment": "N-benzyl pyridinium",
+  "fragment": "O=c1cc2oc(Br)c(c(=O)[nH]c(=O)cn1)CO2",
+  "smiles": "Cc1ccc(C[n+]2cc(=O)[nH]c(=O)c3c(Br)oc(cc2=O)OC3)cc1",
+  "created_utc": "2026-12-03T21:28:29+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quinone_732ad479f445",
+  "name": null,
+  "families": [
+    "quinone"
+  ],
+  "fragment_families": [
+    "quinone"
+  ],
+  "attachment": "O-benzyl ether",
+  "fragment": "Cc1cc2c(c(C#N)c1O)C(=O)C=C(Br)C2=O",
+  "smiles": "Cc1ccc(COc2c(C)cc3c(c2C#N)C(=O)C=C(Br)C3=O)cc1",
+  "created_utc": "2026-12-03T04:23:30+00:00"
+}

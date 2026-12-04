@@ -1,0 +1,14 @@
+{
+  "id": "mono-imide_52a3e336ea48",
+  "name": null,
+  "families": [
+    "mono-imide"
+  ],
+  "fragment_families": [
+    "mono-imide"
+  ],
+  "attachment": "O-benzyl ether",
+  "fragment": "CN1C(=O)c2cccc3cc(S(=O)(=O)NCCCO)cc(c23)C1=O",
+  "smiles": "Cc1ccc(COCCCNS(=O)(=O)c2cc3c4c(cccc4c2)C(=O)N(C)C3=O)cc1",
+  "created_utc": "2026-12-03T21:15:36+00:00"
+}

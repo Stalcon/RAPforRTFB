@@ -1,0 +1,14 @@
+{
+  "id": "quinone_eb0ed08976ea",
+  "name": null,
+  "families": [
+    "quinone"
+  ],
+  "fragment_families": [
+    "quinone"
+  ],
+  "attachment": "N-benzyl amine",
+  "fragment": "CCCCCCNC1=CC(=O)c2ccccc2C1=O",
+  "smiles": "CCCCCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O",
+  "created_utc": "2026-12-03T04:19:37+00:00"
+}
