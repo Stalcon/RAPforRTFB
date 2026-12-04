@@ -1,6 +1,7 @@
 """Time GPU UMA relaxation, DFT geometry optimization, and DFT single points."""
 
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
@@ -48,10 +49,41 @@ def run_stage(stage, python, options, environment, workspace, rows):
     return passed, result
 
 
+def prepare_orop(dataset, library):
+    from rdkit import Chem
+
+    from core.prep.build import check_stereo, write_monomer
+    from core.prep.screen import RedoxMonomer
+
+    seen = set()
+    rows = []
+    with dataset.open(newline="", encoding="utf-8-sig") as stream:
+        records = sorted(csv.DictReader(stream), key=lambda row: row["LHS Id"])
+    for record in records:
+        smiles = record["LHS Compound"]
+        source_id = record["LHS Id"]
+        molecule = Chem.MolFromSmiles(smiles)
+        if molecule is None:
+            raise ValueError(f"OROP {source_id}: invalid LHS SMILES")
+        canonical = Chem.MolToSmiles(molecule)
+        if canonical in seen or check_stereo(molecule):
+            continue
+        seen.add(canonical)
+        charge = Chem.GetFormalCharge(molecule)
+        multiplicity = 1 + sum(atom.GetNumRadicalElectrons() for atom in molecule.GetAtoms())
+        monomer = RedoxMonomer(canonical, canonical, ["orop"], ["orop"], "none", source_id)
+        monomer.initialize_states([charge], {charge: multiplicity})
+        rows.extend(write_monomer(monomer, top_k=1, library=library))
+    print(f"Prepared {len(rows)} OROP molecules from {len(records)} rows", flush=True)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path,
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--manifest", type=Path,
                         default=REPO / "library" / "screening" / "manifest.csv")
+    inputs.add_argument("--orop-csv", type=Path, help="Prepare OROP LHS molecules directly from this CSV")
     parser.add_argument("--library", type=Path, default=REPO / "library")
     parser.add_argument("--id", action="append", dest="ids", help="Select a molecule ID (repeatable)")
     size = parser.add_mutually_exclusive_group()
@@ -72,9 +104,15 @@ def main():
     sys.path.insert(0, str(REPO / "src"))
     from core.paths import atomic_write_json, read_manifest, write_manifest
 
-    if not args.manifest.is_file():
-        parser.error(f"manifest does not exist: {args.manifest}")
-    rows = read_manifest(args.manifest)
+    source = args.orop_csv or args.manifest
+    if not source.is_file():
+        parser.error(f"input does not exist: {source}")
+    started = perf_counter()
+    args.output.mkdir(parents=True, exist_ok=True)
+    workspace = Path(mkdtemp(prefix="run-", dir=args.output.resolve()))
+    library = workspace / "library"
+    input_library = library if args.orop_csv else args.library
+    rows = prepare_orop(source, library) if args.orop_csv else read_manifest(source)
     available = list(dict.fromkeys(row["id"] for row in rows))
     if args.ids:
         missing = sorted(set(args.ids) - set(available))
@@ -87,26 +125,23 @@ def main():
     if not rows:
         parser.error("manifest contains no selected states")
     for molecule_id in selected:
-        if not any((args.library / molecule_id / "conformers").glob("conf_*.xyz")):
-            parser.error(f"no conformers in {args.library / molecule_id / 'conformers'}")
+        if not any((input_library / molecule_id / "conformers").glob("conf_*.xyz")):
+            parser.error(f"no conformers in {input_library / molecule_id / 'conformers'}")
     if args.uma_hsa_runtime and not args.uma_hsa_runtime.is_file():
         parser.error(f"HSA runtime does not exist: {args.uma_hsa_runtime}")
 
-    started = perf_counter()
-    args.output.mkdir(parents=True, exist_ok=True)
-    workspace = Path(mkdtemp(prefix="run-", dir=args.output.resolve()))
     shutil.copytree(REPO / "config", workspace / "config")
-    library = workspace / "library"
-    for molecule_id in selected:
-        source = args.library / molecule_id / "conformers"
+    for molecule_id in selected if not args.orop_csv else ():
+        conformers = input_library / molecule_id / "conformers"
         destination = library / molecule_id / "conformers"
         destination.mkdir(parents=True)
-        for xyz in source.glob("conf_*.xyz"):
+        for xyz in conformers.glob("conf_*.xyz"):
             shutil.copy2(xyz, destination / xyz.name)
     write_manifest(rows, workspace / "inputs.csv")
     summary = {
         "status": "interrupted", "backend": args.backend, "thermal": args.thermal,
-        "manifest": str(args.manifest.resolve()), "input_molecules": len(selected),
+        "orop_csv" if args.orop_csv else "manifest": str(source.resolve()),
+        "input_molecules": len(selected),
         "input_states": len(rows), "threads": args.threads, "memory_mb": args.memory_mb,
         "setup_seconds": perf_counter() - started, "stages": {},
     }
