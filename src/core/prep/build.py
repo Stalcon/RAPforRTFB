@@ -6,7 +6,7 @@ import math
 import json
 from datetime import datetime, timezone
 
-from rdkit import Chem
+from rdkit import Chem, rdBase
 from rdkit.Chem import AllChem
 from rdkit.Chem import Descriptors
 
@@ -122,7 +122,48 @@ def state_label(n_e):
     return f"red{abs(n_e)}" if n_e < 0 else f"ox{n_e}"
 
 
-def write_monomer(monomer, top_k=10, seed=0xC0FFEE):
+def conformer_settings(top_k, seed):
+    return {"version": 1, "top_k": top_k, "seed": seed, "rdkit": rdBase.rdkitVersion}
+
+
+def reusable_conformers(mol, smi, directory, checkpoint, top_k, seed):
+    try:
+        if checkpoint.exists():
+            saved = json.loads(checkpoint.read_text())
+            if saved["settings"] != conformer_settings(top_k, seed):
+                return 0
+            count = saved["count"]
+        else:
+            # The old prep run saved no settings. Only adopt a full set
+            # under the old prep defaults.
+            if (top_k, seed) != (3, 0xC0FFEE):
+                return 0
+            count = top_k
+        if type(count) is not int or not 1 <= count <= top_k:
+            return 0
+        expected = [directory / f"conf_{i:02d}.xyz" for i in range(count)]
+        if set(directory.glob("conf_*.xyz")) != set(expected):
+            return 0
+        symbols = [atom.GetSymbol() for atom in Chem.AddHs(mol).GetAtoms()]
+        for i, path in enumerate(expected):
+            size, comment, *atoms = path.read_text().splitlines()
+            label, index, force_field, energy, structure = comment.split(maxsplit=4)
+            if (int(size) != len(symbols) or len(atoms) != len(symbols)
+                    or label != "conf" or int(index) != i
+                    or force_field not in ("ff=MMFF", "ff=UFF")
+                    or not energy.startswith("E=") or not math.isfinite(float(energy[2:]))
+                    or structure != f"smiles={smi}"):
+                return 0
+            for line, symbol in zip(atoms, symbols):
+                atom, x, y, z = line.split()
+                if atom != symbol or not all(math.isfinite(float(v)) for v in (x, y, z)):
+                    return 0
+    except (OSError, ValueError, KeyError, TypeError):
+        return 0
+    return count
+
+
+def write_monomer(monomer, top_k=10, seed=0xC0FFEE, *, resume=False, library=None):
     """Write conformers and return the corresponding manifest rows."""
     mol = monomer.to_mol()
     if mol is None:
@@ -150,7 +191,38 @@ def write_monomer(monomer, top_k=10, seed=0xC0FFEE):
         )
     monomer.id = dir_id
 
-    monomer_dir = paths.LIBRARY / dir_id
+    monomer_dir = (paths.LIBRARY if library is None else library) / dir_id
+    conformer_dir = monomer_dir / "conformers"
+    checkpoint = monomer_dir / "conformers.json"
+    settings = conformer_settings(top_k, seed)
+    count = reusable_conformers(mol, smi, conformer_dir, checkpoint, top_k, seed) if resume else 0
+    if count:
+        paths.atomic_write_json(checkpoint, {"settings": settings, "count": count})
+    else:
+        count = generate_conformer_files(monomer, mol, smi, monomer_dir, conformer_dir,
+                                         checkpoint, settings, top_k, seed)
+    q0 = Chem.GetFormalCharge(mol)
+    rows = []
+    for charge in monomer.charge_states:
+        n_e = charge - q0
+        rows.append(dict(
+            id=dir_id,
+            name=monomer.name or dir_id,
+            family="+".join(monomer.families),
+            state=state_label(n_e),
+            charge=charge,
+            mult_hint=monomer.spin_map[charge],
+            n_e=n_e,
+            n_conf=count,
+            solv_preopt=int(charge != 0),
+            smiles=smi,
+        ))
+    return rows
+
+
+def generate_conformer_files(monomer, mol, smi, monomer_dir, conformer_dir,
+                             checkpoint, settings, top_k, seed):
+    dir_id = monomer.id
     monomer_dir.mkdir(parents=True, exist_ok=True)
 
     (monomer_dir / f"{dir_id}.smiles").write_text(smi + "\n")
@@ -167,8 +239,8 @@ def write_monomer(monomer, top_k=10, seed=0xC0FFEE):
 
     molH, conformer_ids, ff_name, energies = conformer_ensemble(mol, top_k=top_k, seed=seed)
 
-    conformer_dir = monomer_dir / "conformers"
     conformer_dir.mkdir(exist_ok=True)
+    paths.atomic_write_json(checkpoint, {"settings": settings, "count": 0})
     for stale in conformer_dir.glob("conf_*.xyz"):
         stale.unlink()
 
@@ -180,23 +252,9 @@ def write_monomer(monomer, top_k=10, seed=0xC0FFEE):
             to_xyz(single, f"conf {i} ff={ff_name} E={energy:.3f} smiles={smi}")
         )
 
-    q0 = Chem.GetFormalCharge(mol)
-    rows = []
-    for charge in monomer.charge_states:
-        n_e = charge - q0
-        rows.append(dict(
-            id=dir_id,
-            name=monomer.name or dir_id,
-            family="+".join(monomer.families),
-            state=state_label(n_e),
-            charge=charge,
-            mult_hint=monomer.spin_map[charge],
-            n_e=n_e,
-            n_conf=len(conformer_ids),
-            solv_preopt=int(charge != 0),
-            smiles=smi,
-        ))
-    return rows
+    count = len(conformer_ids)
+    paths.atomic_write_json(checkpoint, {"settings": settings, "count": count})
+    return count
 
 
 def write_manifest(rows, path=None):
