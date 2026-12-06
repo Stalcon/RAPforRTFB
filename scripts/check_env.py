@@ -4,7 +4,7 @@ import argparse
 import importlib
 import json
 
-from core.backend import describe, get_uma_device, is_gpu_mean_field
+from core.backend import cuda_tensor_engine, describe, get_uma_device, is_gpu_mean_field
 
 
 def main():
@@ -22,6 +22,20 @@ def main():
 
     # Initialize the DFT runtime before loading any libraries that import PyTorch.
     summary = describe(include_uma=False)
+    if summary["dft_backend"] == "cuda":
+        try:
+            import cupy
+            from gpu4pyscf.lib import cutensor
+
+            summary["tensor_engine"] = cuda_tensor_engine()
+            a = cupy.arange(24, dtype=cupy.float64).reshape(2, 3, 4)
+            actual = cutensor.contract("ijk,jlk->il", a, a.transpose(1, 0, 2).copy())
+            expected = a.reshape(2, 12) @ a.reshape(2, 12).T
+            cupy.testing.assert_allclose(actual, expected)
+            print(f"OK tensor contraction using {summary['tensor_engine']}")
+        except Exception as exc:
+            failures.append(f"CUDA tensor contraction: {exc}")
+
     try:
         from ase import Atoms
         from core.modeling.sp import electronic_checks, make_mf

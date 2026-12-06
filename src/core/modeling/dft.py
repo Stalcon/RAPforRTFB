@@ -1,4 +1,5 @@
 """Optimize molecular geometries and calculate thermal corrections."""
+from collections import deque
 from pathlib import Path
 import sys
 
@@ -114,7 +115,8 @@ def thermal_correction(mf, *, directory, temperature=298.15, pressure=101325.0,
 
 
 def optimize_state(xyz, charge, mult, *, directory, settings=None, thermal=False,
-                   thermal_model="rrho", seed_hessian=None, maxsteps=100, memory_mb=4000, threads=4):
+                   thermal_model="rrho", seed_hessian=None, maxsteps=100, memory_mb=4000, threads=4,
+                   retry_step_limit=False):
     xyz = Path(xyz).resolve()
     chosen = {**GEOMETRY, **(settings or {})}
     if charge < 0 and "basis" not in (settings or {}):
@@ -132,7 +134,7 @@ def optimize_state(xyz, charge, mult, *, directory, settings=None, thermal=False
         record = load_record(geometry_file)
     else:
         record, mf = _optimize_geometry(xyz, charge, mult, chosen, method, key, work,
-                                        maxsteps, memory_mb, threads, seed_hessian)
+                                        maxsteps, memory_mb, threads, seed_hessian, retry_step_limit)
         if "basis" not in (settings or {}):
             record["thermal_geometry_family"]["basis"] = "def2-svpd if anionic; def2-svp otherwise"
         write_record(geometry_file, record)
@@ -155,20 +157,22 @@ def optimize_state(xyz, charge, mult, *, directory, settings=None, thermal=False
     return write_record(directory / "result.json", record)
 
 
-def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, memory_mb, threads, seed_hessian):
+def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, memory_mb, threads, seed_hessian, retry_step_limit):
     from pyscf.geomopt.geometric_solver import kernel
     from pyscf.scf import chkfile
     restart = work / "checkpoint.xyz"
-    atoms = read(restart if restart.exists() else xyz)
-    mf = make_mf(atoms, charge, mult, chosen, memory_mb=memory_mb, threads=threads)
-    mf.chkfile = str(work / "scf.chk")
-    gradient = mf.nuc_grad_method()
-    gradient.grid_response = True
-    # geomeTRIC expects a scanner that evaluates energy and gradient at each geometry.
-    scanner = gradient.as_scanner()
+    def make_scanner(path):
+        mf = make_mf(read(path), charge, mult, chosen, memory_mb=memory_mb, threads=threads)
+        mf.chkfile = str(work / "scf.chk")
+        gradient = mf.nuc_grad_method()
+        gradient.grid_response = True
+        return gradient.as_scanner()
+
+    recent_energies = deque(maxlen=5)
     last = {}
 
     def checkpoint(env):
+        recent_energies.append(float(env["energy"]))
         write_xyz(_atoms(env["mol"]), restart)
         last.update(coords=env["mol"].atom_coords().copy(), mf=env["g_scanner"].base,
                     gradient=np.asarray(backend.host_array(env["gradients"])).copy())
@@ -176,8 +180,23 @@ def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, m
     options = {}
     if seed_hessian and not restart.exists():
         options["hess_data"] = np.load(seed_hessian, allow_pickle=False).tolist()
+    scanner = make_scanner(restart if restart.exists() else xyz)
     converged, molecule = kernel(scanner, maxsteps=maxsteps, callback=checkpoint,
                                  assert_convergence=True, convergence_gmax=4.5e-4, **options)
+    retried = False
+    # PySCF returns False when geomeTRIC exhausts its iteration budget.
+    # Give a near-converged geometry more steps if its energy is still falling.
+    if (not converged and retry_step_limit and len(recent_energies) == 5
+            and np.isfinite(recent_energies).all()
+            and recent_energies[0] - recent_energies[-1] > chosen["conv_tol"]
+            and np.max(np.linalg.norm(last["gradient"], axis=1)) <= 2 * 4.5e-4):
+        retry_steps = min(maxsteps, 50)
+        print(f"Geometry reached the step limit. Retrying {work} from its checkpoint "
+              f"for up to {retry_steps} steps.", flush=True)
+        retried = True
+        last.clear()
+        converged, molecule = kernel(make_scanner(restart), maxsteps=retry_steps, callback=checkpoint,
+                                     assert_convergence=True, convergence_gmax=4.5e-4)
     geometry = (work / "opt.xyz").resolve()
     write_xyz(_atoms(molecule), geometry)
     if last and np.array_equal(last["coords"], molecule.atom_coords()) and last["mf"].converged:
@@ -191,11 +210,12 @@ def _optimize_geometry(xyz, charge, mult, chosen, method, key, work, maxsteps, m
         gradient.grid_response = True
         maximum = float(np.max(np.abs(backend.host_array(gradient.kernel()))))
     if not converged or not np.isfinite(maximum) or maximum > 4.5e-4:
-        raise RuntimeError(f"geometry optimization failed (max gradient {maximum})")
+        detail = " after checkpoint retry" if retried else ""
+        raise RuntimeError(f"geometry optimization failed{detail} (max gradient {maximum})")
     orbitals = work / "optimized.chk"
     chkfile.dump_scf(mf.mol, str(orbitals), float(mf.e_tot), backend.host_array(mf.mo_energy),
                      backend.host_array(mf.mo_coeff), backend.host_array(mf.mo_occ), overwrite_mol=True)
-    record = {"status": "complete", "optimization_status": "passed", "thermal_status": "not_requested",
+    record = {"status": "complete", "optimization_status": "passed", "step_limit_retried": retried, "thermal_status": "not_requested",
               "charge": int(charge), "mult": int(mult), "method": method, "protocol_hash": key,
               "energy_eV": float(mf.e_tot) * HARTREE_EV,
               "qc": {**qc, "gradient_max_Ha_bohr": maximum}, "geometry": str(geometry),
@@ -227,21 +247,8 @@ def run_batch(*, from_library=False, screening=False, parent_geometry=None, uma_
             # Use the declared multiplicity until DFT establishes the spin ordering.
             uma_complete = record.get("sampling_complete", True)
             mult = int(row["mult_hint"])
-            conformers = sorted((c for c in record["conformers"] if c["mult"] == mult),
-                                key=lambda c: c["energy_eV"])
-            if uma_conformers is not None:
-                if uma_conformers < 1:
-                    raise ValueError("positive UMA conformer count required")
-                from core.properties.descriptors import rmsd
-                diverse, positions = [], []
-                for conformer in conformers:
-                    coords = read(conformer["geometry"]).positions
-                    if all(rmsd(coords, other) >= 0.1 for other in positions):
-                        diverse.append(conformer)
-                        positions.append(coords)
-                    if len(diverse) == uma_conformers:
-                        break
-                conformers = diverse
+            from .uma import select_conformers
+            conformers = select_conformers(record, mult, uma_conformers)
             paths = [Path(c["geometry"]) for c in conformers]
             seeds = {Path(c["geometry"]): c.get("optimizer_hessian") for c in conformers}
             if uma_force_hessian:
@@ -256,6 +263,7 @@ def run_batch(*, from_library=False, screening=False, parent_geometry=None, uma_
                         temporary.replace(seed)
                     seeds[path] = seed
         if screening:
+            options["retry_step_limit"] = True
             options["settings"] = {k: SCREEN_GEOMETRY[k] for k in ("xc", "grid_level", "conv_tol", "auxbasis", "only_dfj")}
         if parent_geometry:
             paths.append(Path(parent_geometry))

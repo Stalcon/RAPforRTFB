@@ -61,6 +61,15 @@ def resolve_dft_backend(backend=None):
         return resolve_backend()
 
 
+def cuda_tensor_engine():
+    from gpu4pyscf.lib import cutensor
+
+    engine = getattr(cutensor, "contract_engine", "unknown")
+    if engine is None:
+        return "cuTENSOR" if getattr(cutensor, "cutensor", None) is not None else "unknown"
+    return engine
+
+
 def get_dft_backend_name(backend=None):
     return "pyscf" if resolve_dft_backend(backend) == "cpu" else "gpu4pyscf"
 

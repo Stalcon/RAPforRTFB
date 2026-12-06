@@ -36,24 +36,31 @@ def bind_worker(gpu, threads, cpus):
         raise RuntimeError("GPU screening requires CUDA or ROCm")
     backend.get_dft_module(accelerator)
     if accelerator == "cuda":
-        from gpu4pyscf.lib import cutensor
-        print(f"GPU {gpu} tensor contraction engine: {getattr(cutensor, 'contract_engine', 'unreported')}", flush=True)
+        print(f"GPU {gpu} tensor contraction engine: {backend.cuda_tensor_engine()}", flush=True)
     if backend.resolve_backend() != accelerator:
         raise RuntimeError("UMA and DFT must use the selected GPU")
     import torch
     torch.set_num_threads(threads)
 
 
-def reference(final, threads, memory_mb):
+def reference(final, threads, memory_mb, uma_geometry=False):
     from core.modeling.dft import optimize_state
     from core.modeling.sp import single_point
     from core.protocol import SCREEN_GEOMETRY
-    root = SP / "references" / ("final" if final else "screening")
+    root = SP / "references" / ("uma_geometry" if uma_geometry else "final" if final else "screening")
     records = []
     for label, charge, spin in (("neutral", 0, 1), ("oxidized", 1, 2)):
         seed = ROOT / "data/validation/ferrocene" / (label + ".xyz")
+        if uma_geometry:
+            from core.modeling.uma import preopt_state
+            geom = preopt_state([seed], charge, spin, directory=root / label / "uma")
+            point = single_point(geom["geometry"], charge, spin, out=root / label / "sp.json",
+                                 threads=threads, memory_mb=memory_mb)
+            records.append(dict(point, identity="ferrocene", geometry_source="uma",
+                                thermal_status="not_requested"))
+            continue
         geom = optimize_state(seed, charge, spin, directory=root / label,
-                              settings=None if final else SCREEN_GEOMETRY, thermal=final,
+                              settings=None if final else SCREEN_GEOMETRY, thermal=final, retry_step_limit=not final,
                               thermal_model="qrrho", threads=threads, memory_mb=memory_mb)
         sp = single_point(geom["geometry"], charge, spin, out=root / label / "sp.json",
                           checkpoint=geom["scf_checkpoint"], threads=threads, memory_mb=memory_mb)
@@ -90,7 +97,7 @@ def run_candidate(rows, args, fc, blocked):
     from core.modeling.jobs import state_lock
     final = bool(args.finalists)
     root = DFT if final else DFT / "screening"
-    sp_root = SP if final else SP / "screening"
+    sp_root = SP if final else SP / ("uma_geometry" if args.uma_geometry else "screening")
     gid = rows[0]["id"]
     from core.properties.potentials import redox_potential
     from core.properties.context import require_compatible
@@ -119,22 +126,30 @@ def run_candidate(rows, args, fc, blocked):
                     waves.append({"from_delta": neighbor, "to_delta": delta,
                                   "gas_phase_delta_eV": records[ox]["energy_eV"] - records[red]["energy_eV"]})
                 continue
-            options = dict(rows=[row], threads=args.threads, memory_mb=args.memory_mb, screening=not final)
-            stages = [(dft.run_batch, {**options, "thermal": final, "thermal_model": "qrrho",
-                                       "first_passing_hessian": final and not args.all_finalist_hessians,
-                                       "uma_conformers": None if final else args.uma_conformers,
-                                       "uma_force_hessian": args.uma_force_hessian,
-                                       "parent_geometry": geometries.get(neighbor) if delta else None}),
-                      (sp.run_batch, options)]
-            for stage, kwargs in stages:
-                outcome = stage(**kwargs)[0]
+            if args.uma_geometry:
+                outcome = sp.run_uma_geometry_batch(rows=[row], uma_conformers=args.uma_conformers,
+                                                    threads=args.threads, memory_mb=args.memory_mb)[0]
                 if outcome["status"] != "complete":
                     raise RuntimeError(str(outcome))
-            geo = load_record(root / gid / row["state"] / "result.json")
+                record = load_record(sp_root / gid / row["state"] / "result.json")
+                geo = record
+            else:
+                options = dict(rows=[row], threads=args.threads, memory_mb=args.memory_mb, screening=not final)
+                stages = [(dft.run_batch, {**options, "thermal": final, "thermal_model": "qrrho",
+                                           "first_passing_hessian": final and not args.all_finalist_hessians,
+                                           "uma_conformers": None if final else args.uma_conformers,
+                                           "uma_force_hessian": args.uma_force_hessian,
+                                           "parent_geometry": geometries.get(neighbor) if delta else None}),
+                          (sp.run_batch, options)]
+                for stage, kwargs in stages:
+                    outcome = stage(**kwargs)[0]
+                    if outcome["status"] != "complete":
+                        raise RuntimeError(str(outcome))
+                geo = load_record(root / gid / row["state"] / "result.json")
+                geometries[delta] = geo["geometry"]
+                record = load_record(sp_root / gid / row["state"] / "result.json")
             if not geo.get("sampling_complete", True):
                 incomplete.append(row["state"])
-            geometries[delta] = geo["geometry"]
-            record = load_record(sp_root / gid / row["state"] / "result.json")
             records[delta] = record
             if delta and neighbor in records:
                 oxidized, reduced = sorted((delta, neighbor), reverse=True)
@@ -152,6 +167,7 @@ def run_candidate(rows, args, fc, blocked):
             return gid
         atomic_write_json(sp_root / gid / ("first_wave.json" if args.first_wave_only else "waves.json"),
                           {"id": gid, "energy_basis": "G" if final else "electronic",
+                           "geometry_source": "uma" if args.uma_geometry else "dft",
                            "Fc_oxidized_minus_reduced_eV": ref_delta, "waves": waves, "deferred_states": deferred,
                            "incomplete_conformer_sampling": incomplete})
     return gid
@@ -198,8 +214,9 @@ def run(args):
         from core.modeling.jobs import state_lock
         fc = None
         if not args.uma_only:
-            with state_lock(SP / "references" / ("final" if args.finalists else "screening")):
-                fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb).result()
+            reference_mode = "uma_geometry" if args.uma_geometry else "final" if args.finalists else "screening"
+            with state_lock(SP / "references" / reference_mode):
+                fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb, args.uma_geometry).result()
         while large or small or active:
             for index, pool in enumerate(pools):
                 running = [gid for device, gid in active.values() if device == index]
@@ -303,6 +320,7 @@ def run_pilot(argv):
     parser.add_argument("--gpus", default="0")
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--memory-mb", type=int, default=4000)
+    parser.add_argument("--uma-geometry", action="store_true", help="Calculate DFT/SMD energies directly on UMA geometries")
     parser.add_argument("--uma-conformers", type=int, default=2)
     parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
     parser.add_argument("--uma-force-hessian", action="store_true")
@@ -310,6 +328,8 @@ def run_pilot(argv):
     parser.add_argument("--dry-run", action="store_true", help="Save the panel without starting GPU work")
     args = parser.parse_args(argv)
 
+    if args.uma_geometry and args.uma_force_hessian:
+        parser.error("--uma-force-hessian requires DFT geometry optimization")
     preparation = args.preparation or args.manifest.with_name("preparation.json")
     try:
         sources = json.loads(preparation.read_text())["sources"]
@@ -345,6 +365,8 @@ def run_pilot(argv):
         "--gpus", args.gpus, "--threads", str(args.threads), "--memory-mb", str(args.memory_mb),
         "--uma-conformers", str(args.uma_conformers), "--small-workers", str(args.small_workers),
     ]
+    if args.uma_geometry:
+        command.append("--uma-geometry")
     if args.uma_force_hessian:
         command.append("--uma-force-hessian")
     log = workspace / "screening.log"
@@ -354,10 +376,11 @@ def run_pilot(argv):
         process = subprocess.run(command, env=environment, stdout=stream, stderr=subprocess.STDOUT)
     seconds = perf_counter() - started
     counts = {}
-    for stage in ("uma", "dft", "sp"):
+    sp_mode = "uma_geometry" if args.uma_geometry else "screening"
+    for stage in (("uma", "sp") if args.uma_geometry else ("uma", "dft", "sp")):
         root = workspace / "calcs" / stage
         if stage != "uma":
-            root /= "screening"
+            root /= sp_mode
         counts[stage] = dict.fromkeys(("complete", "failed", "running", "unattempted"), 0)
         for row in rows:
             receipt = root / row["id"] / row["state"] / "status.json"
@@ -366,7 +389,7 @@ def run_pilot(argv):
     sp_complete = counts["sp"]["complete"]
     complete_candidates = {
         gid for gid in panel
-        if (workspace / "calcs/sp/screening" / gid / "waves.json").is_file()
+        if (workspace / "calcs/sp" / sp_mode / gid / "waves.json").is_file()
     }
     completed_states = sum(row["id"] in complete_candidates for row in rows)
     waves_complete = len(complete_candidates)
@@ -396,6 +419,7 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--memory-mb", type=int, default=4000)
     parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--uma-geometry", action="store_true", help="Calculate DFT/SMD energies directly on UMA geometries")
     parser.add_argument("--uma-conformers", type=int, default=2)
     parser.add_argument("--uma-only", action="store_true", help="stop after gas-phase UMA triage")
     parser.add_argument("--uma-force-hessian", action="store_true", help="use finite differences of UMA forces for the optimizer seed")
@@ -408,6 +432,8 @@ if __name__ == "__main__":
     parser.add_argument("--first-wave-only", action="store_true", help="defer subsequent waves for a later run")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if args.uma_geometry and (args.finalists or args.uma_only or args.uma_force_hessian):
+        parser.error("--uma-geometry requires electronic screening with DFT single points")
     if args.uma_only and args.finalists:
         parser.error("--uma-only and --finalists select different protocols")
     if args.all_finalist_hessians and not args.finalists:

@@ -5,7 +5,7 @@ import sys
 import numpy as np
 from ase.io import read
 from core import backend
-from core.paths import DFT, SP, HARTREE_EV, free_energy
+from core.paths import DFT, SP, UMA, HARTREE_EV, free_energy
 from core.protocol import ACTIVE_SP, file_hash, protocol_hash, load_record, write_record, audit, runtime_versions
 from .jobs import run_rows
 
@@ -119,6 +119,38 @@ def fc_reference(oxidized, reduced):
             "identity": oxidized["identity"], "method": oxidized["method"],
             "thermal_protocol": oxidized["thermal_protocol"],
             "scope": "caller must establish that this exact identity is ferrocene"}
+
+
+def run_uma_geometry_batch(*, rows, uma_conformers, threads, memory_mb):
+    from .uma import select_conformers
+
+    def worker(row, directory):
+        source = UMA / row["id"] / row["state"] / "result.json"
+        geometry = load_record(source)
+        if geometry["status"] != "complete" or geometry["identity"] != row["smiles"]:
+            raise ValueError("UMA geometry must pass the candidate graph checks")
+        mult = int(row["mult_hint"])
+        conformers = select_conformers(geometry, mult, uma_conformers)
+        results, failures = [], []
+        for conformer in conformers:
+            xyz = conformer["geometry"]
+            try:
+                result = single_point(xyz, int(row["charge"]), mult, threads=threads, memory_mb=memory_mb,
+                                      out=directory / "conformers" / file_hash(xyz) / "electronic.json")
+                results.append(result)
+            except Exception as exc:
+                failures.append({"geometry": xyz, "error": str(exc)})
+        if not results:
+            raise RuntimeError(f"No UMA geometry gave a passing single point: {failures}")
+        best = min(results, key=lambda item: item["e_smd_eV"])
+        record = dict(best, id=row["id"], state=row["state"], identity=row["smiles"],
+                      geometry_source="uma", thermal_status="not_requested",
+                      sampling_complete=geometry.get("sampling_complete", True) and not failures,
+                      failed_conformers=failures, completed_conformers=len(results),
+                      sources={**best["sources"], str(source.resolve()): file_hash(source)})
+        return write_record(directory / "result.json", record)
+
+    return run_rows(worker, SP / "uma_geometry", rows=rows)
 
 
 def run_batch(*, screening=False, **kwargs):

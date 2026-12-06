@@ -112,6 +112,25 @@ def force_hessian(xyz, charge, mult, model=DEFAULT_MODEL, step=0.005):
     return (matrix + matrix.T) * (0.5 * Bohr**2 / Hartree)
 
 
+def select_conformers(record, mult, uma_conformers):
+    conformers = sorted((c for c in record["conformers"] if c["mult"] == mult),
+                        key=lambda c: c["energy_eV"])
+    if uma_conformers is not None:
+        if uma_conformers < 1:
+            raise ValueError("positive UMA conformer count required")
+        from core.properties.descriptors import rmsd
+        diverse, positions = [], []
+        for conformer in conformers:
+            coords = read(conformer["geometry"]).positions
+            if all(rmsd(coords, other) >= 0.1 for other in positions):
+                diverse.append(conformer)
+                positions.append(coords)
+            if len(diverse) == uma_conformers:
+                break
+        conformers = diverse
+    return conformers
+
+
 def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
                  *, directory, model=DEFAULT_MODEL, scan_spins=False):
     paths = [Path(p).resolve() for p in conf_paths]
