@@ -43,22 +43,14 @@ def bind_worker(gpu, threads, cpus):
     torch.set_num_threads(threads)
 
 
-def reference(final, threads, memory_mb, uma_geometry=False):
+def reference(final, threads, memory_mb):
     from core.modeling.dft import optimize_state
     from core.modeling.sp import single_point
     from core.protocol import SCREEN_GEOMETRY
-    root = SP / "references" / ("uma_geometry" if uma_geometry else "final" if final else "screening")
+    root = SP / "references" / ("final" if final else "screening")
     records = []
     for label, charge, spin in (("neutral", 0, 1), ("oxidized", 1, 2)):
         seed = ROOT / "data/validation/ferrocene" / (label + ".xyz")
-        if uma_geometry:
-            from core.modeling.uma import preopt_state
-            geom = preopt_state([seed], charge, spin, directory=root / label / "uma")
-            point = single_point(geom["geometry"], charge, spin, out=root / label / "sp.json",
-                                 threads=threads, memory_mb=memory_mb)
-            records.append(dict(point, identity="ferrocene", geometry_source="uma",
-                                thermal_status="not_requested"))
-            continue
         geom = optimize_state(seed, charge, spin, directory=root / label,
                               settings=None if final else SCREEN_GEOMETRY, thermal=final, retry_step_limit=not final,
                               thermal_model="qrrho", threads=threads, memory_mb=memory_mb)
@@ -214,9 +206,9 @@ def run(args):
         from core.modeling.jobs import state_lock
         fc = None
         if not args.uma_only:
-            reference_mode = "uma_geometry" if args.uma_geometry else "final" if args.finalists else "screening"
+            reference_mode = "final" if args.finalists else "screening"
             with state_lock(SP / "references" / reference_mode):
-                fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb, args.uma_geometry).result()
+                fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb).result()
         while large or small or active:
             for index, pool in enumerate(pools):
                 running = [gid for device, gid in active.values() if device == index]
