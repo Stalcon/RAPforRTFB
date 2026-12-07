@@ -1,0 +1,124 @@
+"""Calculate screening properties and record which criteria still need evidence."""
+from core.paths import RESULTS, atomic_write_json, load_config, safe_name, to_float
+from core.properties import descriptors
+from core.properties.polymer import vinylbenzyl_repeat
+from core.selection.scoring import capacity_ceiling_decision, scorecard_row
+
+PROPERTY_ROOT = RESULTS / "properties"
+
+
+def report_path(gid):
+    return PROPERTY_ROOT / safe_name(gid) / "properties.json"
+
+
+def prepared_capacities(manifest):
+    """Read declared polymer design ceilings already evaluated during preparation."""
+    import json
+
+    path = manifest.with_name("preparation.json")
+    return json.loads(path.read_text()).get("capacity", {}) if path.is_file() else {}
+
+
+def prepare_report(rows, prepared, thresholds):
+    gid = rows[0]["id"]
+    by_delta = {int(row["n_e"]): row for row in rows}
+    rest = by_delta[0]
+    descriptor = descriptors.solubility_proxy(rest["smiles"])
+    # Count adjacent manifest states outward from rest on each branch.
+    branches = {}
+    for name, direction in (("oxidation", 1), ("reduction", -1)):
+        delta = direction
+        while delta in by_delta:
+            delta += direction
+        electrons = abs(delta) - 1
+        branches[name] = {"assumed_electrons": electrons, "theoretical_mAh_g":
+                          descriptors.capacity(descriptor["mol_weight_g_mol"], electrons)}
+    minimum = thresholds["material_capacity"][0]
+    electrons = max(branch["assumed_electrons"] for branch in branches.values())
+    repeat = vinylbenzyl_repeat(rest["smiles"], electrons) if electrons else None
+    # Older preparation reports wrote a single empty ceiling for unspecified designs.
+    if repeat and (not prepared or (len(prepared) == 1 and prepared[0].get("capacity_ceiling_mAh_g") is None)):
+        prepared = [repeat]
+    capacities = []
+    for design in prepared or ({"capacity_ceiling_mAh_g": None},):
+        ceiling = design["capacity_ceiling_mAh_g"]
+        capacities.append({**design, "minimum_mAh_g": minimum,
+                           "decision": capacity_ceiling_decision(ceiling, minimum)})
+    below_floor = all(item["decision"] == "fail" for item in capacities)
+    candidate = {"identity": gid, "operating_context": "screening", "route_context": "unspecified"}
+    evidence = {}
+    if below_floor:
+        evidence["material_capacity"] = {
+            **candidate, "qualified": True,
+            "capacity_ceiling_mAh_g": max(to_float(item["capacity_ceiling_mAh_g"]) for item in capacities)}
+    calculations = {
+        "route_thermodynamics": {"status": "pending", "reason": "balanced grafting reaction records required"},
+        "motif_association": {"status": "pending", "reason": "matched pair and frozen fragment records required"},
+        "occupancy_sensitivity": {"status": "pending", "reason": "matched polymer occupancy records required"},
+    }
+    report = {
+        "id": gid, "smiles": rest["smiles"], "descriptors": descriptor,
+        "molecular_capacity": {"scope": "single molecule; assumes all adjacent manifest states are accessible",
+                               **branches},
+        "ideal_repeat": repeat, "polymer_capacity": capacities, "polymer_calculations": calculations,
+        "scorecard": scorecard_row(candidate, evidence, thresholds),
+        "redox_status": "skipped" if below_floor else "pending",
+        "reorganization": {"status": "pending"},
+    }
+    atomic_write_json(report_path(gid), report)
+    return report
+
+
+def finish_report(report, waves, records, args, directory):
+    from core.properties.reorg import nelsen_4pt
+
+    report["redox_status"] = "complete"
+    lower, upper = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
+    report["redox_screen"] = [
+        {**wave, "inside_configured_window": lower <= wave["potential_V_vs_Fc"] <= upper}
+        for wave in waves
+    ]
+    in_window = {(wave["from_delta"], wave["to_delta"]) for wave in report["redox_screen"]
+                 if wave["inside_configured_window"]}
+    for name, direction in (("oxidation", 1), ("reduction", -1)):
+        delta = 0
+        while (delta, delta + direction) in in_window:
+            delta += direction
+        branch = report["molecular_capacity"][name]
+        branch["electrons_inside_screening_window"] = abs(delta)
+        branch["estimated_window_mAh_g"] = descriptors.capacity(
+            report["descriptors"]["mol_weight_g_mol"], abs(delta))
+        if report["ideal_repeat"]:
+            branch["estimated_repeat_window_mAh_g"] = descriptors.capacity(
+                report["ideal_repeat"]["mass_g_mol"], abs(delta))
+    if args.reorganization:
+        from core.modeling.sp import single_point
+        from core.properties.context import require_compatible
+
+        pairs = []
+        for wave in waves:
+            high, low = sorted((wave["from_delta"], wave["to_delta"]), reverse=True)
+            ox, red = records[high], records[low]
+            label = {"from_delta": wave["from_delta"], "to_delta": wave["to_delta"]}
+            try:
+                from ase.io import read
+
+                if read(ox["geometry"]).get_chemical_symbols() != read(red["geometry"]).get_chemical_symbols():
+                    raise ValueError("paired geometries need matching atom order")
+                pair = directory / f"reorganization_{low}_{high}"
+                options = {"threads": args.threads, "memory_mb": args.memory_mb}
+                ox_at_red = single_point(red["geometry"], ox["charge"], ox["mult"],
+                                         out=pair / "ox_at_red.json", **options)
+                red_at_ox = single_point(ox["geometry"], red["charge"], red["mult"],
+                                         out=pair / "red_at_ox.json", **options)
+                require_compatible([ox, red, ox_at_red, red_at_ox])
+                result = nelsen_4pt(ox["energy_eV"], ox_at_red["energy_eV"], red["energy_eV"],
+                                    red_at_ox["energy_eV"], surface="equilibrium_solution")
+                pairs.append({**label, "status": "complete", **result})
+            except Exception as exc:
+                pairs.append({**label, "status": "failed", "error": str(exc)})
+        status = "pending" if not pairs else "partial" if any(p["status"] == "failed" for p in pairs) else "complete"
+        report["reorganization"] = {"status": status, "geometry_source": "uma" if args.uma_geometry else "dft",
+                                    "pairs": pairs}
+    atomic_write_json(report_path(report["id"]), report)
+    return report["reorganization"]["status"] != "partial"

@@ -84,7 +84,7 @@ def failed_first_waves(rows, evidence, window):
     return direction_failures
 
 
-def run_candidate(rows, args, fc, blocked):
+def run_candidate(rows, args, fc, blocked, property_report=None):
     from core.modeling import uma, dft, sp
     from core.modeling.jobs import state_lock
     final = bool(args.finalists)
@@ -162,6 +162,11 @@ def run_candidate(rows, args, fc, blocked):
                            "geometry_source": "uma" if args.uma_geometry else "dft",
                            "Fc_oxidized_minus_reduced_eV": ref_delta, "waves": waves, "deferred_states": deferred,
                            "incomplete_conformer_sampling": incomplete})
+        if property_report is not None:
+            from core.properties.calculate_properties import finish_report
+
+            if not finish_report(property_report, waves, records, args, sp_root / gid):
+                raise RuntimeError("one or more reorganization pairs failed; see the property report")
     return gid
 
 
@@ -173,7 +178,22 @@ def run(args):
     if selected - groups.keys():
         raise ValueError(f"unknown candidate IDs: {sorted(selected - groups.keys())}")
     evidence = json.loads(args.first_wave_evidence.read_text()) if args.first_wave_evidence else {}
-    window = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
+    thresholds = load_config("scorecard_config")["THRESHOLDS"]
+    window = thresholds["redox_window"]
+    property_reports = {}
+    if getattr(args, "properties", False) and not args.dry_run:
+        from core.properties.calculate_properties import prepare_report, prepared_capacities
+
+        capacities = prepared_capacities(args.manifest)
+        excluded = set()
+        for gid in sorted(selected):
+            report = prepare_report(groups[gid], capacities.get(gid), thresholds)
+            if report["redox_status"] == "skipped":
+                excluded.add(gid)
+            else:
+                property_reports[gid] = (report,)
+        selected -= excluded
+        print(f"{len(excluded)} candidates below the declared polymer capacity floor", flush=True)
     blocked = {gid: failed_first_waves(groups[gid], evidence.get(gid, {}), window) for gid in selected}
     atom_limit = getattr(args, "small_atom_limit", 30)
     large, small = deque(), deque()
@@ -215,14 +235,14 @@ def run(args):
                 running = [gid for device, gid in active.values() if device == index]
                 if large and not running:
                     gid = large.popleft()
-                    active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid])] = (index, gid)
+                    active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid], *property_reports.get(gid, ()))] = (index, gid)
                     continue
                 if any(sizes[g] > atom_limit for g in running):
                     continue
                 for _ in range(args.small_workers - len(running)):
                     if small:
                         gid = small.popleft()
-                        active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid])] = (index, gid)
+                        active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid], *property_reports.get(gid, ()))] = (index, gid)
             for future in wait(active, return_when=FIRST_COMPLETED).done:
                 _, gid = active.pop(future)
                 try:
@@ -439,8 +459,14 @@ if __name__ == "__main__":
     parser.add_argument("--all-finalist-hessians", action="store_true",
                         help="check Hessians for every finalist conformer")
     parser.add_argument("--first-wave-only", action="store_true", help="defer subsequent waves for a later run")
+    parser.add_argument("--properties", action="store_true", help="write property reports and scorecards")
+    parser.add_argument("--reorganization", action="store_true",
+                        help="add two cross-geometry single points per reported redox wave")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    args.properties = args.properties or args.reorganization
+    if args.properties and args.uma_only:
+        parser.error("property screening requires DFT single points")
     if args.small_atom_limit < 1:
         parser.error("--small-atom-limit must be positive")
     if args.uma_geometry and (args.finalists or args.uma_only or args.uma_force_hessian):

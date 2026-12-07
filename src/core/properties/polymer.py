@@ -104,3 +104,23 @@ def polymer_capacity(fragment_mass_g_mol, graft_count, electrons_per_graft, *, e
         raise ValueError("nonnegative integer graft count and additional mass required")
     return {"capacity_ceiling_mAh_g": capacity(mass, graft_count * electrons_per_graft),
             "mass_g_mol": mass, "scope": "declared composition and full assumed electron utilization"}
+
+
+def vinylbenzyl_repeat(smiles, electrons_per_graft):
+    """Mass and site loading of an ideal fully grafted para-vinylbenzyl repeat."""
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+
+    mol = Chem.MolFromSmiles(smiles)
+    tether = Chem.MolFromSmarts("[CH3]c1ccc([CH2][#7,#8,#16])cc1")
+    if mol is None or not mol.HasSubstructMatch(tether):
+        return None
+    charge = Chem.GetFormalCharge(mol)
+    ion = "[P-](F)(F)(F)(F)(F)F" if charge > 0 else "CCCC[N+](CCCC)(CCCC)CCCC"
+    ion_mass = Descriptors.MolWt(Chem.MolFromSmiles(ion)) if charge else 0.0
+    # The saved methyl cap is CH3. Its replacement along the chain is CH-CH2.
+    mass = Descriptors.MolWt(mol) + Chem.GetPeriodicTable().GetAtomicWeight(6) + abs(charge) * ion_mass
+    return {**polymer_capacity(mass, 1, electrons_per_graft),
+            "model": "fully_grafted_para_vinylbenzyl", "grafts_per_repeat": 1,
+            "electrons_per_graft": electrons_per_graft, "site_loading_mmol_g": 1000 / mass,
+            "counterion_smiles": ion if charge else None, "added_counterions": abs(charge)}
