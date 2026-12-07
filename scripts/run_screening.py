@@ -347,6 +347,8 @@ def run_pilot(argv):
                         help="Maximum atom count for candidates that may share a GPU (default: 30)")
     parser.add_argument("--uma-force-hessian", action="store_true")
     parser.add_argument("--output", type=Path, default=REPO / "calcs/screening_pilot")
+    parser.add_argument("--reorganization", action="store_true",
+                        help="Include property reporting and reorganization single points in the timing.")
     parser.add_argument("--dry-run", action="store_true", help="Save the panel without starting GPU work")
     args = parser.parse_args(argv)
     if args.small_atom_limit < 1:
@@ -358,8 +360,8 @@ def run_pilot(argv):
         parser.error("--uma-force-hessian requires DFT geometry optimization")
     preparation = args.preparation or args.manifest.with_name("preparation.json")
     try:
-        sources = json.loads(preparation.read_text())["sources"]
-        rows, panel = select_panel(read_manifest(args.manifest), sources, args.library,
+        prepared = json.loads(preparation.read_text())
+        rows, panel = select_panel(read_manifest(args.manifest), prepared["sources"], args.library,
                                    args.states, args.seed, args.atom_range)
     except (OSError, KeyError, ValueError) as exc:
         parser.error(str(exc))
@@ -380,6 +382,11 @@ def run_pilot(argv):
     shutil.copytree(REPO / "data/validation/ferrocene", workspace / "data/validation/ferrocene")
     for gid in panel:
         shutil.copytree(args.library / gid / "conformers", workspace / "library" / gid / "conformers")
+    if args.reorganization:
+        capacities = prepared.get("capacity", {})
+        atomic_write_json(manifest.with_name("preparation.json"), {
+            "capacity": {gid: capacities[gid] for gid in panel if gid in capacities},
+        })
     environment = os.environ.copy()
     environment.update(RAP_ROOT=str(workspace), BACKEND=args.backend, DFT_BACKEND=args.backend,
                        SP_BACKEND="auto")
@@ -396,6 +403,8 @@ def run_pilot(argv):
         command.append("--uma-geometry")
     if args.uma_force_hessian:
         command.append("--uma-force-hessian")
+    if args.reorganization:
+        command.append("--reorganization")
     log = workspace / "screening.log"
     print(f"Running production screening. Log: {log}", flush=True)
     started = perf_counter()
@@ -418,9 +427,24 @@ def run_pilot(argv):
         gid for gid in panel
         if (workspace / "calcs/sp" / sp_mode / gid / "waves.json").is_file()
     }
+    reorg_counts = {}
+    excluded = set()
+    if args.reorganization:
+        for gid in panel:
+            path = workspace / "results/properties" / gid / "properties.json"
+            report = json.loads(path.read_text()) if path.is_file() else {}
+            if report.get("redox_status") == "skipped":
+                excluded.add(gid)
+                continue
+            status = report.get("reorganization", {}).get("status", "pending")
+            reorg_counts[status] = reorg_counts.get(status, 0) + 1
+            if status != "complete":
+                complete_candidates.discard(gid)
     completed_states = sum(row["id"] in complete_candidates for row in rows)
+    excluded_states = sum(row["id"] in excluded for row in rows)
     waves_complete = len(complete_candidates)
-    passed = process.returncode == 0 and sp_complete == len(rows) and waves_complete == len(panel)
+    passed = (process.returncode == 0 and completed_states + excluded_states == len(rows)
+              and sp_complete + excluded_states == len(rows))
     summary = {
         "status": "complete" if passed else "partial" if sp_complete else "failed",
         "backend": args.backend, "returncode": process.returncode,
@@ -431,6 +455,9 @@ def run_pilot(argv):
         "single_points_per_hour": sp_complete * 3600 / seconds,
         "state_counts": counts, "command": command, "log": str(log),
     }
+    if args.reorganization:
+        summary.update(reorganization_candidate_counts=reorg_counts,
+                       capacity_excluded_states=excluded_states)
     atomic_write_json(workspace / "timing.json", summary)
     print(f"{sp_complete}/{len(rows)} single points in {seconds:.1f} s. Report: {workspace / 'timing.json'}")
     return int(not passed)
