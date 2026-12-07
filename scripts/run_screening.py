@@ -175,6 +175,7 @@ def run(args):
     evidence = json.loads(args.first_wave_evidence.read_text()) if args.first_wave_evidence else {}
     window = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
     blocked = {gid: failed_first_waves(groups[gid], evidence.get(gid, {}), window) for gid in selected}
+    atom_limit = getattr(args, "small_atom_limit", 30)
     large, small = deque(), deque()
     sizes = {}
     for gid in selected:
@@ -182,8 +183,8 @@ def run(args):
         with xyz.open() as stream:
             sizes[gid] = int(stream.readline())
     for gid in sorted(selected, key=lambda g: (-sizes[g], g)):
-        (large if sizes[gid] > 30 else small).append(gid)
-    print(f"{len(selected)} candidates, {len(large)} above 30 atoms, {len(small)} at or below", flush=True)
+        (large if sizes[gid] > atom_limit else small).append(gid)
+    print(f"{len(selected)} candidates, {len(large)} above {atom_limit} atoms, {len(small)} at or below", flush=True)
     if args.dry_run or not selected:
         return 0
     devices = args.gpus.split(",")
@@ -216,7 +217,7 @@ def run(args):
                     gid = large.popleft()
                     active[pool.submit(run_candidate, groups[gid], args, fc, blocked[gid])] = (index, gid)
                     continue
-                if any(sizes[g] > 30 for g in running):
+                if any(sizes[g] > atom_limit for g in running):
                     continue
                 for _ in range(args.small_workers - len(running)):
                     if small:
@@ -238,7 +239,7 @@ DATABASES = {"D3TaLES", "ReSolved"}
 SIZE_BOUNDS = (30, 40, 50, 60, 80)
 
 
-def select_panel(rows, sources, library, count, seed):
+def select_panel(rows, sources, library, count, seed, atom_range=None):
     groups = defaultdict(list)
     for row in rows:
         safe_name(row["state"])
@@ -262,10 +263,12 @@ def select_panel(rows, sources, library, count, seed):
         files = sorted((library / gid / "conformers").glob("conf_*.xyz"))
         if not origins or not files:
             continue
-        if len(files) != int(states[0]["n_conf"]):
-            raise ValueError(f"{gid} conformer count differs from the prepared manifest")
         with files[0].open() as stream:
             atoms = int(stream.readline())
+        if atom_range and not atom_range[0] <= atoms <= atom_range[1]:
+            continue
+        if len(files) != int(states[0]["n_conf"]):
+            raise ValueError(f"{gid} conformer count differs from the prepared manifest")
         details[gid] = {"atoms": atoms, "sources": sorted(origins), "conformers": len(files)}
         bins[sum(atoms > edge for edge in SIZE_BOUNDS)].append(gid)
 
@@ -279,6 +282,9 @@ def select_panel(rows, sources, library, count, seed):
         for size in sorted(bins):
             if bins[size]:
                 ordered.append(bins[size].popleft())
+
+    if atom_range:
+        ordered.sort(key=lambda gid: -details[gid]["atoms"])
 
     # Keep complete candidates together and require coverage of both databases.
     selected = {(len(groups[largest]), frozenset(details[largest]["sources"])): (largest,)}
@@ -307,6 +313,8 @@ def run_pilot(argv):
     parser.add_argument("--preparation", type=Path, help="Defaults to preparation.json beside the manifest")
     parser.add_argument("--library", type=Path, default=REPO / "library")
     parser.add_argument("--states", type=int, default=50)
+    parser.add_argument("--atom-range", type=int, nargs=2, metavar=("MIN", "MAX"),
+                        help="Select candidates in this inclusive atom range, favoring the largest")
     parser.add_argument("--seed", type=int, default=7800)
     parser.add_argument("--backend", choices=("cuda", "rocm"), default="cuda")
     parser.add_argument("--gpus", default="0")
@@ -315,10 +323,16 @@ def run_pilot(argv):
     parser.add_argument("--uma-geometry", action="store_true", help="Calculate DFT/SMD energies directly on UMA geometries")
     parser.add_argument("--uma-conformers", type=int, default=2)
     parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--small-atom-limit", type=int, default=30,
+                        help="Maximum atom count for candidates that may share a GPU (default: 30)")
     parser.add_argument("--uma-force-hessian", action="store_true")
     parser.add_argument("--output", type=Path, default=REPO / "calcs/screening_pilot")
     parser.add_argument("--dry-run", action="store_true", help="Save the panel without starting GPU work")
     args = parser.parse_args(argv)
+    if args.small_atom_limit < 1:
+        parser.error("--small-atom-limit must be positive")
+    if args.atom_range and not 1 <= args.atom_range[0] <= args.atom_range[1]:
+        parser.error("--atom-range requires positive bounds in ascending order")
 
     if args.uma_geometry and args.uma_force_hessian:
         parser.error("--uma-force-hessian requires DFT geometry optimization")
@@ -326,7 +340,7 @@ def run_pilot(argv):
     try:
         sources = json.loads(preparation.read_text())["sources"]
         rows, panel = select_panel(read_manifest(args.manifest), sources, args.library,
-                                   args.states, args.seed)
+                                   args.states, args.seed, args.atom_range)
     except (OSError, KeyError, ValueError) as exc:
         parser.error(str(exc))
 
@@ -356,6 +370,7 @@ def run_pilot(argv):
         sys.executable, "-u", str(Path(__file__).resolve()), "--manifest", str(manifest),
         "--gpus", args.gpus, "--threads", str(args.threads), "--memory-mb", str(args.memory_mb),
         "--uma-conformers", str(args.uma_conformers), "--small-workers", str(args.small_workers),
+        "--small-atom-limit", str(args.small_atom_limit),
     ]
     if args.uma_geometry:
         command.append("--uma-geometry")
@@ -411,6 +426,8 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--memory-mb", type=int, default=4000)
     parser.add_argument("--small-workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--small-atom-limit", type=int, default=30,
+                        help="Maximum atom count for candidates that may share a GPU (default: 30)")
     parser.add_argument("--uma-geometry", action="store_true", help="Calculate DFT/SMD energies directly on UMA geometries")
     parser.add_argument("--uma-conformers", type=int, default=2)
     parser.add_argument("--uma-only", action="store_true", help="stop after gas-phase UMA triage")
@@ -424,6 +441,8 @@ if __name__ == "__main__":
     parser.add_argument("--first-wave-only", action="store_true", help="defer subsequent waves for a later run")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if args.small_atom_limit < 1:
+        parser.error("--small-atom-limit must be positive")
     if args.uma_geometry and (args.finalists or args.uma_only or args.uma_force_hessian):
         parser.error("--uma-geometry requires electronic screening with DFT single points")
     if args.uma_only and args.finalists:
