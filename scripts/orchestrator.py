@@ -37,6 +37,17 @@ BASIS_SIZE = {"H": 9, "B": 37, "C": 37, "N": 37, "O": 40, "F": 40,
               "Si": 43, "P": 43, "S": 46, "Cl": 46, "Se": 57, "Br": 57, "I": 59}
 
 
+def xyz_size(path, gid):
+    with path.open() as stream:
+        atoms = int(stream.readline())
+        next(stream)
+        elements = [line.split()[0] for line in stream if line.strip()]
+    if len(elements) != atoms:
+        raise ValueError(f"{gid}: atom count differs from XYZ header")
+    # For unlisted elements, use a heavy-atom estimate for queue ordering.
+    return atoms, sum(BASIS_SIZE.get(element, 59) for element in elements)
+
+
 def gpu_memory(hosts):
     memory = {}
     for host, devices in hosts.items():
@@ -75,14 +86,7 @@ def prepare(args):
         files[gid] = sorted((args.library / gid / "conformers").glob("conf_*.xyz"))
         if not files[gid] or any(int(r["n_conf"]) != len(files[gid]) for r in rows):
             raise ValueError(f"{gid}: conformer files do not match the manifest")
-        with files[gid][0].open() as stream:
-            atoms = int(stream.readline())
-            next(stream)
-            elements = [line.split()[0] for line in stream if line.strip()]
-            if len(elements) != atoms:
-                raise ValueError(f"{gid}: atom count differs from XYZ header")
-            # For unlisted elements, use a heavy-atom estimate for queue ordering.
-            basis_sizes[gid] = sum(BASIS_SIZE.get(element, 59) for element in elements)
+        atoms, basis_sizes[gid] = xyz_size(files[gid][0], gid)
         weights[gid] = atoms ** 2 * (len(rows) + 2 * (len(rows) - 1) * args.reorganization)
     args.run.mkdir(parents=True, exist_ok=False)
     plan = dict(version=2, remote="/workspace/rap-screen-" + uuid.uuid4().hex,
@@ -201,6 +205,7 @@ def worker(gpu, reorganization):
         gid = safe_name(line.strip())
         receipt = Path("receipts") / (gid + ".json")
         if not receipt.exists():
+            started = time.monotonic()
             report = prepare_report(groups[gid], capacities.get(gid), thresholds)
             status, error = "excluded", None
             if report["redox_status"] != "skipped":
@@ -220,7 +225,8 @@ def worker(gpu, reorganization):
                     if path.suffix in (".json", ".xyz"):
                         files[str(path)] = path.read_text()
             result = dict(id=gid, status=status, error=error, properties=read_json(report_path(gid)),
-                          waves=read_json(waves) if waves.exists() else None, files=files)
+                          waves=read_json(waves) if waves.exists() else None, files=files,
+                          worker_seconds=time.monotonic() - started)
             atomic_write_json(receipt, result)
         print(json.dumps(read_json(receipt)), file=replies, flush=True)
 
