@@ -137,7 +137,6 @@ def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
     if not paths:
         raise ValueError("no input conformers")
     directory = Path(directory)
-    calc = load_model(model)
     identity = model_identity(model)
     settings = {**identity, "fmax": fmax, "steps": steps, "scan_spins": scan_spins,
                 "device": backend.get_uma_device()}
@@ -154,7 +153,7 @@ def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
             if not record or record["status"] != "complete":
                 try:
                     start = read(work / "checkpoint.xyz") if (work / "checkpoint.xyz").exists() else initial
-                    atoms, result = relax_one(calc, start, charge, mult, fmax, steps + extra_steps, work)
+                    atoms, result = relax_one(load_model(model), start, charge, mult, fmax, steps + extra_steps, work)
                     write_xyz(atoms, work / "opt.xyz")
                     sources = {str(path): file_hash(path), str((work / "opt.xyz").resolve()): file_hash(work / "opt.xyz")}
                     if result["optimizer_hessian"]:
