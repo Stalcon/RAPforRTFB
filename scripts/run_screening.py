@@ -106,7 +106,7 @@ def run_candidate(rows, args, fc, blocked, property_report=None):
                 deferred.append(row["state"])
                 continue
             neighbor = delta - (1 if delta > 0 else -1)
-            outcome = uma.run_batch(rows=[row])[0]
+            outcome = uma.run_batch(rows=[row], extra_steps=300)[0]
             if outcome["status"] != "complete":
                 raise RuntimeError(str(outcome))
             if args.uma_only:

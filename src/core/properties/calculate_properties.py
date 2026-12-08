@@ -69,6 +69,16 @@ def prepare_report(rows, prepared, thresholds):
     return report
 
 
+def _state_checkpoint(directory, record):
+    from core.protocol import file_hash
+
+    state_dir = directory / record["state"]
+    if record.get("geometry_source") == "uma":
+        state_dir = state_dir / "conformers" / file_hash(record["geometry"])
+    checkpoint = state_dir / "electronic.chk"
+    return checkpoint if checkpoint.is_file() else None
+
+
 def finish_report(report, waves, records, args, directory):
     from core.properties.reorg import nelsen_4pt
 
@@ -108,9 +118,9 @@ def finish_report(report, waves, records, args, directory):
                 pair = directory / f"reorganization_{low}_{high}"
                 options = {"threads": args.threads, "memory_mb": args.memory_mb}
                 ox_at_red = single_point(red["geometry"], ox["charge"], ox["mult"],
-                                         out=pair / "ox_at_red.json", **options)
+                                         out=pair / "ox_at_red.json", checkpoint=_state_checkpoint(directory, ox), **options)
                 red_at_ox = single_point(ox["geometry"], red["charge"], red["mult"],
-                                         out=pair / "red_at_ox.json", **options)
+                                         out=pair / "red_at_ox.json", checkpoint=_state_checkpoint(directory, red), **options)
                 require_compatible([ox, red, ox_at_red, red_at_ox])
                 result = nelsen_4pt(ox["energy_eV"], ox_at_red["energy_eV"], red["energy_eV"],
                                     red_at_ox["energy_eV"], surface="equilibrium_solution")

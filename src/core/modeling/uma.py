@@ -86,7 +86,7 @@ def relax_one(calc, atoms, charge, mult, fmax=0.02, steps=300, directory=None):
             np.save(hessian_file, matrix * Bohr**2 / Hartree)
     return atoms, {"optimizer_hessian": hessian_file, "energy_eV": energy, "fmax_eV_A": maximum,
                    "converged": bool(converged and maximum <= fmax),
-                   "steps": optimizer.nsteps, "charge": int(charge), "mult": int(mult)}
+                   "step_limit": steps, "steps": optimizer.nsteps, "charge": int(charge), "mult": int(mult)}
 
 
 def force_hessian(xyz, charge, mult, model=DEFAULT_MODEL, step=0.005):
@@ -132,7 +132,7 @@ def select_conformers(record, mult, uma_conformers):
 
 
 def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
-                 *, directory, model=DEFAULT_MODEL, scan_spins=False):
+                 *, directory, model=DEFAULT_MODEL, scan_spins=False, extra_steps=0):
     paths = [Path(p).resolve() for p in conf_paths]
     if not paths:
         raise ValueError("no input conformers")
@@ -154,7 +154,7 @@ def preopt_state(conf_paths, charge, mult_hint, fmax=0.02, steps=300,
             if not record or record["status"] != "complete":
                 try:
                     start = read(work / "checkpoint.xyz") if (work / "checkpoint.xyz").exists() else initial
-                    atoms, result = relax_one(calc, start, charge, mult, fmax, steps, work)
+                    atoms, result = relax_one(calc, start, charge, mult, fmax, steps + extra_steps, work)
                     write_xyz(atoms, work / "opt.xyz")
                     sources = {str(path): file_hash(path), str((work / "opt.xyz").resolve()): file_hash(work / "opt.xyz")}
                     if result["optimizer_hessian"]:
