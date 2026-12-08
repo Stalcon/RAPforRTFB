@@ -106,21 +106,29 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None,
         if old.get("protocol_hash") == key and old.get("status") == "complete":
             return old
     atoms = read(xyz)
-    def calculate():
+
+    def calculate(*, host_integrals=False):
         mf = make_mf(atoms, charge, mult, settings, memory_mb=memory_mb, threads=threads,
                      dft_module=dft_module)
+        storage = None
+        if host_integrals:
+            fitting = getattr(mf, "with_df", None)
+            if hasattr(fitting, "use_gpu_memory"):
+                fitting.use_gpu_memory = False
+                storage = "host"
+                print("Storing density-fitting integrals in system RAM on retry.", flush=True)
         if out:
             Path(out).parent.mkdir(parents=True, exist_ok=True)
             mf.chkfile = str(Path(out).with_suffix(".chk"))
         checks, guess = solve_checked(mf, checkpoint)
-        return float(mf.e_tot) * HARTREE_EV, checks, guess
+        return float(mf.e_tot) * HARTREE_EV, checks, guess, storage
 
     gpu = method["accelerator"] in ("cuda", "rocm")
     torch = sys.modules.get("torch")
     if gpu and torch is not None and torch.cuda.is_initialized():
         torch.cuda.empty_cache()
     try:
-        energy, checks, initial_guess = calculate()
+        energy, checks, initial_guess, storage = calculate()
     except Exception as exc:
         message = str(exc).lower()
         if not gpu or not any(token in message for token in
@@ -130,13 +138,14 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None,
     else:
         message = None
     if message is not None:
-        # Leave the exception handler first so its traceback releases the failed SCF arrays.
         print(f"GPU memory allocation failed for {xyz}. Releasing UMA and retrying once.", flush=True)
         _release_gpu_memory()
-        energy, checks, initial_guess = calculate()
+        energy, checks, initial_guess, storage = calculate(host_integrals=True)
     record = {"status": "complete", "quantity": "electronic_energy", "energy_eV": energy,
               "charge": int(charge), "mult": int(mult), "method": method, "initial_guess": initial_guess, "qc": checks,
               "geometry": str(xyz), "protocol_hash": key, "sources": {str(xyz): file_hash(xyz)}}
+    if storage:
+        record["density_fitting_storage"] = storage
     if settings.get("solvent"):
         record["e_smd_eV"] = record["energy_eV"]
     if out:
