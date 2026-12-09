@@ -91,7 +91,8 @@ def prepare(args):
     args.run.mkdir(parents=True, exist_ok=False)
     plan = dict(version=2, remote="/workspace/rap-screen-" + uuid.uuid4().hex,
                 hosts=hosts, basis_sizes=basis_sizes, candidates=sorted(groups, key=lambda g: (-weights[g], g)),
-                python=args.python, reorganization=args.reorganization, stop=not args.keep_running)
+                python=args.python, reorganization=args.reorganization, stop=not args.keep_running,
+                prune_intermediates=not args.keep_intermediates)
     with tarfile.open(args.run / "input.tar.gz", "w:gz", compresslevel=1) as tar:
         tar.add(args.manifest, "library/screening/manifest.csv")
         if preparation.is_file():
@@ -107,8 +108,28 @@ def prepare(args):
     return plan
 
 
+SSH_ATTEMPTS = 3
+SSH_RETRY_DELAY = 5
+
+
+class WorkerDisconnected(ConnectionError):
+    pass
+
+
+def retry_ssh(operation, label):
+    for attempt in range(1, SSH_ATTEMPTS + 1):
+        try:
+            return operation()
+        except (WorkerDisconnected, BrokenPipeError, subprocess.SubprocessError) as exc:
+            if attempt == SSH_ATTEMPTS:
+                raise
+            print(f"{label}: {exc}; reconnecting ({attempt + 1}/{SSH_ATTEMPTS})", flush=True)
+            time.sleep(SSH_RETRY_DELAY)
+
+
 def ssh(host, command, **kwargs):
     return subprocess.run(["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
+                           "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
                            host, command], check=True, **kwargs)
 
 
@@ -178,6 +199,13 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
+def prune_intermediates(gid):
+    for stage in ("uma", "sp/uma_geometry"):
+        for path in (Path("calcs") / stage / gid).rglob("*"):
+            if path.suffix in (".chk", ".traj", ".npy") and path.is_file():
+                path.unlink(missing_ok=True)
+
+
 def worker(gpu, reorganization):
     """Serve one candidate at a time while keeping the GPU model warm."""
     import fcntl
@@ -202,8 +230,16 @@ def worker(gpu, reorganization):
                            reorganization=reorganization)
     fc = None
     for line in sys.stdin:
-        gid = safe_name(line.strip())
+        command = line.strip()
+        prune = command.startswith("prune ")
+        gid = safe_name(command.removeprefix("prune "))
         receipt = Path("receipts") / (gid + ".json")
+        if prune:
+            if read_json(receipt)["status"] != "complete":
+                raise ValueError(f"Cannot prune intermediates for incomplete candidate {gid}")
+            prune_intermediates(gid)
+            print(json.dumps(dict(id=gid, pruned=True)), file=replies, flush=True)
+            continue
         if not receipt.exists():
             started = time.monotonic()
             report = prepare_report(groups[gid], capacities.get(gid), thresholds)
@@ -249,7 +285,7 @@ def connection(host, gpu, plan):
         "set -e",
         f"cd {shlex.quote(plan['remote'])}",
         *cuda_setup(python),
-        f"exec flock gpu-{gpu}.lock {python} -u scripts/orchestrator.py worker {gpu} {reorganization}",
+        f"exec flock -w 30 gpu-{gpu}.lock {python} -u scripts/orchestrator.py worker {gpu} {reorganization}",
     ))
     with subprocess.Popen(["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
                            "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3", host, cmd],
@@ -310,80 +346,176 @@ def dispatch_locked(root, plan):
     results.mkdir(exist_ok=True)
     pending = root / "assigned"
     pending.mkdir(exist_ok=True)
-    leases = {read_json(p)["id"] for p in pending.glob("*.json")}
-    queue = deque(gid for gid in plan["candidates"]
-                  if gid not in leases and not (results / (gid + ".json")).exists())
-    capacities = {(host, gpu): 0 for host, devices in plan["hosts"].items() for gpu in devices}
-    if queue and "basis_sizes" in plan and len(capacities) > 1:
-        capacities = gpu_memory(plan["hosts"])
-    queues = {max(capacities.values()): queue}
-    if len(set(capacities.values())) > 1:
-        queues = memory_queues(queue, plan["basis_sizes"], capacities)
-        for tier, bucket in queues.items():
-            print(f"{tier} GiB GPU tier: {len(bucket)} candidates", flush=True)
-    mutex = threading.Lock()
+    jobs = [gid for gid in plan["candidates"] if not (results / (gid + ".json")).exists()]
+    prune = plan.get("prune_intermediates", False)
 
-    def serve(host, gpu):
-        lease = pending / f"{host}.{gpu}.json"
-        with connection(host, gpu, plan) as proc:
-            while True:
-                if lease.exists():
-                    gid = read_json(lease)["id"]
-                    if (results / (gid + ".json")).exists():
-                        lease.unlink()
-                        continue
-                else:
-                    with mutex:
-                        available = next((bucket for tier, bucket in queues.items()
-                                          if tier <= capacities[host, gpu] and bucket), None)
-                        if available is None:
-                            return
-                        gid = available.popleft()
-                        atomic_write_json(lease, {"id": gid})
-                proc.stdin.write(gid + "\n")
-                proc.stdin.flush()
-                line = proc.stdout.readline()
-                if not line:
-                    raise RuntimeError(f"{host} GPU {gpu} disconnected during {gid}; resume with launch")
-                result = json.loads(line)
-                if result["id"] != gid or result["status"] not in ("complete", "excluded", "failed"):
-                    raise ValueError(f"Invalid worker reply for {gid}")
-                atomic_write_json(results / (gid + ".json"), dict(result, host=host, gpu=gpu))
-                lease.unlink()
-                print(f"{host} GPU {gpu}: {gid} {result['status']}", flush=True)
+    def needs_pruning(gid):
+        result = results / (gid + ".json")
+        return prune and result.is_file() and read_json(result)["status"] == "complete"
 
     ids_file = root / "instances.json"
+    ids = read_json(ids_file) if ids_file.exists() else {}
     if plan["stop"]:
         if not shutil.which("vastai"):
             raise RuntimeError("Install and authenticate the Vast CLI on the controller before launch.")
-        if not ids_file.exists():
-            ids = {}
-            for host in plan["hosts"]:
-                value = ssh(host, 'printf "%s" "${CONTAINER_ID:-$(hostname)}"',
-                            capture_output=True, text=True).stdout.strip()
-                match = re.fullmatch(r"(?:C\.)?([1-9][0-9]*)", value)
-                if not match:
-                    raise ValueError(f"Cannot identify Vast instance for {host} ({value!r})")
-                ids[host] = match[1]
-            if len(set(ids.values())) != len(ids):
-                raise ValueError("Use one SSH alias per distinct Vast instance")
-            if set(ids.values()) - instance_states().keys():
-                raise ValueError("The Vast CLI account cannot see every requested instance")
-            atomic_write_json(ids_file, ids)
-    if queue or leases:
-        with ThreadPoolExecutor(max_workers=sum(map(len, plan["hosts"].values()))) as pool:
-            uploads = [pool.submit(upload, host, plan, root) for host in plan["hosts"]]
-            for task in uploads:
-                task.result()
-            workers = [pool.submit(serve, host, gpu) for host, gpus in plan["hosts"].items() for gpu in gpus]
-            for task in workers:
-                task.result()
+        visible = instance_states() if set(plan["hosts"]) - ids.keys() else {}
+    devices = [(host, gpu) for host, gpus in plan["hosts"].items() for gpu in gpus]
+    memory_file = root / "gpu-memory.json"
+    saved = read_json(memory_file) if memory_file.exists() else {}
+    capacities = {(host, gpu): saved.get(f"{host}.{gpu}", 0) for host, gpu in devices}
+
+    def setup(host):
+        def connect_host():
+            instance = ids.get(host)
+            if plan["stop"] and instance is None:
+                reply = ssh(host, 'printf "%s" "${CONTAINER_ID:-$(hostname)}"',
+                            capture_output=True, text=True)
+                match = re.fullmatch(r"(?:C\.)?([1-9][0-9]*)", reply.stdout.strip())
+                if not match or match[1] not in visible:
+                    raise ValueError(f"Cannot identify an accessible Vast instance for {host}")
+                instance = match[1]
+            memory = gpu_memory({host: plan["hosts"][host]}) if "basis_sizes" in plan else {}
+            return instance, memory
+
+        return retry_ssh(connect_host, host)
+
+    online = set()
+    if jobs or (prune and any(needs_pruning(read_json(path)["id"]) for path in pending.glob("*.json"))):
+        with ThreadPoolExecutor(max_workers=len(plan["hosts"])) as pool:
+            setup_tasks = {host: pool.submit(setup, host) for host in plan["hosts"]}
+            for host, task in setup_tasks.items():
+                try:
+                    instance, memory = task.result()
+                except (OSError, subprocess.SubprocessError) as exc:
+                    print(f"{host}: unavailable after setup retries: {exc}", flush=True)
+                    continue
+                if plan["stop"]:
+                    if instance in ids.values() and ids.get(host) != instance:
+                        raise ValueError("Use one SSH alias per distinct Vast instance")
+                    ids[host] = instance
+                    atomic_write_json(ids_file, ids)
+                capacities.update(memory)
+                online.add(host)
+        with ThreadPoolExecutor(max_workers=len(plan["hosts"])) as pool:
+            uploads = {host: pool.submit(retry_ssh, lambda host=host: upload(host, plan, root), host)
+                       for host in online}
+            for host, task in uploads.items():
+                try:
+                    task.result()
+                except (OSError, subprocess.SubprocessError) as exc:
+                    print(f"{host}: upload unavailable after retries: {exc}", flush=True)
+                    online.remove(host)
+        atomic_write_json(memory_file, {f"{h}.{g}": value for (h, g), value in capacities.items()})
+
+    # Rank the original workload so a disconnect or resume does not change a candidate's tier.
+    queues = {max(capacities.values()): deque(plan["candidates"])}
+    known = {device: value for device, value in capacities.items() if value}
+    if len(set(known.values())) > 1:
+        queues = memory_queues(plan["candidates"], plan["basis_sizes"], known)
+    tiers = {gid: tier for tier, bucket in queues.items() for gid in bucket}
+    unfinished = set(jobs)
+    for tier, bucket in queues.items():
+        queues[tier] = deque(gid for gid in bucket if gid in unfinished)
+        if len(queues) > 1:
+            print(f"{tier} GiB GPU tier: {len(queues[tier])} pending candidates", flush=True)
+    online_devices = {device for device in devices if device[0] in online}
+
+    leases = {}
+    for device in devices:
+        host, gpu = device
+        lease = pending / f"{host}.{gpu}.json"
+        if lease.exists():
+            gid = read_json(lease)["id"]
+            if gid in unfinished and device in online_devices:
+                leases[device] = gid
+                queues[tiers[gid]].remove(gid)
+            elif needs_pruning(gid):
+                if device in online_devices:
+                    leases[device] = gid
+            elif gid not in unfinished or any(capacities[other] >= tiers[gid] for other in online_devices):
+                lease.unlink()
+
+    changed = threading.Condition()
+    in_flight = set(leases)
+
+    def serve(device):
+        host, gpu = device
+        lease = pending / f"{host}.{gpu}.json"
+
+        def request(proc, command):
+            proc.stdin.write(command + "\n")
+            proc.stdin.flush()
+            line = proc.stdout.readline()
+            if not line:
+                raise WorkerDisconnected(f"{host} GPU {gpu} disconnected during {command}")
+            return json.loads(line)
+
+        def work():
+            with connection(host, gpu, plan) as proc:
+                while True:
+                    with changed:
+                        while device not in leases:
+                            available = next((bucket for tier, bucket in queues.items()
+                                              if tier <= capacities[device] and bucket), None)
+                            if available:
+                                gid = available[0]
+                                atomic_write_json(lease, {"id": gid})
+                                available.popleft()
+                                leases[device] = gid
+                                in_flight.add(device)
+                            elif in_flight:
+                                changed.wait()
+                            else:
+                                return
+                        gid = leases[device]
+                    result_path = results / (gid + ".json")
+                    if result_path.exists():
+                        result = read_json(result_path)
+                    else:
+                        result = request(proc, gid)
+                        if result["id"] != gid or result["status"] not in ("complete", "excluded", "failed"):
+                            raise ValueError(f"Invalid worker reply for {gid}")
+                        atomic_write_json(result_path, dict(result, host=host, gpu=gpu))
+                    # Keep the assignment until the worker confirms cleanup, so a reconnect can retry it.
+                    if prune and result["status"] == "complete":
+                        if request(proc, f"prune {gid}") != {"id": gid, "pruned": True}:
+                            raise ValueError(f"Invalid cleanup reply for {gid}")
+                    with changed:
+                        lease.unlink()
+                        del leases[device]
+                        in_flight.remove(device)
+                        changed.notify_all()
+                    print(f"{host} GPU {gpu}: {gid} {result['status']}", flush=True)
+
+        try:
+            retry_ssh(work, f"{host} GPU {gpu}")
+        except (WorkerDisconnected, BrokenPipeError, subprocess.SubprocessError) as exc:
+            print(f"{host} GPU {gpu}: offline for this launch: {exc}", flush=True)
+        finally:
+            with changed:
+                online_devices.discard(device)
+                gid = leases.pop(device, None)
+                if gid is not None:
+                    in_flight.discard(device)
+                    if not (results / (gid + ".json")).exists() and any(
+                            capacities[other] >= tiers[gid] for other in online_devices):
+                        lease.unlink()
+                        queues[tiers[gid]].appendleft(gid)
+                        print(f"{gid}: returned to the {tiers[gid]} GiB queue", flush=True)
+                changed.notify_all()
+
+    if (jobs or leases) and online_devices:
+        with ThreadPoolExecutor(max_workers=len(online_devices)) as pool:
+            for _ in pool.map(serve, sorted(online_devices)):
+                pass
     outcome = summarize(root, plan)
     if any(not (results / (gid + ".json")).is_file() for gid in plan["candidates"]):
-        raise RuntimeError("Collection incomplete; resume with launch")
+        raise RuntimeError("Collection incomplete; restore an eligible GPU and resume with launch")
+    if prune and any(pending.glob("*.json")):
+        print("Some collected candidates still have unconfirmed remote cleanup.", flush=True)
     if plan["stop"]:
         errors = []
-        for host, instance in read_json(ids_file).items():
+        for host, instance in ids.items():
             marker = root / f"stopped-{instance}.json"
             if marker.exists():
                 continue
@@ -393,6 +525,11 @@ def dispatch_locked(root, plan):
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                 print(f"{instance}: {exc}", file=sys.stderr)
                 errors.append(instance)
+        unknown = set(plan["hosts"]) - ids.keys()
+        if unknown:
+            print(f"Check Vast manually for hosts without a confirmed instance ID: {', '.join(sorted(unknown))}",
+                  flush=True)
+            outcome = 1
         if errors:
             raise RuntimeError(f"Stop failed for instances {errors}; rerun launch to retry")
     return outcome
@@ -403,6 +540,8 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     start = commands.add_parser("start", help="Run the shared GPU queue and collect each result")
     start.add_argument("--keep-running", action="store_true", help="leave the Vast instances running after collection")
+    start.add_argument("--keep-intermediates", action="store_true",
+                       help="keep checkpoints, trajectories, and NumPy work files on the Vast workers")
     start.add_argument("--host", type=host_spec, action="append", required=True, metavar="SSH_ALIAS=GPU_IDS")
     start.add_argument("--manifest", type=Path, default=REPO / "library/screening/manifest.csv")
     start.add_argument("--library", type=Path, default=REPO / "library")
