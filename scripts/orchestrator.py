@@ -446,9 +446,12 @@ def dispatch_locked(root, plan):
             proc.stdin.write(command + "\n")
             proc.stdin.flush()
             line = proc.stdout.readline()
-            if not line:
-                raise WorkerDisconnected(f"{host} GPU {gpu} disconnected during {command}")
-            return json.loads(line)
+            if not line.endswith("\n"):
+                raise WorkerDisconnected(f"{host} GPU {gpu}: incomplete reply during {command}")
+            try:
+                return json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise WorkerDisconnected(f"{host} GPU {gpu}: invalid JSON reply during {command}") from exc
 
         def work():
             with connection(host, gpu, plan) as proc:
