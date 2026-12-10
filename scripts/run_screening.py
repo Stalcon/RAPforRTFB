@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from contextlib import ExitStack
+import hashlib
 import json
 import multiprocessing
 import os
@@ -18,13 +19,99 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from core.paths import (
-    DFT, LIBRARY, ROOT, SP, UMA, atomic_write_json, free_energy, load_config,
+    DFT, LIBRARY, RESULTS, ROOT, SP, UMA, atomic_write_json, atomic_write_text, free_energy, load_config,
     read_manifest, safe_name, to_float, write_manifest,
 )
 from core.protocol import load_record
 
 
-def bind_worker(gpu, threads, cpus):
+SOLVATED_PROPERTIES = RESULTS / "solvated_properties"
+
+
+def refine_candidate(rows, args, property_report):
+    from core.modeling import solvate, sp
+    from core.modeling.jobs import state_lock
+    from core.properties.calculate_properties import finish_report
+    from core.properties.context import require_compatible
+    from core.protocol import ACTIVE_SP, digest, file_hash, write_record
+
+    gid = safe_name(rows[0]["id"])
+    baseline_dir = SP / "uma_geometry" / gid
+    directory = SP / "solvated_geometry" / gid
+    files = None
+    if args.baseline_results:
+        receipt = json.loads((args.baseline_results / f"{gid}.json").read_text())
+        baseline = receipt["waves"]
+        files = receipt["files"]
+    else:
+        baseline = json.loads((baseline_dir / "waves.json").read_text())
+    if not baseline or baseline.get("id") != gid or not baseline.get("waves"):
+        raise ValueError(f"{gid} has no baseline electronic redox waves to refine")
+    reference_eV = to_float(baseline["Fc_oxidized_minus_reduced_eV"])
+    by_delta = {int(row["n_e"]): row for row in rows}
+    deltas = sorted({wave[key] for wave in baseline["waves"] for key in ("from_delta", "to_delta")})
+    records = {}
+    with state_lock(directory):
+        for delta in deltas:
+            row = by_delta[delta]
+            state = safe_name(row["state"])
+            if files is None:
+                record = load_record(baseline_dir / state / "result.json")
+                seed = Path(record["geometry"])
+            else:
+                record = json.loads(files[f"calcs/sp/uma_geometry/{gid}/{state}/result.json"])
+                payload = {key: value for key, value in record.items() if key != "record_hash"}
+                if digest(payload) != record.get("record_hash"):
+                    raise ValueError(f"{gid}/{state}: changed baseline record")
+                geometry = record["geometry"]
+                expected = record["sources"][geometry]
+                prefix = f"calcs/uma/{gid}/{state}/"
+                xyz = next((value for path, value in files.items()
+                            if path.startswith(prefix) and geometry.endswith("/" + path)), None)
+                if xyz is None:
+                    raise ValueError(f"{gid}/{state}: selected UMA geometry is missing from the receipt")
+                if hashlib.sha256(xyz.encode("utf-8")).hexdigest() != expected:
+                    raise ValueError(f"{gid}/{state}: changed baseline geometry")
+                seed = directory / state / f"uma-{expected}.xyz"
+                if not seed.is_file() or file_hash(seed) != expected:
+                    atomic_write_text(seed, xyz)
+            if (record.get("status") != "complete" or record.get("geometry_source") != "uma"
+                    or record.get("identity") != row["smiles"] or record.get("id") != gid
+                    or record.get("state") != state or record.get("charge") != int(row["charge"])
+                    or any(record["method"].get(key) != value for key, value in ACTIVE_SP.items())):
+                raise ValueError(f"{gid}/{state}: baseline differs from the active screening protocol")
+            state_dir = directory / state
+            geometry = solvate.optimize(seed, record["charge"], record["mult"], smiles=row["smiles"],
+                                        directory=state_dir / "xtb", threads=args.threads)
+            xyz = geometry["geometry"]
+            energy = sp.single_point(xyz, record["charge"], record["mult"], threads=args.threads,
+                                     memory_mb=args.memory_mb,
+                                     out=state_dir / "conformers" / file_hash(xyz) / "electronic.json")
+            records[delta] = write_record(state_dir / "result.json", {
+                **energy, "id": gid, "state": state, "identity": row["smiles"], "geometry_source": "xtb_alpb",
+                "geometry_protocol_hash": geometry["protocol_hash"],
+                "baseline_record_hash": record["record_hash"],
+            })
+        require_compatible(list(records.values()))
+        waves = []
+        for wave in baseline["waves"]:
+            low, high = sorted((wave["from_delta"], wave["to_delta"]))
+            voltage = records[high]["e_smd_eV"] - records[low]["e_smd_eV"] - reference_eV
+            previous = wave["potential_V_vs_Fc"]
+            waves.append({"from_delta": wave["from_delta"], "to_delta": wave["to_delta"],
+                          "potential_V_vs_Fc": voltage, "baseline_potential_V_vs_Fc": previous,
+                          "potential_shift_V": voltage - previous})
+        atomic_write_json(directory / "waves.json", {
+            "id": gid, "energy_basis": "electronic", "geometry_source": "xtb_alpb",
+            "Fc_oxidized_minus_reduced_eV": reference_eV, "waves": waves,
+            "deferred_states": baseline.get("deferred_states", []),
+        })
+        if not finish_report(property_report, waves, records, args, directory, root=SOLVATED_PROPERTIES):
+            raise RuntimeError("one or more reorganization pairs failed; see the property report")
+    return gid
+
+
+def bind_worker(gpu, threads, cpus, use_uma=True):
     for variable in ("CUDA_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES"):
         os.environ[variable] = gpu
     if cpus:
@@ -37,10 +124,11 @@ def bind_worker(gpu, threads, cpus):
     backend.get_dft_module(accelerator)
     if accelerator == "cuda":
         print(f"GPU {gpu} tensor contraction engine: {backend.cuda_tensor_engine()}", flush=True)
-    if backend.resolve_backend() != accelerator:
+    if use_uma and backend.resolve_backend() != accelerator:
         raise RuntimeError("UMA and DFT must use the selected GPU")
-    import torch
-    torch.set_num_threads(threads)
+    if use_uma:
+        import torch
+        torch.set_num_threads(threads)
 
 
 def reference(final, threads, memory_mb):
@@ -85,6 +173,8 @@ def failed_first_waves(rows, evidence, window):
 
 
 def run_candidate(rows, args, fc, blocked, property_report=None):
+    if getattr(args, "solvate", False):
+        return refine_candidate(rows, args, property_report)
     from core.modeling import uma, dft, sp
     from core.modeling.jobs import state_lock
     final = bool(args.finalists)
@@ -182,31 +272,42 @@ def run(args):
     window = thresholds["redox_window"]
     property_reports = {}
     if getattr(args, "properties", False) and not args.dry_run:
-        from core.properties.calculate_properties import prepare_report, prepared_capacities
+        from core.properties.calculate_properties import PROPERTY_ROOT, prepare_report, prepared_capacities
 
         capacities = prepared_capacities(args.manifest)
+        report_root = SOLVATED_PROPERTIES if getattr(args, "solvate", False) else PROPERTY_ROOT
         excluded = set()
         for gid in sorted(selected):
-            report = prepare_report(groups[gid], capacities.get(gid), thresholds)
+            report = prepare_report(groups[gid], capacities.get(gid), thresholds, root=report_root)
             if report["redox_status"] == "skipped":
                 excluded.add(gid)
             else:
                 property_reports[gid] = (report,)
         selected -= excluded
         print(f"{len(excluded)} candidates below the declared polymer capacity floor", flush=True)
+    refine = getattr(args, "solvate", False)
     blocked = {gid: failed_first_waves(groups[gid], evidence.get(gid, {}), window) for gid in selected}
     atom_limit = getattr(args, "small_atom_limit", 30)
     large, small = deque(), deque()
     sizes = {}
     for gid in selected:
-        xyz = next((LIBRARY / gid / "conformers").glob("conf_*.xyz"))
-        with xyz.open() as stream:
-            sizes[gid] = int(stream.readline())
+        if refine:
+            from rdkit import Chem
+
+            sizes[gid] = Chem.AddHs(Chem.MolFromSmiles(groups[gid][0]["smiles"])).GetNumAtoms()
+        else:
+            xyz = next((LIBRARY / gid / "conformers").glob("conf_*.xyz"))
+            with xyz.open() as stream:
+                sizes[gid] = int(stream.readline())
     for gid in sorted(selected, key=lambda g: (-sizes[g], g)):
         (large if sizes[gid] > atom_limit else small).append(gid)
     print(f"{len(selected)} candidates, {len(large)} above {atom_limit} atoms, {len(small)} at or below", flush=True)
     if args.dry_run or not selected:
         return 0
+    if refine:
+        from core.modeling.solvate import xtb_binary
+
+        xtb_binary()
     devices = args.gpus.split(",")
     if len(set(devices)) != len(devices) or any(not d.isdigit() for d in devices):
         raise ValueError("supply unique numeric GPU IDs")
@@ -223,10 +324,10 @@ def run(args):
                     cpus.update(range(bounds[0], bounds[-1] + 1))
             pools.append(stack.enter_context(ProcessPoolExecutor(
                 max_workers=args.small_workers, mp_context=multiprocessing.get_context("spawn"),
-                initializer=bind_worker, initargs=(gpu, args.threads, cpus))))
+                initializer=bind_worker, initargs=(gpu, args.threads, cpus, not refine))))
         from core.modeling.jobs import state_lock
         fc = None
-        if not args.uma_only:
+        if not args.uma_only and not refine:
             reference_mode = "final" if args.finalists else "screening"
             with state_lock(SP / "references" / reference_mode):
                 fc = pools[0].submit(reference, bool(args.finalists), args.threads, args.memory_mb).result()
@@ -478,6 +579,10 @@ if __name__ == "__main__":
     parser.add_argument("--uma-geometry", action="store_true", help="Calculate DFT/SMD energies directly on UMA geometries")
     parser.add_argument("--uma-conformers", type=int, default=2)
     parser.add_argument("--uma-only", action="store_true", help="stop after gas-phase UMA triage")
+    parser.add_argument("--solvate", action="store_true",
+                        help="Refine previously screened --ids with GFN2-xTB/ALPB and DFT/SMD")
+    parser.add_argument("--baseline-results", type=Path,
+                        help="Collected orchestrator results directory for --solvate; default: local UMA screening records")
     parser.add_argument("--uma-force-hessian", action="store_true", help="use finite differences of UMA forces for the optimizer seed")
     parser.add_argument("--first-wave-evidence", type=Path, help="qualified first-wave intervals by product ID and state")
     selection = parser.add_mutually_exclusive_group()
@@ -491,7 +596,12 @@ if __name__ == "__main__":
                         help="add two cross-geometry single points per reported redox wave")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    args.properties = args.properties or args.reorganization
+    args.properties = args.properties or args.reorganization or args.solvate
+    if args.solvate and (not args.ids or args.uma_only or args.uma_force_hessian
+                         or args.first_wave_only or args.first_wave_evidence):
+        parser.error("--solvate requires --ids and refines the waves already present in the baseline")
+    if args.baseline_results and (not args.solvate or not args.baseline_results.is_dir()):
+        parser.error("--baseline-results requires --solvate and an existing results directory")
     if args.properties and args.uma_only:
         parser.error("property screening requires DFT single points")
     if args.small_atom_limit < 1:

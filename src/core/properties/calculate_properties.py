@@ -7,8 +7,8 @@ from core.selection.scoring import capacity_ceiling_decision, scorecard_row
 PROPERTY_ROOT = RESULTS / "properties"
 
 
-def report_path(gid):
-    return PROPERTY_ROOT / safe_name(gid) / "properties.json"
+def report_path(gid, *, root=PROPERTY_ROOT):
+    return root / safe_name(gid) / "properties.json"
 
 
 def prepared_capacities(manifest):
@@ -19,7 +19,7 @@ def prepared_capacities(manifest):
     return json.loads(path.read_text()).get("capacity", {}) if path.is_file() else {}
 
 
-def prepare_report(rows, prepared, thresholds):
+def prepare_report(rows, prepared, thresholds, *, root=PROPERTY_ROOT):
     gid = rows[0]["id"]
     by_delta = {int(row["n_e"]): row for row in rows}
     rest = by_delta[0]
@@ -65,7 +65,7 @@ def prepare_report(rows, prepared, thresholds):
         "redox_status": "skipped" if below_floor else "pending",
         "reorganization": {"status": "pending"},
     }
-    atomic_write_json(report_path(gid), report)
+    atomic_write_json(report_path(gid, root=root), report)
     return report
 
 
@@ -73,13 +73,13 @@ def _state_checkpoint(directory, record):
     from core.protocol import file_hash
 
     state_dir = directory / record["state"]
-    if record.get("geometry_source") == "uma":
+    if record.get("geometry_source") in ("uma", "xtb_alpb"):
         state_dir = state_dir / "conformers" / file_hash(record["geometry"])
     checkpoint = state_dir / "electronic.chk"
     return checkpoint if checkpoint.is_file() else None
 
 
-def finish_report(report, waves, records, args, directory):
+def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT):
     from core.properties.reorg import nelsen_4pt
 
     report["redox_status"] = "complete"
@@ -128,7 +128,8 @@ def finish_report(report, waves, records, args, directory):
             except Exception as exc:
                 pairs.append({**label, "status": "failed", "error": str(exc)})
         status = "pending" if not pairs else "partial" if any(p["status"] == "failed" for p in pairs) else "complete"
-        report["reorganization"] = {"status": status, "geometry_source": "uma" if args.uma_geometry else "dft",
+        report["reorganization"] = {"status": status, "geometry_source": next(iter(records.values())).get(
+                                        "geometry_source", "uma" if args.uma_geometry else "dft"),
                                     "pairs": pairs}
-    atomic_write_json(report_path(report["id"]), report)
+    atomic_write_json(report_path(report["id"], root=root), report)
     return report["reorganization"]["status"] != "partial"
