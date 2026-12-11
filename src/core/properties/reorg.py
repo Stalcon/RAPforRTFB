@@ -1,4 +1,6 @@
 """Calculate reorganization energies from four-point, solvent, and continuum models."""
+from math import pi, sqrt
+
 from core.paths import to_float
 from .context import require_compatible
 
@@ -91,3 +93,24 @@ def lambda_se_contact(radius_A, eps_s, eps_op, z=1, *, partner_radius_A=None, di
     if min(a, b) <= 0 or d < a + b:
         raise ValueError("positive, nonoverlapping cavities required")
     return COULOMB_EV_A * z**2 * (1 / (2 * a) + 1 / (2 * b) - 1 / d) * _pekar(eps_s, eps_op)
+
+
+def sasa_radius(geometry, probe_radius_A):
+    """Return the radius of a sphere with the same solvent-accessible area."""
+    from rdkit import Chem
+    from rdkit.Chem import rdFreeSASA
+
+    probe_radius_A = to_float(probe_radius_A)
+    if probe_radius_A <= 0:
+        raise ValueError("positive solvent probe radius required")
+    molecule = Chem.MolFromXYZFile(str(geometry))
+    if molecule is None or not molecule.GetNumAtoms():
+        raise ValueError(f"could not read geometry for solvent-accessible area: {geometry}")
+    periodic_table = Chem.GetPeriodicTable()
+    radii = [periodic_table.GetRvdw(atom.GetAtomicNum()) for atom in molecule.GetAtoms()]
+    options = rdFreeSASA.SASAOpts()
+    options.probeRadius = probe_radius_A
+    area = to_float(rdFreeSASA.CalcSASA(molecule, radii, opts=options))
+    if area <= 0:
+        raise ValueError(f"nonpositive solvent-accessible area: {geometry}")
+    return sqrt(area / (4 * pi))

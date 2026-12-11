@@ -107,7 +107,7 @@ def refine_candidate(rows, args, property_report):
             "deferred_states": baseline.get("deferred_states", []),
         })
         if not finish_report(property_report, waves, records, args, directory, root=SOLVATED_PROPERTIES):
-            raise RuntimeError("one or more reorganization pairs failed; see the property report")
+            raise RuntimeError("one or more reorganization estimates failed; see the property report")
     return gid
 
 
@@ -583,6 +583,12 @@ if __name__ == "__main__":
                         help="Refine previously screened --ids with GFN2-xTB/ALPB and DFT/SMD")
     parser.add_argument("--baseline-results", type=Path,
                         help="Collected orchestrator results directory for --solvate; default: local UMA screening records")
+    parser.add_argument("--outer-sphere", action="store_true",
+                        help="Estimate solvent reorganization for each refined redox wave")
+    parser.add_argument("--mediator-radius", type=float, metavar="ANGSTROM",
+                        help="Effective mediator radius for the two-sphere estimate")
+    parser.add_argument("--mediator-distance", type=float, metavar="ANGSTROM",
+                        help="Center-to-center separation for the two-sphere estimate (default: contact)")
     parser.add_argument("--uma-force-hessian", action="store_true", help="use finite differences of UMA forces for the optimizer seed")
     parser.add_argument("--first-wave-evidence", type=Path, help="qualified first-wave intervals by product ID and state")
     selection = parser.add_mutually_exclusive_group()
@@ -602,6 +608,21 @@ if __name__ == "__main__":
         parser.error("--solvate requires --ids and refines the waves already present in the baseline")
     if args.baseline_results and (not args.solvate or not args.baseline_results.is_dir()):
         parser.error("--baseline-results requires --solvate and an existing results directory")
+    if args.outer_sphere and not args.solvate:
+        parser.error("--outer-sphere requires --solvate")
+    if args.mediator_radius is not None and not args.outer_sphere:
+        parser.error("--mediator-radius requires --outer-sphere")
+    if args.mediator_distance is not None and args.mediator_radius is None:
+        parser.error("--mediator-distance requires --mediator-radius")
+    for name in ("mediator_radius", "mediator_distance"):
+        value = getattr(args, name)
+        if value is not None:
+            try:
+                valid = to_float(value) > 0
+            except ValueError:
+                valid = False
+            if not valid:
+                parser.error(f"--{name.replace('_', '-')} requires a positive finite value")
     if args.properties and args.uma_only:
         parser.error("property screening requires DFT single points")
     if args.small_atom_limit < 1:

@@ -79,6 +79,57 @@ def _state_checkpoint(directory, record):
     return checkpoint if checkpoint.is_file() else None
 
 
+def outer_sphere_report(waves, records, *, mediator_radius_A=None, distance_A=None):
+    from functools import cache
+    from core.properties.reorg import lambda_o, lambda_se_contact, sasa_radius
+
+    solvent = load_config("electrolyte")["solvent"]
+    probe_radius = solvent["probe_radius_A"]
+    eps_s, eps_op = solvent["eps_r"], solvent["eps_optical"]
+
+    @cache
+    def state_radius(delta):
+        return sasa_radius(records[delta]["geometry"], probe_radius)
+
+    pairs = []
+    for wave in waves:
+        start, end = wave["from_delta"], wave["to_delta"]
+        pair = {"from_delta": start, "to_delta": end}
+        try:
+            initial, final = records[start], records[end]
+            if any(record["method"].get("solvent") != solvent["name"] for record in (initial, final)):
+                raise ValueError("outer-sphere solvent must match both electronic records")
+            electrons = abs(final["charge"] - initial["charge"])
+            if electrons != 1:
+                raise ValueError("outer-sphere estimate requires an adjacent one-electron wave")
+            initial_radius, final_radius = state_radius(start), state_radius(end)
+            radius = (initial_radius + final_radius) / 2
+            if mediator_radius_A is None:
+                energy = lambda_o(radius, eps_s, eps_op, electrons)
+            else:
+                separation = radius + mediator_radius_A if distance_A is None else distance_A
+                energy = lambda_se_contact(radius, eps_s, eps_op, electrons,
+                                           partner_radius_A=mediator_radius_A, distance_A=separation)
+                pair["center_distance_A"] = separation
+            pair.update(status="complete", lambda_outer_eV=energy, charge_transfer_e=electrons,
+                        from_radius_A=initial_radius, to_radius_A=final_radius, candidate_radius_A=radius)
+        except (OSError, ValueError, RuntimeError) as exc:
+            pair.update(status="failed", error=str(exc))
+        pairs.append(pair)
+    comparison = {
+        "status": "pending" if not pairs else "partial" if any(p["status"] == "failed" for p in pairs) else "complete",
+        "model": "born_single_cavity" if mediator_radius_A is None else "marcus_two_sphere",
+        "solvent": solvent["name"], "eps_static": eps_s, "eps_optical": eps_op,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": probe_radius, "geometry_source": next(iter(records.values()), {}).get("geometry_source"),
+        "pairs": pairs,
+    }
+    if mediator_radius_A is not None:
+        comparison.update(mediator_radius_A=mediator_radius_A,
+                          distance_model="contact" if distance_A is None else "specified")
+    return comparison
+
+
 def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT):
     from core.properties.reorg import nelsen_4pt
 
@@ -101,6 +152,9 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
         if report["ideal_repeat"]:
             branch["estimated_repeat_window_mAh_g"] = descriptors.capacity(
                 report["ideal_repeat"]["mass_g_mol"], abs(delta))
+    if getattr(args, "outer_sphere", False):
+        report["outer_sphere"] = outer_sphere_report(
+            waves, records, mediator_radius_A=args.mediator_radius, distance_A=args.mediator_distance)
     if args.reorganization:
         from core.modeling.sp import single_point
         from core.properties.context import require_compatible
@@ -132,4 +186,4 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
                                         "geometry_source", "uma" if args.uma_geometry else "dft"),
                                     "pairs": pairs}
     atomic_write_json(report_path(report["id"], root=root), report)
-    return report["reorganization"]["status"] != "partial"
+    return all(report[name]["status"] != "partial" for name in ("reorganization", "outer_sphere") if name in report)

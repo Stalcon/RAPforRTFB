@@ -3,7 +3,8 @@
         "name": "acetonitrile",
         "model": "SMD",
         "eps_r":37.5,
-        "eps_optical":1.806
+        "eps_optical":1.806,
+        "probe_radius_A": 2.2
     },
     "reference": {
         "she_abs": 4.44,
