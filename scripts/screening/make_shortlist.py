@@ -1,6 +1,7 @@
-"""Shortlist canidates from a screening run"""
+"""Shortlist candidates from a screening run."""
 import argparse
 from collections import Counter
+from itertools import zip_longest
 import json
 from pathlib import Path
 from statistics import mean
@@ -8,7 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from core.paths import safe_name, to_float
+from core.paths import load_config, safe_name, to_float
 from core.selection.output import raw_pareto_front, write_table
 
 
@@ -67,7 +68,72 @@ def screening_rows(report):
         }
 
 
-def make_shortlist(run, output):
+def pareto_fronts(screened):
+    pools = {
+        pool: [row for row in screened if row["electrode_pool"] == pool
+               and row["usable_electrons"] > 0 and row["repeat_window_capacity_mAh_g"] is not None]
+        for pool in ("anolyte", "catholyte")
+    }
+    while any(pools.values()):
+        fronts = []
+        for pool, cohort in pools.items():
+            front = raw_pareto_front(
+                cohort, pool=pool, e_key="mean_usable_potential_V_vs_Fc", cap_key="repeat_window_capacity_mAh_g",
+            )
+            fronts.append(front)
+            front_ids = {row["id"] for row in front}
+            pools[pool] = [row for row in cohort if row["id"] not in front_ids]
+        yield fronts
+
+
+def select_shortlist(screened, size=None):
+    fronts = pareto_fronts(screened)
+    first = next(fronts, ([], []))
+    if size is None:
+        return [*first[0], *first[1]]
+
+    selected = {}
+
+    def add(rows, reason, limit):
+        for row in rows:
+            selected.setdefault(row["id"], {**row, "selection_reason": reason})
+            if len(selected) >= limit:
+                break
+
+    def by_electrode(layer):
+        ranked = [sorted(front, key=lambda row: -row["repeat_window_capacity_mAh_g"]) for front in layer]
+        for pair in zip_longest(*ranked):
+            yield from (row for row in pair if row is not None)
+
+    add(by_electrode(first), "pareto_front", size)
+    if len(selected) == size:
+        return list(selected.values())
+
+    lower, upper = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
+    borderline = []
+    for row in screened:
+        if row["next_wave_inside_window"] is False:
+            voltage = to_float(row["next_wave_potential_V_vs_Fc"])
+            distance = max(lower - voltage, voltage - upper)
+            if distance > 0:
+                borderline.append((distance, row))
+    borderline.sort(key=lambda item: (item[0], item[1]["id"]))
+    borderline = [row for _, row in borderline]
+
+    # Use about a quarter of the extra slots to test waves just outside the window.
+    cutoff_limit = len(selected) + (size - len(selected) + 3) // 4
+    add(borderline, "near_voltage_cutoff", cutoff_limit)
+    if len(selected) < size:
+        for layer in fronts:
+            add(by_electrode(layer), "next_pareto_front", size)
+            if len(selected) == size:
+                break
+    if len(selected) < size:
+        add(borderline, "near_voltage_cutoff", size)
+    return list(selected.values())
+
+
+def make_shortlist(run, output, size=None):
     plan = json.loads((run / "plan.json").read_text())
     candidates = sorted({safe_name(gid) for gid in plan["candidates"]})
     audit, screened = [], []
@@ -82,12 +148,7 @@ def make_shortlist(run, output):
             else:
                 screened.extend(rows)
 
-    shortlist = []
-    for pool in ("anolyte", "catholyte"):
-        cohort = [row for row in screened if row["electrode_pool"] == pool and row["usable_electrons"] > 0]
-        shortlist.extend(raw_pareto_front(
-            cohort, pool=pool, e_key="mean_usable_potential_V_vs_Fc", cap_key="repeat_window_capacity_mAh_g",
-        ))
+    shortlist = select_shortlist(screened, size)
     write_table(audit, output / "candidate_audit.csv")
     write_table(screened, output / "screening.csv")
     write_table(shortlist, output / "shortlist.csv")
@@ -97,6 +158,8 @@ def make_shortlist(run, output):
         row["reorganization_status"] or "unreported" for row in audit if row["redox_status"] == "usable"
     )))
     print("Shortlisted rows by electrode:", dict(Counter(row["electrode_pool"] for row in shortlist)))
+    if size is not None:
+        print(f"Shortlisted {len(shortlist)} of {size} requested unique candidates.")
     print(f"Tables: {output}")
 
 
@@ -104,10 +167,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True, help="Vast run directory containing plan.json and results/")
     parser.add_argument("--output", type=Path, help="Output directory (default: shortlist/ inside the run)")
+    parser.add_argument("--size", type=int, help="Target number of unique candidates (default: first Pareto fronts)")
     args = parser.parse_args()
     if not (args.run / "plan.json").is_file() or not (args.run / "results").is_dir():
         parser.error("--run must contain plan.json and a results directory")
-    make_shortlist(args.run, args.output or args.run / "shortlist")
+    if args.size is not None and args.size < 1:
+        parser.error("--size must be positive")
+    make_shortlist(args.run, args.output or args.run / "shortlist", args.size)
 
 
 if __name__ == "__main__":
