@@ -1,0 +1,114 @@
+"""Shortlist canidates from a screening run"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+from statistics import mean
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from core.paths import safe_name, to_float
+from core.selection.output import raw_pareto_front, write_table
+
+
+def audit_candidate(gid, path):
+    audit = {"id": gid, "receipt_status": None, "redox_status": "missing",
+             "reorganization_status": None, "redox_waves": 0, "error": None}
+    try:
+        receipt = json.loads(path.read_text())
+    except FileNotFoundError:
+        return audit, None
+    except (OSError, ValueError) as exc:
+        return dict(audit, redox_status="invalid_receipt", error=str(exc)), None
+    if not isinstance(receipt, dict) or receipt.get("id") != gid:
+        return dict(audit, redox_status="invalid_receipt", error="Receipt ID differs from plan"), None
+
+    report = receipt.get("properties")
+    audit.update(receipt_status=receipt.get("status"), error=receipt.get("error"))
+    if not isinstance(report, dict) or report.get("id") != gid:
+        return dict(audit, redox_status="invalid_receipt", error="Missing or mismatched property report"), None
+    waves = report.get("redox_screen") or []
+    if not isinstance(waves, list):
+        return dict(audit, redox_status="invalid_receipt", error="Redox waves must be a list"), None
+    redox = report.get("redox_status")
+    if redox == "skipped":
+        status = "capacity_excluded"
+    elif redox == "complete":
+        status = "usable" if waves else "no_redox_waves"
+    else:
+        status = "failed" if receipt.get("status") == "failed" else "pending"
+    audit.update(redox_status=status, redox_waves=len(waves),
+                 reorganization_status=(report.get("reorganization") or {}).get("status"))
+    return audit, report if status == "usable" else None
+
+
+def screening_rows(report):
+    """Use the recorded contiguous electron count and repeat-unit capacity."""
+    waves = {(wave["from_delta"], wave["to_delta"]): wave for wave in report["redox_screen"]}
+    for branch, direction, pool in (("reduction", -1, "anolyte"), ("oxidation", 1, "catholyte")):
+        if (0, direction) not in waves:
+            continue
+        capacity = report["molecular_capacity"][branch]
+        electrons = int(capacity["electrons_inside_screening_window"])
+        potentials = [to_float(waves[(step * direction, (step + 1) * direction)]["potential_V_vs_Fc"])
+                      for step in range(electrons)]
+        next_wave = waves.get((electrons * direction, (electrons + 1) * direction))
+        repeat_capacity = capacity.get("estimated_repeat_window_mAh_g")
+        yield {
+            "id": report["id"], "smiles": report.get("smiles"), "electrode_pool": pool,
+            "branch": branch, "usable_electrons": electrons,
+            "mean_usable_potential_V_vs_Fc": mean(potentials) if potentials else None,
+            "usable_wave_potentials_V_vs_Fc": json.dumps(potentials),
+            "repeat_window_capacity_mAh_g": to_float(repeat_capacity) if repeat_capacity is not None else None,
+            "next_wave_potential_V_vs_Fc": next_wave["potential_V_vs_Fc"] if next_wave else None,
+            "next_wave_inside_window": next_wave["inside_configured_window"] if next_wave else None,
+            "reorganization_status": (report.get("reorganization") or {}).get("status"),
+        }
+
+
+def make_shortlist(run, output):
+    plan = json.loads((run / "plan.json").read_text())
+    candidates = sorted({safe_name(gid) for gid in plan["candidates"]})
+    audit, screened = [], []
+    for gid in candidates:
+        entry, report = audit_candidate(gid, run / "results" / f"{gid}.json")
+        audit.append(entry)
+        if report is not None:
+            try:
+                rows = list(screening_rows(report))
+            except (KeyError, TypeError, ValueError) as exc:
+                entry.update(redox_status="invalid_receipt", error=f"Invalid screening data: {exc}")
+            else:
+                screened.extend(rows)
+
+    shortlist = []
+    for pool in ("anolyte", "catholyte"):
+        cohort = [row for row in screened if row["electrode_pool"] == pool and row["usable_electrons"] > 0]
+        shortlist.extend(raw_pareto_front(
+            cohort, pool=pool, e_key="mean_usable_potential_V_vs_Fc", cap_key="repeat_window_capacity_mAh_g",
+        ))
+    write_table(audit, output / "candidate_audit.csv")
+    write_table(screened, output / "screening.csv")
+    write_table(shortlist, output / "shortlist.csv")
+    print(f"Planned candidates: {len(candidates)}")
+    print("Redox outcomes:", dict(Counter(row["redox_status"] for row in audit)))
+    print("Reorganization outcomes for usable redox results:", dict(Counter(
+        row["reorganization_status"] or "unreported" for row in audit if row["redox_status"] == "usable"
+    )))
+    print("Shortlisted rows by electrode:", dict(Counter(row["electrode_pool"] for row in shortlist)))
+    print(f"Tables: {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True, help="Vast run directory containing plan.json and results/")
+    parser.add_argument("--output", type=Path, help="Output directory (default: shortlist/ inside the run)")
+    args = parser.parse_args()
+    if not (args.run / "plan.json").is_file() or not (args.run / "results").is_dir():
+        parser.error("--run must contain plan.json and a results directory")
+    make_shortlist(args.run, args.output or args.run / "shortlist")
+
+
+if __name__ == "__main__":
+    main()
