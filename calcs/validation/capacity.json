@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "scope": "Dry theoretical capacity arithmetic and resting counterion mass accounting",
+  "results": [
+    {
+      "name": "PTMA",
+      "formula": "C13H22NO3",
+      "electrons": 1,
+      "expected_counterions": 0,
+      "actual_counterions": 0,
+      "formula_mass_g_mol": 240.32300000000004,
+      "calculated_mass_g_mol": 240.32300000000004,
+      "reference_type": "literature",
+      "reference_mAh_g": 111.52,
+      "calculated_mAh_g": 111.52274707523253,
+      "difference_mAh_g": 0.0027470752325342573,
+      "tolerance_mAh_g": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Poly(1,4-anthraquinone)",
+      "formula": "C14H6O2",
+      "electrons": 2,
+      "expected_counterions": 0,
+      "actual_counterions": 0,
+      "formula_mass_g_mol": 206.2,
+      "calculated_mass_g_mol": 206.2,
+      "reference_type": "literature",
+      "reference_mAh_g": 260,
+      "calculated_mAh_g": 259.95617017809036,
+      "difference_mAh_g": -0.04382982190963958,
+      "tolerance_mAh_g": 0.5,
+      "passed": true
+    },
+    {
+      "name": "Vinylbenzyl alcohol mass control",
+      "formula": "C9H10O",
+      "electrons": 1,
+      "expected_counterions": 0,
+      "actual_counterions": 0,
+      "formula_mass_g_mol": 134.178,
+      "calculated_mass_g_mol": 134.178,
+      "reference_type": "formula control",
+      "reference_mAh_g": 199.74571092131347,
+      "calculated_mAh_g": 199.74571945744543,
+      "difference_mAh_g": 8.536131957725956e-06,
+      "tolerance_mAh_g": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Pyridinium with PF6",
+      "formula": "C14H14NF6P",
+      "electrons": 1,
+      "expected_counterions": 1,
+      "actual_counterions": 1,
+      "formula_mass_g_mol": 341.23499999999996,
+      "calculated_mass_g_mol": 341.235,
+      "reference_type": "formula control",
+      "reference_mAh_g": 78.542587952584,
+      "calculated_mAh_g": 78.54259130910108,
+      "difference_mAh_g": 3.356517083830113e-06,
+      "tolerance_mAh_g": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Carboxylate with tetrabutylammonium",
+      "formula": "C27H47NO3",
+      "electrons": 1,
+      "expected_counterions": 1,
+      "actual_counterions": 1,
+      "formula_mass_g_mol": 433.67699999999996,
+      "calculated_mass_g_mol": 433.6769999999999,
+      "reference_type": "formula control",
+      "reference_mAh_g": 61.80055663546834,
+      "calculated_mAh_g": 61.80055927651482,
+      "difference_mAh_g": 2.6410464784021315e-06,
+      "tolerance_mAh_g": 0.05,
+      "passed": true
+    }
+  ]
+}

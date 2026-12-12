@@ -1,0 +1,6 @@
+name,formula,electrons,expected_counterions,actual_counterions,formula_mass_g_mol,calculated_mass_g_mol,reference_type,reference_mAh_g,calculated_mAh_g,difference_mAh_g,tolerance_mAh_g,passed
+PTMA,C13H22NO3,1,0,0,240.32300000000004,240.32300000000004,literature,111.52,111.52274707523253,0.0027470752325342573,0.5,True
+"Poly(1,4-anthraquinone)",C14H6O2,2,0,0,206.2,206.2,literature,260,259.95617017809036,-0.04382982190963958,0.5,True
+Vinylbenzyl alcohol mass control,C9H10O,1,0,0,134.178,134.178,formula control,199.74571092131347,199.74571945744543,8.536131957725956e-06,0.05,True
+Pyridinium with PF6,C14H14NF6P,1,1,1,341.23499999999996,341.235,formula control,78.542587952584,78.54259130910108,3.356517083830113e-06,0.05,True
+Carboxylate with tetrabutylammonium,C27H47NO3,1,1,1,433.67699999999996,433.6769999999999,formula control,61.80055663546834,61.80055927651482,2.6410464784021315e-06,0.05,True

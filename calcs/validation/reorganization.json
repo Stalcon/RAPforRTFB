@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "id": "06ASFG",
+  "smiles": "c1ccccc1",
+  "mode": "replay",
+  "channel": "hole",
+  "reference_eV": 0.3259,
+  "reference_replay": {
+    "oxidized_distortion_eV": 0.167,
+    "reduced_distortion_eV": 0.1589,
+    "four_point_sum_eV": 0.3259,
+    "surface": "gas",
+    "minimum_consistent": true,
+    "scope": "electronic distortion costs; not a measured transfer rate"
+  },
+  "reference_rounding_error_eV": 0.0,
+  "scope": "Gas-phase computed comparator at a different electronic level.",
+  "input_hashes": {
+    "/mnt/c/users/samee/documents/scifairpc/rapforrtfb/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+  }
+}
