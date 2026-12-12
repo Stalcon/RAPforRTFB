@@ -4,12 +4,12 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
-from statistics import mean
-from math import sqrt
+import sys
 
 from ase.io import read
 
-from common import (OUTPUT, REFERENCE_DATA, calculation_options, input_hashes, resources,
+from common import (screening_seeds, screening_geometry, refine_geometry, error_metrics,
+                    OUTPUT, REFERENCE_DATA, calculation_options, input_hashes, resources,
                      run_report, seed_xyz, state_free_energy)
 from core.paths import to_float
 from core.properties.potentials import disproportionation, redox_potential
@@ -36,12 +36,9 @@ def first_charge(row):
 
 
 def scores(rows):
-    errors = [r["error_V"] for r in rows]
-    if not errors:
-        return {"n": 0}
-    return {"n": len(errors), "MAE_V": mean(map(abs, errors)),
-            "RMSE_V": sqrt(mean(e * e for e in errors)), "bias_V": mean(errors),
-            "max_abs_error_V": max(map(abs, errors))}
+    metrics = error_metrics([r["calc_V"] for r in rows], [r["exp_V"] for r in rows])
+    return {key if key in ("n", "pearson", "spearman") else key + "_V": value
+            for key, value in metrics.items()}
 
 
 def summarize(rows):
@@ -107,6 +104,8 @@ def run(args):
                 raise ValueError(f"inconsistent identity or charge for {gid}:{state}")
             requirements[key] = current
 
+    if args.mode == "screening":
+        return paired_screening(args, rows, requirements, hashes)
     records, failures = {}, {}
     for (gid, state), (smiles, charge) in requirements.items():
         key = gid, state
@@ -152,10 +151,117 @@ def run(args):
             "results": results, "summary": summarize(results)}
 
 
+def paired_screening(args, rows, requirements, hashes):
+    from core.modeling.sp import single_point
+    from core.properties.context import require_compatible
+    from core.protocol import ACTIVE_SP
+    from core.selection.output import write_table
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from run_screening import reference
+
+    if args.out == OUTPUT / "redox.json":
+        args.out = OUTPUT / f"screening_{args.panel}.json"
+    root = args.work_dir / "screening" / args.panel
+    from core.modeling.solvate import xtb_binary
+    xtb_binary()
+    limits = resources(args)
+    neutral, oxidized = reference(False, directory=root / "ferrocene", **limits)
+    fc = oxidized["e_smd_eV"] - neutral["e_smd_eV"]
+    hashes.update(input_hashes(FC_SEEDS / "neutral.xyz", FC_SEEDS / "oxidized.xyz"))
+    states = {"initial": {}, "refined": {}}
+    seeds, failures, limited = {}, {}, []
+    for (gid, state), (smiles, charge) in requirements.items():
+        if gid == "ferrocene":
+            continue
+        print(f"Benchmark {gid} {state}", flush=True)
+        directory = root / gid / state
+        stage = "initial"
+        try:
+            if gid not in seeds:
+                seeds[gid] = screening_seeds(smiles, root / gid / "conformers")
+            xyz, mult, complete = screening_geometry(smiles, seeds[gid], charge, directory)
+            if not complete:
+                limited.append(f"{gid}:{state}")
+            for stage, records in states.items():
+                if stage == "refined":
+                    xyz = refine_geometry(smiles, xyz, charge, mult, directory, args.threads)
+                record = single_point(xyz, charge, mult, out=directory / stage / "electronic.json", **limits)
+                require_compatible([record, neutral, oxidized])
+                records[gid, state] = record
+        except Exception as exc:
+            failures[f"{stage}:{gid}:{state}"] = str(exc)
+            print(f"{stage} failed for {gid} {state}: {exc}", flush=True)
+
+    results = []
+    for row in rows:
+        gid, high, low = endpoints(row)
+        result = {key: row[key] for key in ("id", "name", "family", "wave", "study_id", "event", "exp_V")}
+        for stage, records in states.items():
+            value = None
+            if (gid, high) in records and (gid, low) in records:
+                value = records[gid, high]["e_smd_eV"] - records[gid, low]["e_smd_eV"] - fc
+            result[stage + "_V"] = value
+            result[stage + "_error_V"] = None if value is None else value - row["exp_V"]
+        results.append(result)
+    paired = [r for r in results if r["initial_V"] is not None and r["refined_V"] is not None]
+
+    def statistics(stage, cohort):
+        return summarize([dict(r, calc_V=r[stage + "_V"], error_V=r[stage + "_error_V"])
+                          for r in cohort if r[stage + "_V"] is not None])
+
+    write_table(results, args.out.with_suffix(".csv"))
+    report = {"status": "complete" if len(paired) == len(rows) else "incomplete",
+              "mode": args.mode, "panel": args.panel, "requested_endpoints": len(rows),
+              "matched_endpoints": len(paired), "state_failures": failures, "limited_sampling": limited,
+              "reference_eV": fc, "single_point": ACTIVE_SP, "input_hashes": hashes,
+              "scope": "Measured soluble parent potentials in MeCN vs Fc. Electronic energies, parity spins.",
+              "state_hashes": {stage: {f"{gid}:{state}": rec["record_hash"]
+                                      for (gid, state), rec in records.items()} for stage, records in states.items()},
+              "results": results, "summary": {stage: statistics(stage, results) for stage in states},
+              "matched": {stage: statistics(stage, paired) for stage in states}}
+    if paired:
+        report["absolute_error_improved"] = sum(abs(r["refined_error_V"]) < abs(r["initial_error_V"]) for r in paired)
+        report["change_in_MAE_V"] = (report["matched"]["refined"]["overall"]["MAE_V"]
+                                     - report["matched"]["initial"]["overall"]["MAE_V"])
+        from core.paths import atomic_write_json
+        atomic_write_json(args.out, report)
+        plot_errors(paired, args.out)
+    return report
+
+
+def plot_errors(rows, path):
+    from statistics import mean
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 2, figsize=(11, 9), layout="constrained")
+    limits = [r[k] for r in rows for k in ("exp_V", "initial_V", "refined_V")]
+    families = sorted({r["family"] for r in rows})
+    for index, (stage, color) in enumerate([("initial", "#295789"), ("refined", "#c65129")]):
+        ax = axes[0, index]
+        ax.scatter([r["exp_V"] for r in rows], [r[stage+"_V"] for r in rows], color=color)
+        ax.plot([min(limits), max(limits)], [min(limits), max(limits)], "--", color="gray")
+        ax.set(title=stage.capitalize(), xlabel="Measured (V vs Fc)", ylabel="Predicted (V vs Fc)", aspect="equal")
+        errors = [r[stage+"_error_V"] for r in rows]
+        axes[1, 0].scatter(errors, range(len(rows)), label=stage, color=color, s=14)
+        means = [mean(abs(r[stage+"_error_V"]) for r in rows if r["family"] == f)
+                 for f in families]
+        axes[1, 1].barh([i + .36*index for i in range(len(families))], means, height=.35, color=color)
+    axes[1, 0].axvline(0, color="gray", ls="--")
+    axes[1, 0].set(xlabel="Predicted minus measured (V)", ylabel="Matched endpoint index")
+    axes[1, 0].legend()
+    axes[1, 1].set_yticks([i+.18 for i in range(len(families))], families)
+    axes[1, 1].set_xlabel("Mean absolute error (V)")
+    fig.suptitle(f"Measured parent potentials in acetonitrile ({len(rows)} paired steps)")
+    for extension in (".png", ".pdf"):
+        fig.savefig(path.with_suffix(extension), dpi=300)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel", choices=("primary", "bmepz"), default="primary")
-    parser.add_argument("--mode", choices=("replay", "fresh"), default="replay")
+    parser.add_argument("--mode", choices=("replay", "fresh", "screening"), default="replay")
     parser.add_argument("--id", dest="ids", action="append", help="Select an exact panel ID, repeatable.")
     parser.add_argument("--thermal-model", choices=("qrrho", "rrho"), default="qrrho")
     parser.add_argument("--work-dir", type=Path, default=OUTPUT / "redox_states")

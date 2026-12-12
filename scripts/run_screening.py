@@ -131,11 +131,11 @@ def bind_worker(gpu, threads, cpus, use_uma=True):
         torch.set_num_threads(threads)
 
 
-def reference(final, threads, memory_mb):
+def reference(final, threads, memory_mb, *, directory=None):
     from core.modeling.dft import optimize_state
     from core.modeling.sp import single_point
     from core.protocol import SCREEN_GEOMETRY
-    root = SP / "references" / ("final" if final else "screening")
+    root = directory or SP / "references" / ("final" if final else "screening")
     records = []
     for label, charge, spin in (("neutral", 0, 1), ("oxidized", 1, 2)):
         seed = ROOT / "data/validation/ferrocene" / (label + ".xyz")
