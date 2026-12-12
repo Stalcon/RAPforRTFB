@@ -1,0 +1,1764 @@
+{
+  "status": "incomplete",
+  "mode": "screening",
+  "channel": "hole",
+  "requested": 30,
+  "matched_gas_eV": {
+    "initial_gas_four_point_sum_eV": {
+      "n": 24,
+      "MAE": 0.1995389147838553,
+      "RMSE": 0.4366680029266419,
+      "bias": 0.1785949708303276,
+      "max_abs_error": 2.008765123254058,
+      "pearson": 0.6079368463664623,
+      "spearman": 0.8930434782608694
+    },
+    "initial_gas_oxidized_distortion_eV": {
+      "n": 24,
+      "MAE": 0.13104323076526928,
+      "RMSE": 0.2889530175164406,
+      "bias": 0.10715198287115106,
+      "max_abs_error": 1.3090981604676752,
+      "pearson": 0.4851212500281915,
+      "spearman": 0.8356521739130435
+    },
+    "initial_gas_reduced_distortion_eV": {
+      "n": 24,
+      "MAE": 0.07157506834944541,
+      "RMSE": 0.15450563194290354,
+      "bias": 0.07143548795917655,
+      "max_abs_error": 0.6996669627863826,
+      "pearson": 0.8086480642107688,
+      "spearman": 0.906086956521739
+    },
+    "refined_gas_four_point_sum_eV": {
+      "n": 24,
+      "MAE": 0.12744836723999828,
+      "RMSE": 0.2279919337198124,
+      "bias": -0.0454283596259204,
+      "max_abs_error": 0.7655049388892716,
+      "pearson": 0.6155149262264246,
+      "spearman": 0.6791304347826086
+    },
+    "refined_gas_oxidized_distortion_eV": {
+      "n": 24,
+      "MAE": 0.09564231649150307,
+      "RMSE": 0.1898016966908887,
+      "bias": -0.03669675916231848,
+      "max_abs_error": 0.7071071038800234,
+      "pearson": 0.38584952039208315,
+      "spearman": 0.6826086956521739
+    },
+    "refined_gas_reduced_distortion_eV": {
+      "n": 24,
+      "MAE": 0.06113030521383889,
+      "RMSE": 0.07779711741518311,
+      "bias": -0.008739100463601924,
+      "max_abs_error": 0.1924889668098098,
+      "pearson": 0.8131297773952476,
+      "spearman": 0.7626086956521738
+    }
+  },
+  "results": [
+    {
+      "status": "incomplete",
+      "id": "06ASFG",
+      "smiles": "c1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.3259,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.167,
+        "reduced_distortion_eV": 0.1589,
+        "four_point_sum_eV": 0.3259,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.15797142740211711,
+          "reduced_distortion_eV": 0.1768998162351636,
+          "four_point_sum_eV": 0.3348712436372807,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.14571642923510808,
+          "reduced_distortion_eV": 0.17041486662583338,
+          "four_point_sum_eV": 0.31613129586094146,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.016287844295220566,
+          "reduced_distortion_eV": 0.3601058064123208,
+          "four_point_sum_eV": 0.34381796211710025,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.017483088618064357,
+          "reduced_distortion_eV": 0.35915367791403696,
+          "four_point_sum_eV": 0.3416705892959726,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "complete",
+      "id": "90ZMAO",
+      "smiles": "Nc1nccs1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.7049,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.3991,
+        "reduced_distortion_eV": 0.3058,
+        "four_point_sum_eV": 0.7049000000000001,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 1.1102230246251565e-16,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.46682100238103885,
+          "reduced_distortion_eV": 0.33278662343218457,
+          "four_point_sum_eV": 0.7996076258132234,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.467001368295314,
+          "reduced_distortion_eV": 0.2976238481896871,
+          "four_point_sum_eV": 0.7646252164850011,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.21370513581859996,
+          "reduced_distortion_eV": 0.36263795187915093,
+          "four_point_sum_eV": 0.5763430876977509,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.21809927970025456,
+          "reduced_distortion_eV": 0.32815652586577926,
+          "four_point_sum_eV": 0.5462558055660338,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80SKAT",
+      "smiles": "COc1cccs1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.5474,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2552,
+        "reduced_distortion_eV": 0.2922,
+        "four_point_sum_eV": 0.5474,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.3606164788288879,
+          "reduced_distortion_eV": 0.3549924367107451,
+          "four_point_sum_eV": 0.715608915539633,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.29575115985790035,
+          "reduced_distortion_eV": 0.3328832248080289,
+          "four_point_sum_eV": 0.6286343846659292,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.29424816351092886,
+          "reduced_distortion_eV": 0.3032204811788688,
+          "four_point_sum_eV": 0.5974686446897977,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.23309136879106518,
+          "reduced_distortion_eV": 0.29269175745139364,
+          "four_point_sum_eV": 0.5257831262424588,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90CCCE",
+      "smiles": "CCN(CC)CC",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.8973,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.6515,
+        "reduced_distortion_eV": 0.2458,
+        "four_point_sum_eV": 0.8973,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.8037074602752909,
+          "reduced_distortion_eV": 0.32033689709260216,
+          "four_point_sum_eV": 1.124044357367893,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.7891942920932706,
+          "reduced_distortion_eV": 0.37071746924175386,
+          "four_point_sum_eV": 1.1599117613350245,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.5952364026661598,
+          "reduced_distortion_eV": 0.28380528911930014,
+          "four_point_sum_eV": 0.87904169178546,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.5881656281690084,
+          "reduced_distortion_eV": 0.3246883813435488,
+          "four_point_sum_eV": 0.9128540095125572,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90DMSD",
+      "smiles": "Oc1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.4296,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2138,
+        "reduced_distortion_eV": 0.2158,
+        "four_point_sum_eV": 0.4296,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.23708635012008017,
+          "reduced_distortion_eV": 0.23432338331440405,
+          "four_point_sum_eV": 0.4714097334344842,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.22246109432489902,
+          "reduced_distortion_eV": 0.21820404716891062,
+          "four_point_sum_eV": 0.44066514149380964,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.19498920556361554,
+          "reduced_distortion_eV": 0.23528487626572314,
+          "four_point_sum_eV": 0.4302740818293387,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.1740514392240584,
+          "reduced_distortion_eV": 0.21581756460727775,
+          "four_point_sum_eV": 0.38986900383133616,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90PUBZ",
+      "smiles": "Cc1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.3434,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.1694,
+        "reduced_distortion_eV": 0.174,
+        "four_point_sum_eV": 0.3434,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.18912946616637782,
+          "reduced_distortion_eV": 0.19493114389115362,
+          "four_point_sum_eV": 0.38406061005753145,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.1884729874000186,
+          "reduced_distortion_eV": 0.18508248822035966,
+          "four_point_sum_eV": 0.3735554756203783,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.1304526945868929,
+          "reduced_distortion_eV": 0.20112310659169452,
+          "four_point_sum_eV": 0.3315758011785874,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.1285997905943077,
+          "reduced_distortion_eV": 0.19162671299181966,
+          "four_point_sum_eV": 0.32022650358612736,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "incomplete",
+      "id": "80AEUH",
+      "smiles": "Cc1ccc(C)nc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.808,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.4043,
+        "reduced_distortion_eV": 0.4038,
+        "four_point_sum_eV": 0.8081,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 9.999999999998899e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.21105725797497144,
+          "reduced_distortion_eV": 0.21678280721062038,
+          "four_point_sum_eV": 0.4278400651855918,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.20660683660207724,
+          "reduced_distortion_eV": 0.21556941786002426,
+          "four_point_sum_eV": 0.4221762544621015,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.003881489223203971,
+          "reduced_distortion_eV": 0.26965932180064556,
+          "four_point_sum_eV": 0.2657778325774416,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.14302642561597168,
+          "reduced_distortion_eV": 0.26565376742655644,
+          "four_point_sum_eV": 0.12262734181058477,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "complete",
+      "id": "80CGNX",
+      "smiles": "N#Cc1cc(O)cs1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.495,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2455,
+        "reduced_distortion_eV": 0.2495,
+        "four_point_sum_eV": 0.495,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.27242322575693834,
+          "reduced_distortion_eV": 0.27170839759128285,
+          "four_point_sum_eV": 0.5441316233482212,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.27199419679527637,
+          "reduced_distortion_eV": 0.24526445324954693,
+          "four_point_sum_eV": 0.5172586500448233,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.19835677328592283,
+          "reduced_distortion_eV": 0.2859820708654297,
+          "four_point_sum_eV": 0.48433884415135253,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.2028092539330828,
+          "reduced_distortion_eV": 0.263961614236905,
+          "four_point_sum_eV": 0.4667708681699878,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80MBGJ",
+      "smiles": "Cc1nccn1C#N",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.6238,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.3047,
+        "reduced_distortion_eV": 0.3191,
+        "four_point_sum_eV": 0.6238,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.3284533836031187,
+          "reduced_distortion_eV": 0.3174250353167736,
+          "four_point_sum_eV": 0.6458784189198923,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.2773963912950421,
+          "reduced_distortion_eV": 0.3418494191082573,
+          "four_point_sum_eV": 0.6192458104032994,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.2349822706419218,
+          "reduced_distortion_eV": 0.24165351360170462,
+          "four_point_sum_eV": 0.4766357842436264,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.19575185927533312,
+          "reduced_distortion_eV": 0.25453945750450657,
+          "four_point_sum_eV": 0.4502913167798397,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "incomplete",
+      "id": "80RMRN",
+      "smiles": "Nc1ccc(N)nn1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.805,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.5342,
+        "reduced_distortion_eV": 0.2708,
+        "four_point_sum_eV": 0.8049999999999999,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": -1.1102230246251565e-16,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.6761095509573352,
+          "reduced_distortion_eV": 0.699989629929405,
+          "four_point_sum_eV": 1.3760991808867402,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.5559916816364421,
+          "reduced_distortion_eV": 0.7450870402753935,
+          "four_point_sum_eV": 1.3010787219118356,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.0073129357679135865,
+          "reduced_distortion_eV": 0.5117516616883222,
+          "four_point_sum_eV": 0.5044387259204086,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.02472593389575195,
+          "reduced_distortion_eV": 0.47796161915357516,
+          "four_point_sum_eV": 0.4532356852578232,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "incomplete",
+      "id": "80TRIP",
+      "smiles": "Cc1ccncc1C",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.9281,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.463,
+        "reduced_distortion_eV": 0.4651,
+        "four_point_sum_eV": 0.9281,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.19947103654521925,
+          "reduced_distortion_eV": 0.20468739955867932,
+          "four_point_sum_eV": 0.40415843610389857,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.1884913098801917,
+          "reduced_distortion_eV": 0.20393353353028942,
+          "four_point_sum_eV": 0.3924248434104811,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.2045242823605804,
+          "reduced_distortion_eV": 0.25567252443033794,
+          "four_point_sum_eV": 0.051148242069757544,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.21242982680814748,
+          "reduced_distortion_eV": 0.2577570435896632,
+          "four_point_sum_eV": 0.045327216781515745,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "complete",
+      "id": "80ZBQT",
+      "smiles": "Fc1ccccc1F",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.4656,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2286,
+        "reduced_distortion_eV": 0.237,
+        "four_point_sum_eV": 0.4656,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.2793829498550622,
+          "reduced_distortion_eV": 0.28745729167167156,
+          "four_point_sum_eV": 0.5668402415267337,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.2246603276598762,
+          "reduced_distortion_eV": 0.30547955553447537,
+          "four_point_sum_eV": 0.5301398831943516,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.3050247290630068,
+          "reduced_distortion_eV": 0.16105881561088609,
+          "four_point_sum_eV": 0.4660835446738929,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.24933199949919072,
+          "reduced_distortion_eV": 0.18160611708117358,
+          "four_point_sum_eV": 0.4309381165803643,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90OLZP",
+      "smiles": "CSc1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.9129,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.8201,
+        "reduced_distortion_eV": 0.09287,
+        "four_point_sum_eV": 0.9129700000000001,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 7.00000000000145e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.5514682917419123,
+          "reduced_distortion_eV": 0.11010438081575558,
+          "four_point_sum_eV": 0.6615726725576678,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.5496825616974093,
+          "reduced_distortion_eV": 0.08950274150629411,
+          "four_point_sum_eV": 0.6391853032037034,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.11299289611997665,
+          "reduced_distortion_eV": 0.03440216499075177,
+          "four_point_sum_eV": 0.14739506111072842,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.11229717242895276,
+          "reduced_distortion_eV": 0.03330176077361102,
+          "four_point_sum_eV": 0.14559893320256379,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90TEBB",
+      "smiles": "Sc1ccc(S)cc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.3768,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.1841,
+        "reduced_distortion_eV": 0.1927,
+        "four_point_sum_eV": 0.3768,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.49699144190890365,
+          "reduced_distortion_eV": 0.20880014779686462,
+          "four_point_sum_eV": 0.7057915897057683,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.5080080316838576,
+          "reduced_distortion_eV": 0.18321408600968425,
+          "four_point_sum_eV": 0.6912221176935418,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.16256490433443105,
+          "reduced_distortion_eV": 0.06260512538574403,
+          "four_point_sum_eV": 0.22517002972017508,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.15919145931547973,
+          "reduced_distortion_eV": 0.0635579236659396,
+          "four_point_sum_eV": 0.22274938298141933,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90YFKT",
+      "smiles": "C=Cc1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.3599,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.1783,
+        "reduced_distortion_eV": 0.1816,
+        "four_point_sum_eV": 0.3599,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.1924823215795186,
+          "reduced_distortion_eV": 0.19335675401453045,
+          "four_point_sum_eV": 0.38583907559404906,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.19600689215985767,
+          "reduced_distortion_eV": 0.1855444675693434,
+          "four_point_sum_eV": 0.38155135972920107,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.14912287840888894,
+          "reduced_distortion_eV": 0.12478796335381048,
+          "four_point_sum_eV": 0.2739108417626994,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.1490731145859172,
+          "reduced_distortion_eV": 0.11599309949997405,
+          "four_point_sum_eV": 0.26506621408589126,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80NURP",
+      "smiles": "Cc1ccc(O)c(N)c1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.6012,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.3656,
+        "reduced_distortion_eV": 0.2356,
+        "four_point_sum_eV": 0.6012,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.5110069262191246,
+          "reduced_distortion_eV": 0.44124033744265034,
+          "four_point_sum_eV": 0.9522472636617749,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.66272366341218,
+          "reduced_distortion_eV": 0.3189916245828499,
+          "four_point_sum_eV": 0.9817152879950299,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.32054730861818825,
+          "reduced_distortion_eV": 0.4280889668098098,
+          "four_point_sum_eV": 0.748636275427998,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.4054845079936058,
+          "reduced_distortion_eV": 0.3233639585869241,
+          "four_point_sum_eV": 0.7288484665805299,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80WSFC",
+      "smiles": "N#Cc1ccccc1F",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.2939,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.1451,
+        "reduced_distortion_eV": 0.1487,
+        "four_point_sum_eV": 0.2938,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": -9.999999999998899e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.21241177295451052,
+          "reduced_distortion_eV": 0.21636100437717687,
+          "four_point_sum_eV": 0.4287727773316874,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.17598579065088416,
+          "reduced_distortion_eV": 0.2231267986317107,
+          "four_point_sum_eV": 0.39911258928259485,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.11715985948467278,
+          "reduced_distortion_eV": 0.15261624773302174,
+          "four_point_sum_eV": 0.2697761072176945,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.08910030194965657,
+          "reduced_distortion_eV": 0.16024151983037882,
+          "four_point_sum_eV": 0.2493418217800354,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "incomplete",
+      "id": "81BONX",
+      "smiles": "S=c1sc2cscc2s1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.1453,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.07088,
+        "reduced_distortion_eV": 0.07445,
+        "four_point_sum_eV": 0.14533000000000001,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 3.0000000000002247e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": -0.11430186334473547,
+          "reduced_distortion_eV": 0.09181214902491774,
+          "four_point_sum_eV": -0.022489714319817722,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": -0.06623436095833313,
+          "reduced_distortion_eV": 0.06572491765837185,
+          "four_point_sum_eV": -0.0005094432999612764,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.050970401156519074,
+          "reduced_distortion_eV": 0.042697122946265154,
+          "four_point_sum_eV": -0.00827327821025392,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.027808488739538006,
+          "reduced_distortion_eV": 0.02845893597259419,
+          "four_point_sum_eV": 0.0006504472330561839,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "initial_gas": "Negative distortion component",
+        "initial_solution": "Negative distortion component",
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "complete",
+      "id": "90GXOE",
+      "smiles": "N#Cc1ccc(O)cc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.2898,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.1437,
+        "reduced_distortion_eV": 0.1461,
+        "four_point_sum_eV": 0.2898,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.2131121864040324,
+          "reduced_distortion_eV": 0.21028284910971706,
+          "four_point_sum_eV": 0.42339503551374946,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.2054224322855589,
+          "reduced_distortion_eV": 0.17055876865742903,
+          "four_point_sum_eV": 0.3759812009429879,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.13576140034092532,
+          "reduced_distortion_eV": 0.22124654823164747,
+          "four_point_sum_eV": 0.3570079485725728,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.13170330353568716,
+          "reduced_distortion_eV": 0.18798394359328086,
+          "four_point_sum_eV": 0.319687247128968,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90HEZN",
+      "smiles": "c1ccc2occc2c1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.4174,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2087,
+        "reduced_distortion_eV": 0.2087,
+        "four_point_sum_eV": 0.4174,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.2229042834642314,
+          "reduced_distortion_eV": 0.2239404786232626,
+          "four_point_sum_eV": 0.446844762087494,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.210709872571897,
+          "reduced_distortion_eV": 0.22590284534999228,
+          "four_point_sum_eV": 0.43661271792188927,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.13684247099990898,
+          "reduced_distortion_eV": 0.2002118300715665,
+          "four_point_sum_eV": 0.3370543010714755,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.12330390866009111,
+          "reduced_distortion_eV": 0.19954947012774937,
+          "four_point_sum_eV": 0.3228533787878405,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90IDMF",
+      "smiles": "COc1ccc(O)cc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.5352,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2633,
+        "reduced_distortion_eV": 0.2719,
+        "four_point_sum_eV": 0.5351999999999999,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": -1.1102230246251565e-16,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.345161180708601,
+          "reduced_distortion_eV": 0.33654186591593316,
+          "four_point_sum_eV": 0.6817030466245342,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.3073824248094752,
+          "reduced_distortion_eV": 0.31366385422188614,
+          "four_point_sum_eV": 0.6210462790313613,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.27410567953302234,
+          "reduced_distortion_eV": 0.2890453693762538,
+          "four_point_sum_eV": 0.5631510489092761,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.22992837522724585,
+          "reduced_distortion_eV": 0.2743620886813005,
+          "four_point_sum_eV": 0.5042904639085464,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90JXRP",
+      "smiles": "O=Cc1ccc(O)cc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.4171,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2064,
+        "reduced_distortion_eV": 0.2107,
+        "four_point_sum_eV": 0.4171,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.23402306627394864,
+          "reduced_distortion_eV": 0.237124471759671,
+          "four_point_sum_eV": 0.47114753803361964,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.20528054952774255,
+          "reduced_distortion_eV": 0.22258388507179916,
+          "four_point_sum_eV": 0.4278644345995417,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.14523341509084275,
+          "reduced_distortion_eV": 0.14418188303898205,
+          "four_point_sum_eV": 0.2894152981298248,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.12463681580084085,
+          "reduced_distortion_eV": 0.13899327857143362,
+          "four_point_sum_eV": 0.26363009437227447,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90PKQP",
+      "smiles": "c1ccc2sccc2c1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.1936,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.09093,
+        "reduced_distortion_eV": 0.1027,
+        "four_point_sum_eV": 0.19363,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 3.0000000000002247e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.15653281060076552,
+          "reduced_distortion_eV": 0.1796497216746502,
+          "four_point_sum_eV": 0.3361825322754157,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.16295180224915384,
+          "reduced_distortion_eV": 0.18099321540648816,
+          "four_point_sum_eV": 0.343945017655642,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.11997288820930407,
+          "reduced_distortion_eV": 0.07202559433062561,
+          "four_point_sum_eV": 0.19199848253992968,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.12138779601082206,
+          "reduced_distortion_eV": 0.07044463654528954,
+          "four_point_sum_eV": 0.1918324325561116,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90RWOR",
+      "smiles": "CN(C)c1ccccc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.1679,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.07835,
+        "reduced_distortion_eV": 0.08951,
+        "four_point_sum_eV": 0.16786,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": -3.999999999998449e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.24803382976278954,
+          "reduced_distortion_eV": 0.12080232838343363,
+          "four_point_sum_eV": 0.36883615814622317,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.23759455959407205,
+          "reduced_distortion_eV": 0.10161356968637847,
+          "four_point_sum_eV": 0.3392081292804505,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.09102022931983811,
+          "reduced_distortion_eV": 0.053551086499282974,
+          "four_point_sum_eV": 0.14457131581912108,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.08915444111335091,
+          "reduced_distortion_eV": 0.04478655371895002,
+          "four_point_sum_eV": 0.13394099483230093,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80FHVS",
+      "smiles": "O=C(O)c1ccccc1F",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.4916,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.245,
+        "reduced_distortion_eV": 0.2467,
+        "four_point_sum_eV": 0.4917,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0001000000000000445,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.2690382525943278,
+          "reduced_distortion_eV": 0.26955468864616705,
+          "four_point_sum_eV": 0.5385929412404948,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.19794947133959795,
+          "reduced_distortion_eV": 0.2769757677324378,
+          "four_point_sum_eV": 0.47492523907203577,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.11229865270615846,
+          "reduced_distortion_eV": 0.1636057926225476,
+          "four_point_sum_eV": 0.27590444532870606,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.05569041028684296,
+          "reduced_distortion_eV": 0.1614675741893734,
+          "four_point_sum_eV": 0.21715798447621637,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80KVDR",
+      "smiles": "COc1ccsc1C(C)=O",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.5714,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2761,
+        "reduced_distortion_eV": 0.2954,
+        "four_point_sum_eV": 0.5715,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 9.999999999998899e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.3091504930744122,
+          "reduced_distortion_eV": 0.32803377576419734,
+          "four_point_sum_eV": 0.6371842688386096,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.29037973943559336,
+          "reduced_distortion_eV": 0.2991220478870673,
+          "four_point_sum_eV": 0.5895017873226607,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.2506578238098882,
+          "reduced_distortion_eV": 0.16044468064501416,
+          "four_point_sum_eV": 0.4111025044549024,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.2426497360538633,
+          "reduced_distortion_eV": 0.14692324663701584,
+          "four_point_sum_eV": 0.38957298269087914,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "80OCSC",
+      "smiles": "NNC(=O)c1cccnc1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.7836,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.3392,
+        "reduced_distortion_eV": 0.4444,
+        "four_point_sum_eV": 0.7836000000000001,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 1.1102230246251565e-16,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 1.6482981604676752,
+          "reduced_distortion_eV": 1.1440669627863826,
+          "four_point_sum_eV": 2.792365123254058,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 1.7048941527809802,
+          "reduced_distortion_eV": 1.1028544578766741,
+          "four_point_sum_eV": 2.8077486106576544,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.864865290468515,
+          "reduced_distortion_eV": 0.5906970511987311,
+          "four_point_sum_eV": 1.455562341667246,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.9419179272354086,
+          "reduced_distortion_eV": 0.5304798295092041,
+          "four_point_sum_eV": 1.4723977567446127,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "complete",
+      "id": "90GUQY",
+      "smiles": "c1ccc2ccccc2c1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.1666,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.08363,
+        "reduced_distortion_eV": 0.08299,
+        "four_point_sum_eV": 0.16662,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 1.9999999999992246e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.1377855206374079,
+          "reduced_distortion_eV": 0.13780312817652884,
+          "four_point_sum_eV": 0.27558864881393674,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.13787384637907962,
+          "reduced_distortion_eV": 0.13559614694531774,
+          "four_point_sum_eV": 0.27346999332439736,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.09731970784559962,
+          "reduced_distortion_eV": 0.08773649775321246,
+          "four_point_sum_eV": 0.18505620559881208,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.09514155431679683,
+          "reduced_distortion_eV": 0.0828387427918642,
+          "four_point_sum_eV": 0.17798029710866103,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "status": "incomplete",
+      "id": "90OUZA",
+      "smiles": "c1ccc2ncccc2c1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.994,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.4939,
+        "reduced_distortion_eV": 0.5,
+        "four_point_sum_eV": 0.9939,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": -9.999999999998899e-05,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.160370950043216,
+          "reduced_distortion_eV": 0.16346597565461707,
+          "four_point_sum_eV": 0.32383692569783307,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.1517706149006699,
+          "reduced_distortion_eV": 0.15772620177085628,
+          "four_point_sum_eV": 0.3094968166715262,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": -0.28156485486942984,
+          "reduced_distortion_eV": 0.27568779488319706,
+          "four_point_sum_eV": -0.00587705998623278,
+          "surface": "gas",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": -0.29359725858739694,
+          "reduced_distortion_eV": 0.2786352450511913,
+          "four_point_sum_eV": -0.014962013536205632,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": false,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {
+        "refined_gas": "Negative distortion component",
+        "refined_solution": "Negative distortion component"
+      }
+    },
+    {
+      "status": "complete",
+      "id": "90ZXAR",
+      "smiles": "C1=CSC(=C2SC=CS2)S1",
+      "mode": "screening",
+      "channel": "hole",
+      "reference_eV": 0.3715,
+      "reference_replay": {
+        "oxidized_distortion_eV": 0.2123,
+        "reduced_distortion_eV": 0.1592,
+        "four_point_sum_eV": 0.3715,
+        "surface": "gas",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      "reference_rounding_error_eV": 0.0,
+      "scope": "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates.",
+      "input_hashes": {
+        "/workspace/RAPforRTFB/data/D3TaLES/d3tales_public.csv": "40dc15b8dd00800a23b4ad6f57456634c8163a237cd7cb32aafa9addb7db492d"
+      },
+      "comparisons": {
+        "initial_gas": {
+          "oxidized_distortion_eV": 0.194236733528669,
+          "reduced_distortion_eV": 0.19179760671249824,
+          "four_point_sum_eV": 0.38603434024116723,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "initial_solution": {
+          "oxidized_distortion_eV": 0.19224820543604437,
+          "reduced_distortion_eV": 0.19715671065205242,
+          "four_point_sum_eV": 0.3894049160880968,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_gas": {
+          "oxidized_distortion_eV": 0.17042699967714725,
+          "reduced_distortion_eV": 0.0792186817197944,
+          "four_point_sum_eV": 0.24964568139694165,
+          "surface": "gas",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        },
+        "refined_solution": {
+          "oxidized_distortion_eV": 0.166880193297402,
+          "reduced_distortion_eV": 0.08476169684581691,
+          "four_point_sum_eV": 0.2516418901432189,
+          "surface": "equilibrium_solution",
+          "minimum_consistent": true,
+          "scope": "electronic distortion costs; not a measured transfer rate"
+        }
+      },
+      "failures": {}
+    }
+  ]
+}
