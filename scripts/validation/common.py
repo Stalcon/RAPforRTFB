@@ -4,6 +4,9 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import numpy as np
 
 from ase import Atoms
@@ -111,3 +114,54 @@ def state_free_energy(xyz, charge, mult, directory, *, smiles=None, thermal_mode
 
 def input_hashes(*paths):
     return {str(path.resolve()): file_hash(path) for path in paths}
+
+
+def screening_seeds(smiles, directory):
+    """Generate the same three starting conformers as the screening library."""
+    mol = Chem.MolFromSmiles(canonical_smiles(smiles))
+    if check_stereo(mol):
+        raise ValueError(f"unspecified stereochemistry: {smiles}")
+    molecule, indices, _, _ = conformer_ensemble(mol, top_k=3)
+    paths = []
+    for number, index in enumerate(indices):
+        path = directory / f"conf_{number:02d}.xyz"
+        atoms = Atoms(numbers=[a.GetAtomicNum() for a in molecule.GetAtoms()],
+                      positions=molecule.GetConformer(index).GetPositions())
+        write_xyz(atoms, path)
+        paths.append(path)
+    return paths
+
+
+def screening_geometry(smiles, seeds, charge, directory):
+    from core.modeling.uma import preopt_state, select_conformers
+
+    mult = 1 + (int(sum(read(seeds[0]).numbers)) - charge) % 2
+    record = preopt_state(seeds, charge, mult, directory=directory / "uma", extra_steps=300)
+    good = [item for item in record["conformers"] if assess(
+        canonical_smiles(smiles), read(item["geometry"]))["passed"]]
+    if not good:
+        raise ValueError("no graph-preserving UMA geometry")
+    best = select_conformers({"conformers": good}, mult, 1)[0]
+    return best["geometry"], mult, len(good) == len(seeds)
+
+
+def refine_geometry(smiles, geometry, charge, mult, directory, threads):
+    from core.modeling.solvate import optimize
+    return optimize(geometry, charge, mult, smiles=canonical_smiles(smiles),
+                    directory=directory / "xtb", threads=threads)["geometry"]
+
+
+def error_metrics(predictions, references):
+    from scipy.stats import rankdata
+    if not len(predictions):
+        return {"n": 0}
+    x, y = np.asarray(predictions, float), np.asarray(references, float)
+    if x.shape != y.shape or not np.isfinite([x, y]).all():
+        raise ValueError("expected matched finite predictions and references")
+    error = x - y
+    correlations = np.ptp(x) > 0 and np.ptp(y) > 0
+    return {"n": len(x), "MAE": float(np.abs(error).mean()),
+            "RMSE": float(np.sqrt(np.mean(error**2))), "bias": float(error.mean()),
+            "max_abs_error": float(np.abs(error).max()),
+            "pearson": float(np.corrcoef(x, y)[0, 1]) if correlations else None,
+            "spearman": float(np.corrcoef(rankdata(x), rankdata(y))[0, 1]) if correlations else None}

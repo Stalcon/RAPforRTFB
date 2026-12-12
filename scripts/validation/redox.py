@@ -11,7 +11,7 @@ from ase.io import read
 from common import (screening_seeds, screening_geometry, refine_geometry, error_metrics,
                     OUTPUT, REFERENCE_DATA, calculation_options, input_hashes, resources,
                      run_report, seed_xyz, state_free_energy)
-from core.paths import to_float
+from core.paths import safe_name, to_float
 from core.properties.potentials import disproportionation, redox_potential
 
 PANEL = REFERENCE_DATA / "redox.json"
@@ -86,8 +86,20 @@ def archived_record(total, identity, charge, label):
 
 
 def run(args):
-    rows, archived, label = inputs(args.panel)
-    hashes = input_hashes(PANEL)
+    if args.benchmark is None:
+        rows, archived, label = inputs(args.panel)
+        hashes = input_hashes(PANEL)
+    else:
+        if args.mode != "screening":
+            raise ValueError("External benchmarks require --mode screening")
+        benchmark = json.loads(args.benchmark.read_text(encoding="utf-8"))
+        if benchmark["solvent"] != "acetonitrile" or benchmark["reference"] != "Fc+/Fc":
+            raise ValueError("Expected experimental measurements in MeCN vs Fc+/Fc")
+        rows = benchmark["endpoints"]
+        if not rows:
+            raise ValueError("Empty experimental benchmark")
+        args.panel = safe_name(benchmark.get("name", args.benchmark.stem))
+        hashes = {**benchmark.get("input_hashes", {}), **input_hashes(args.benchmark)}
     if args.ids:
         unknown = set(args.ids) - {row["id"] for row in rows}
         if unknown:
@@ -260,6 +272,7 @@ def plot_errors(rows, path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--benchmark", type=Path, help="External MeCN benchmark JSON for screening mode.")
     parser.add_argument("--panel", choices=("primary", "bmepz"), default="primary")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening"), default="replay")
     parser.add_argument("--id", dest="ids", action="append", help="Select an exact panel ID, repeatable.")
