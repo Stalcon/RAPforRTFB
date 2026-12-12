@@ -1,0 +1,136 @@
+{
+  "id": "nitroxide_97bdaedc1e5e",
+  "smiles": "Cc1ccc(CNc2scc3c2C(C)(C)N([O])C3(C)C)cc1",
+  "descriptors": {
+    "mol_weight_g_mol": 315.46200000000005,
+    "cLogP": 4.799920000000005,
+    "tpsa_A2": 35.17,
+    "formal_charge": 0,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 1,
+      "theoretical_mAh_g": 84.95945992024747,
+      "electrons_inside_screening_window": 1,
+      "estimated_window_mAh_g": 84.95945992024747,
+      "estimated_repeat_window_mAh_g": 81.8433310390814
+    },
+    "reduction": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0,
+      "electrons_inside_screening_window": 0,
+      "estimated_window_mAh_g": 0.0,
+      "estimated_repeat_window_mAh_g": 0.0
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 81.8433310390814,
+    "mass_g_mol": 327.47300000000007,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 1,
+    "site_loading_mmol_g": 3.0536868688410945,
+    "counterion_smiles": null,
+    "added_counterions": 0
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 81.8433310390814,
+      "mass_g_mol": 327.47300000000007,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 1,
+      "site_loading_mmol_g": 3.0536868688410945,
+      "counterion_smiles": null,
+      "added_counterions": 0,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "nitroxide_97bdaedc1e5e",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "complete",
+  "reorganization": {
+    "status": "complete",
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": 1,
+        "status": "complete",
+        "oxidized_distortion_eV": 0.26717090525926324,
+        "reduced_distortion_eV": 0.1662465086847078,
+        "four_point_sum_eV": 0.43341741394397104,
+        "surface": "equilibrium_solution",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      }
+    ]
+  },
+  "redox_screen": [
+    {
+      "from_delta": 0,
+      "to_delta": 1,
+      "potential_V_vs_Fc": 0.7524433516300633,
+      "baseline_potential_V_vs_Fc": 0.5438247052079532,
+      "potential_shift_V": 0.20861864642211003,
+      "inside_configured_window": true
+    }
+  ],
+  "outer_sphere": {
+    "status": "complete",
+    "model": "born_single_cavity",
+    "solvent": "acetonitrile",
+    "eps_static": 37.5,
+    "eps_optical": 1.806,
+    "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+    "probe_radius_A": 2.2,
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": 1,
+        "status": "complete",
+        "lambda_outer_eV": 0.5014183220884526,
+        "charge_transfer_e": 1,
+        "from_radius_A": 7.566877582309676,
+        "to_radius_A": 7.5686584450120336,
+        "candidate_radius_A": 7.567768013660855
+      }
+    ]
+  }
+}

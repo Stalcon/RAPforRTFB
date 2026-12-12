@@ -1,0 +1,84 @@
+{
+  "id": "nitroxide_e860167fc655",
+  "smiles": "CO[C@H]1c2cccc3cccc(c23)[C@@](O)(NCc2ccc(C)cc2)[N+]1[O-]",
+  "descriptors": {
+    "mol_weight_g_mol": 349.4100000000001,
+    "cLogP": 3.3371200000000014,
+    "tpsa_A2": 70.45,
+    "formal_charge": 0,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 1,
+      "theoretical_mAh_g": 76.70496306734525
+    },
+    "reduction": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 74.15584912155383,
+    "mass_g_mol": 361.4210000000001,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 1,
+    "site_loading_mmol_g": 2.7668563807858417,
+    "counterion_smiles": null,
+    "added_counterions": 0
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 74.15584912155383,
+      "mass_g_mol": 361.4210000000001,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 1,
+      "site_loading_mmol_g": 2.7668563807858417,
+      "counterion_smiles": null,
+      "added_counterions": 0,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "nitroxide_e860167fc655",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "pending",
+  "reorganization": {
+    "status": "pending"
+  }
+}

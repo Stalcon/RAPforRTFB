@@ -1,0 +1,136 @@
+{
+  "id": "pyridinium_1a6807fe39c0",
+  "smiles": "Cc1ccc(C[n+]2coc(C[C@H]3CCCO3)c2CO)cc1",
+  "descriptors": {
+    "mol_weight_g_mol": 288.36699999999996,
+    "cLogP": 2.13762,
+    "tpsa_A2": 46.480000000000004,
+    "formal_charge": 1,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0,
+      "electrons_inside_screening_window": 0,
+      "estimated_window_mAh_g": 0.0,
+      "estimated_repeat_window_mAh_g": 0.0
+    },
+    "reduction": {
+      "assumed_electrons": 1,
+      "theoretical_mAh_g": 92.94226158111405,
+      "electrons_inside_screening_window": 1,
+      "estimated_window_mAh_g": 92.94226158111405,
+      "estimated_repeat_window_mAh_g": 60.18206571464748
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 60.18206571464748,
+    "mass_g_mol": 445.34000000000003,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 1,
+    "site_loading_mmol_g": 2.2454753671352226,
+    "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+    "added_counterions": 1
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 60.18206571464748,
+      "mass_g_mol": 445.34000000000003,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 1,
+      "site_loading_mmol_g": 2.2454753671352226,
+      "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+      "added_counterions": 1,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "pyridinium_1a6807fe39c0",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "complete",
+  "reorganization": {
+    "status": "complete",
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": -1,
+        "status": "complete",
+        "oxidized_distortion_eV": 1.0179080451598566,
+        "reduced_distortion_eV": 0.5917277693079086,
+        "four_point_sum_eV": 1.6096358144677652,
+        "surface": "equilibrium_solution",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      }
+    ]
+  },
+  "redox_screen": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -2.0908508695138153,
+      "baseline_potential_V_vs_Fc": -2.0869580758881057,
+      "potential_shift_V": -0.0038927936257096007,
+      "inside_configured_window": true
+    }
+  ],
+  "outer_sphere": {
+    "status": "complete",
+    "model": "born_single_cavity",
+    "solvent": "acetonitrile",
+    "eps_static": 37.5,
+    "eps_optical": 1.806,
+    "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+    "probe_radius_A": 2.2,
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": -1,
+        "status": "complete",
+        "lambda_outer_eV": 0.5160814993830959,
+        "charge_transfer_e": 1,
+        "from_radius_A": 7.3692979409326576,
+        "to_radius_A": 7.336199326070436,
+        "candidate_radius_A": 7.352748633501546
+      }
+    ]
+  }
+}

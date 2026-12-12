@@ -1,0 +1,801 @@
+id,smiles,electrode_pool,branch,usable_electrons,mean_usable_potential_V_vs_Fc,usable_wave_potentials_V_vs_Fc,repeat_window_capacity_mAh_g,next_wave_potential_V_vs_Fc,next_wave_inside_window,reorganization_status,selection_reason
+quinone_d4bbde9b538a,Cc1ccc(CNC2=CC(=O)C=CC2=O)cc1,anolyte,reduction,2,-1.517013790558849,"[-0.9720139699384163, -2.0620136111792817]",224.02334683552004,,,pending,pareto_front
+nitroxide_57ea869d7ba1,Cc1ccc(CO[C@@H]2CCC[C@@H](O)[N+]2[O-])cc1,catholyte,oxidation,1,0.641730079849367,[0.641730079849367],107.93904658585558,,,pending,pareto_front
+quinone_05b1781fb23d,Cc1ccc(CNC2=CC(=O)C(N)=CC2=O)cc1,anolyte,reduction,2,-1.808993956354243,"[-1.3859131760327728, -2.232074736675713]",210.79544255049265,,,pending,pareto_front
+nitroxide_ebe5c58f3445,Cc1ccc(CN[C@H]2c3cccc4cccc(c34)C[N+]2[O-])cc1,catholyte,oxidation,1,0.643112218749593,[0.643112218749593],84.97723859960527,,,pending,pareto_front
+pyridinium_8e0413d4fecc,Cc1ccc(COC(=O)Cn2cc[n+](CC(=O)[O-])c2)cc1,anolyte,reduction,1,-2.8637710364637314,[-2.8637710364637314],89.24486086349991,,,pending,pareto_front
+nitroxide_36e316a7f554,Cc1ccc(CO[C@H]2c3cccc4cccc(c34)C[N+]2[O-])cc1,catholyte,oxidation,1,0.666518175668898,[0.666518175668898],84.7129437554874,,,pending,pareto_front
+pyridinium_258e12340011,Cc1ccc(C[n+]2cc[nH]c2C)cc1,anolyte,reduction,1,-2.9445558398074354,[-2.9445558398074354],77.85718975874642,,,pending,pareto_front
+nitroxide_5656ff16c8c4,Cc1ccc(CN[C@H]2c3cccc4cccc(c34)[C@H](N)[N+]2[O-])cc1,catholyte,oxidation,1,0.6844803082967701,[0.6844803082967701],81.11558375889757,,,pending,pareto_front
+pyridinium_bb0bf07b0d5a,Cc1ccc(C[n+]2ccn(C)c2C)cc1,anolyte,reduction,1,-2.957808040209784,[-2.957808040209784],74.80888821535147,,,pending,pareto_front
+nitroxide_d09231f3a307,Cc1ccc(CN[C@H]2c3cccc4cccc(c34)[C@@H](O)[N+]2[O-])cc1,catholyte,oxidation,1,0.7577858981130703,[0.7577858981130703],80.87472999098087,,,pending,pareto_front
+pyridinium_6d3962ed7027,COc1cc(OC)[n+](Cc2ccc(C)cc2)c(Oc2cccc(C=O)c2)n1,anolyte,reduction,1,-2.962674105197948,[-2.962674105197948],51.306287631199204,,,pending,pareto_front
+nitroxide_d9e2f1b08d89,Cc1ccc(COC(=O)[C@@H]2c3cccc4cccc(c34)[C@@H](C(=O)O)[N+]2[O-])cc1,catholyte,oxidation,1,1.3020707870018668,[1.3020707870018668],69.00502098450588,,,pending,pareto_front
+pyridinium_1eae08095c48,CCc1cc(CNC(=O)c2ccc(OC)nn2)o[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.9770696593623143,[-2.9770696593623143],51.108655469203214,,,pending,pareto_front
+nitroxide_af071a355279,Cc1ccc(CNc2ccc(N3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)cc2)cc1,catholyte,oxidation,1,1.6730129611314624,[1.6730129611314624],66.24552285433487,,,pending,pareto_front
+pyridinium_631c0d7c697d,Cc1ccc(C[n+]2cscc2COc2ccccc2NC(=O)c2cnccn2)cc1,anolyte,reduction,0,,[],0.0,-3.0006969415044296,False,complete,near_voltage_cutoff
+pyridinium_13185ccefac4,Cc1ccc(C[n+]2cc(NC(=O)CCC(=O)c3cccs3)ccc2Oc2ccc(Cl)cc2)cc1,anolyte,reduction,0,,[],0.0,-3.0152517826500116,False,pending,near_voltage_cutoff
+pyridinium_6d9b90d13975,Cc1ccc(C[n+]2ccc(C)nc2[C@@H]2CCCN2c2cnccn2)cc1,anolyte,reduction,0,,[],0.0,-3.021559895678365,False,pending,near_voltage_cutoff
+pyridinium_425fe47d2be2,Cc1ccc(C[n+]2csc(CNCc3cc(Cl)cc4cccnc34)c2C)cc1,anolyte,reduction,0,,[],0.0,-3.0350671193082235,False,pending,near_voltage_cutoff
+pyridinium_368722d83aa7,CCc1sc(CN(C)c2cnccc2C#N)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,0,,[],0.0,-3.040490608444088,False,pending,near_voltage_cutoff
+pyridinium_72f0dedbae82,Cc1ccc(C[n+]2n[nH]c3c2Cc2c(ncc(C#N)c2Br)CC3)cc1,anolyte,reduction,0,,[],0.0,-3.0465579176452593,False,pending,near_voltage_cutoff
+pyridinium_2eab295cb1e2,Cc1ccc(C[n+]2c(CC(=O)c3ccccc3)csc2[C@H]2CSCCS2)cc1,anolyte,reduction,0,,[],0.0,-3.046967797949037,False,complete,near_voltage_cutoff
+pyridinium_216214fc4e87,Cc1ccc(C[n+]2ccn(Cc3cccc(CNC(=O)N(C)C[C@@H]4CCCO4)c3)c2C)cc1,anolyte,reduction,0,,[],0.0,-3.0536660093130195,False,pending,near_voltage_cutoff
+pyridinium_240161726a18,Cc1ccc(C[n+]2ccsc2C[C@@H](O)c2ccc3ncccc3c2)cc1,anolyte,reduction,0,,[],0.0,-3.082370176729455,False,pending,near_voltage_cutoff
+pyridinium_b440f37aed17,Cc1ccc(C[n+]2oc(C(C)C)cc2NC(=O)CCC(=O)c2ccc(C)s2)cc1,anolyte,reduction,0,,[],0.0,-3.0834120553263347,False,complete,near_voltage_cutoff
+pyridinium_fddb8bf1ef4b,CCCCc1scc(CC(=O)c2ccccc2)[n+]1Cc1ccc(C)cc1,anolyte,reduction,0,,[],0.0,-3.1002908334849053,False,pending,near_voltage_cutoff
+pyridinium_d193bf66834f,Cc1ccc(C[n+]2sc(=O)c(=O)sc3c(Br)nc(C#N)c(=O)c2-3)cc1,anolyte,reduction,0,,[],0.0,2.100410025588644,False,pending,near_voltage_cutoff
+pyridinium_f2ac2abd585f,Cc1ccc(C[n+]2c(C)csc2[C@H](C)NC(=O)/C=C/c2cc(Br)cs2)cc1,anolyte,reduction,0,,[],0.0,-3.1183767914699274,False,pending,near_voltage_cutoff
+pyridinium_3eb223545d5f,Cc1ccc(C[n+]2oc(CCC(=O)Nc3ccc4occc(=O)c4c3)cc2Cl)cc1,anolyte,reduction,0,,[],0.0,-3.1195547857205383,False,complete,near_voltage_cutoff
+pyridinium_4925fc158264,Cc1ccc(C[n+]2n[nH]c3c2Cc2c(cc(=O)oc2Br)COC3)cc1,anolyte,reduction,0,,[],0.0,-3.1352407607701025,False,pending,near_voltage_cutoff
+pyridinium_384e7a195b25,COC(=O)c1ccc(NC(=O)NCCc2cn3ccccc3[n+]2Cc2ccc(C)cc2)cc1,anolyte,reduction,0,,[],0.0,-3.1786569451069226,False,pending,near_voltage_cutoff
+pyridinium_d94cd7e3a8f4,CC(=O)c1ccc(Nc2c(N)c(NC[C@H]3CCCO3)nc[n+]2Cc2ccc(C)cc2)cc1,anolyte,reduction,0,,[],0.0,-3.18429582509998,False,pending,near_voltage_cutoff
+pyridinium_eba235b63dae,Cc1ccc(C[n+]2c(CSCc3cccc4cccnc34)sc(C)c2C)cc1,anolyte,reduction,0,,[],0.0,-3.19183176059596,False,complete,near_voltage_cutoff
+pyridinium_379e11b4b1b4,Cc1ccc(C[n+]2c(CCNC(=O)Nc3cncc4ccccc34)csc2C)cc1,anolyte,reduction,0,,[],0.0,-3.2333361345881713,False,complete,near_voltage_cutoff
+pyridinium_04862bdd7fb6,Cc1ccc(C[n+]2cc(NC(=O)c3cc(C#N)cs3)cn2C[C@H]2CCCO2)cc1,anolyte,reduction,0,,[],0.0,-3.269041062281758,False,complete,near_voltage_cutoff
+pyridinium_7bf4a49e023b,Cc1ccc(C[n+]2coc(C(C)C)c2COc2cccc(C=O)c2)cc1,anolyte,reduction,0,,[],0.0,-3.3135235398003715,False,pending,near_voltage_cutoff
+pyridinium_29ed78f85b10,Cc1ccc(C[n+]2c(CC3=CC(=O)CC(C)(C)C3)sc(C)c2C)cc1,anolyte,reduction,0,,[],0.0,-3.334244029792899,False,pending,near_voltage_cutoff
+pyridinium_911b27c1309b,Cc1ccc(C[n+]2cnc3sccc3c2Oc2ccccc2C=O)cc1,anolyte,reduction,0,,[],0.0,-3.3545472295809304,False,pending,near_voltage_cutoff
+pyridinium_bbf3a9fae6d8,Cc1ccc(C[n+]2ccsc2N2CCN(c3ccc4nccnc4n3)CC2)cc1,anolyte,reduction,0,,[],0.0,-3.3554560760239838,False,complete,near_voltage_cutoff
+pyridinium_d5838a67f8ed,Cc1ccc(C[n+]2cc(NC(=O)NNc3cnccn3)cn2Cc2ccccc2)cc1,anolyte,reduction,0,,[],0.0,-3.4214304023771547,False,complete,near_voltage_cutoff
+pyridinium_34cdc270c870,Cc1ccc(C[n+]2c(CNC(=O)C(=O)Nc3cccc(F)c3C)csc2C(C)(C)C)cc1,anolyte,reduction,0,,[],0.0,-3.4391862671182025,False,pending,near_voltage_cutoff
+pyridinium_e491bff98b66,COc1cccc(C(=O)Nc2cn(C)[n+](Cc3ccc(C)cc3)c2)n1,anolyte,reduction,0,,[],0.0,-3.514436053836107,False,pending,near_voltage_cutoff
+pyridinium_ce07cf939de1,Cc1ccc(C[n+]2[nH]c(C)c(CCOC(=O)c3cccc(Cl)c3F)c2C)cc1,anolyte,reduction,0,,[],0.0,-3.562206597038312,False,pending,near_voltage_cutoff
+pyridinium_fe503891984b,Cc1ccc(C[n+]2ccn(CC(F)(F)F)c2CN(C)C(=O)c2cccs2)cc1,anolyte,reduction,0,,[],0.0,-3.5846991168509703,False,pending,near_voltage_cutoff
+pyridinium_990e08e5e891,Cc1ccc(C[n+]2c(C)c(CCCNC(=O)NNC(=O)c3ccccc3)c(C)n2C)cc1,anolyte,reduction,0,,[],0.0,-3.6273211581865326,False,pending,near_voltage_cutoff
+pyridinium_3f82469928f4,Cc1ccc(C[n+]2ccn(C(F)F)c2CN(C)c2ncccc2C#N)cc1,anolyte,reduction,0,,[],0.0,-3.6514670306278276,False,pending,near_voltage_cutoff
+pyridinium_7eff45ee64f5,Cc1ccc(C[n+]2c(C)c(Br)c(C)n2C(=O)Cn2cc(I)cn2)cc1,anolyte,reduction,0,,[],0.0,-3.788384520506952,False,pending,near_voltage_cutoff
+pyridinium_2b9f8de98ce1,Cc1ccc(C[n+]2ccn(Cc3c(OC(C)C)ccc4ccccc34)c2)cc1,anolyte,reduction,0,,[],0.0,-3.99869739366477,False,complete,near_voltage_cutoff
+pyridinium_11571fe791fb,Cc1ccc(C[n+]2cc[nH]c2[C@H]2CCCCN2C(=O)c2cc(Cl)ccc2O)cc1,anolyte,reduction,0,,[],0.0,-4.048153104224184,False,complete,near_voltage_cutoff
+quinone_4e219042e61f,Cc1ccc(COc2c(I)ccc3c2C(=O)C=CC3=O)cc1,anolyte,reduction,0,,[],0.0,-4.117761047295062,False,pending,near_voltage_cutoff
+pyridinium_1ffc05225016,Cc1ccc(C[n+]2c([C@@H]3CSCCO3)nc(Cl)c(I)c2C)cc1,anolyte,reduction,0,,[],0.0,-4.209321970040037,False,pending,near_voltage_cutoff
+pyridinium_092d836e1f27,COc1ccsc1C(=O)NCc1c[nH]c[n+]1Cc1ccc(C)cc1,anolyte,reduction,0,,[],0.0,-4.220671812967339,False,pending,near_voltage_cutoff
+pyridinium_8046d5e1afc7,Cc1ccc(C[n+]2c(I)ccc(OC(=O)OC(C)(C)C)c2Br)cc1,anolyte,reduction,0,,[],0.0,-4.751977519634238,False,pending,near_voltage_cutoff
+nitroxide_bb9682ca9d13,Cc1ccc(CN[C@]2(O)c3cccc4cccc(c34)[C@@H](O)[N+]2[O-])cc1,catholyte,oxidation,0,,[],0.0,3.8805883876848384,False,pending,near_voltage_cutoff
+nitroxide_e860167fc655,CO[C@H]1c2cccc3cccc(c23)[C@@](O)(NCc2ccc(C)cc2)[N+]1[O-],catholyte,oxidation,0,,[],0.0,4.431110741053999,False,pending,near_voltage_cutoff
+pyridinium_0b42033d70af,CCCOc1ccc[n+](Cc2ccc(C)cc2)c1I(Cl)Cl,anolyte,reduction,0,,[],0.0,-15.326420859666541,False,pending,near_voltage_cutoff
+pyridinium_d4789c2b8f18,Cc1ccc(C[n+]2ccccc2I(Cl)Cl)cc1,anolyte,reduction,0,,[],0.0,-15.547334245326056,False,pending,near_voltage_cutoff
+quinone_51d724fc0b5d,Cc1ccc(COC2=CC(=O)C=CC2=O)cc1,anolyte,reduction,2,-1.2820890873263124,"[-0.729783654849598, -1.834394519803027]",223.1058374360988,,,pending,next_pareto_front
+nitroxide_2eda28cf06aa,Cc1ccc(CO[C@@H]2CCC[C@H](O)[N+]2[O-])cc1,catholyte,oxidation,1,0.5584108580915199,[0.5584108580915199],107.93904658585558,,,pending,next_pareto_front
+quinone_c66c606a593c,Cc1ccc(CNC2=CC(=O)C=C(N)C2=O)cc1,anolyte,reduction,2,-1.619667374090568,"[-1.098620713553828, -2.140714034627308]",210.79544255049265,,,pending,next_pareto_front
+nitroxide_588ba2b4b1d7,Cc1ccc(CO[C@H]2C[C@@H](O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.5678154537708906,[0.5678154537708906],88.04402334141818,,,pending,next_pareto_front
+quinone_4cef13942b44,Cc1ccc(CNC2=CC(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.6984331422045216,"[-1.2355238778873172, -2.161342406521726]",185.26326767929874,,,pending,next_pareto_front
+nitroxide_2535e83eee56,Cc1ccc(COc2cccc3c2[C@@H](C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6352758772263769,[0.6352758772263769],86.90465058596148,,,pending,next_pareto_front
+quinone_322ef86a7fea,Cc1ccc(COCCNC2=CC(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.716607391999787,"[-1.3696629764126556, -2.0635518075869186]",160.78300080903637,,,pending,next_pareto_front
+nitroxide_99fae71dbeff,Cc1ccc(CO[C@@H]2[C@@H](O)[C@H](O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.6431559009397461,[0.6431559009397461],83.6477163418041,,,pending,next_pareto_front
+quinone_33a3d1220cc4,C=CCC1=C(OCc2ccc(C)cc2)C(=O)c2c(OC)cc(OC)c(OC)c2C1=O,anolyte,reduction,2,-1.7791954393433116,"[-1.3073494106720318, -2.2510414680145914]",127.48616944430565,,,complete,next_pareto_front
+nitroxide_423f88280dc4,Cc1ccc(COc2csc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6586177691424382,[0.6586177691424382],81.59814266513153,,,pending,next_pareto_front
+quinone_52e4dcaaf4af,CCCCNC1=CC(=O)c2c(OCc3ccc(C)cc3)ccc(NCCCC)c2C1=O,anolyte,reduction,2,-1.788793327188614,"[-1.4057828831355437, -2.1718037712416844]",123.91914789654756,,,pending,next_pareto_front
+nitroxide_e373549517d3,CC[C@H]1c2cccc(C(=O)OCc3ccc(C)cc3)c2C(CC)(CC)N1[O],catholyte,oxidation,1,0.671979577284219,[0.671979577284219],70.8112222857051,,,pending,next_pareto_front
+pyridinium_3c69e9008246,Cc1ccc(COC(=O)C[n+]2ccccc2C(=O)[O-])cc1,anolyte,reduction,1,-1.8069739202401252,[-1.8069739202401252],90.14658486213415,,,pending,next_pareto_front
+nitroxide_ab7d44d4b3b2,Cc1ccc(CNc2ccccc2N2CC(C)(C)[N+]([O-])C(C)(C)C2=O)cc1,catholyte,oxidation,1,0.7049892979157448,[0.7049892979157448],70.81047394255448,,,pending,next_pareto_front
+pyridinium_61d94b4c146a,Cc1ccc(C[n+]2cc[nH]c2)cc1,anolyte,reduction,1,-2.764075462922847,[-2.764075462922847],81.16446750984552,,,pending,next_pareto_front
+nitroxide_46bdbacf919d,Cc1ccc(COC(=O)[C@H]2c3cccc4cccc(c34)[C@H](C(=O)O)[N+]2[O-])cc1,catholyte,oxidation,1,1.2919215599104064,[1.2919215599104064],69.00502098450588,,,pending,next_pareto_front
+pyridinium_750b047a4d22,Cc1ccc(C[n+]2c[nH]c(C)c2C)cc1,anolyte,reduction,1,-2.808572046124027,[-2.808572046124027],74.80888821535147,,,pending,next_pareto_front
+pyridinium_6575b24a05a0,Cc1ccc(C[n+]2cc[nH]c2C(C)C)cc1,anolyte,reduction,1,-2.925575779096107,[-2.925575779096107],71.99029029651675,,,pending,next_pareto_front
+pyridinium_6568cacff3d9,Cc1ccc(C[n+]2c(CC#CC=O)nc3c(Cl)nccn32)cc1,anolyte,reduction,1,-2.955322221656388,[-2.955322221656388],55.518115192399215,,,pending,next_pareto_front
+pyridinium_f0a03d2762d1,Cc1ccc(C[n+]2ccc(C)c(Cl)c2NCC(=O)c2cccs2)cc1,anolyte,reduction,1,-2.9612959584701457,[-2.9612959584701457],50.67534619059893,,,pending,next_pareto_front
+pyridinium_9ca51d264807,Cc1ccc(C[n+]2ccn(Cc3cccc(CNC(=O)N4CCOCC4)c3)c2C)cc1,anolyte,reduction,1,-2.9764071613244596,[-2.9764071613244596],46.48821926199017,,,pending,next_pareto_front
+quinone_ab4762b32a11,Cc1ccc(CNC2=C(N)C(=O)C=CC2=O)cc1,anolyte,reduction,2,-1.4431638596543053,"[-0.9159312260926527, -1.970396493215958]",210.79544255049265,,,pending,next_pareto_front
+nitroxide_d355328f28d6,Cc1ccc(CO[C@H]2CCC[C@@H](O)[N+]2[O-])cc1,catholyte,oxidation,1,0.5146199093178438,[0.5146199093178438],107.93904658585558,,,pending,next_pareto_front
+quinone_0829f68a7e49,Cc1ccc(COc2cccc3c2C(=O)C=CC3=O)cc1,anolyte,reduction,2,-1.5126090117446438,"[-1.0048138593701879, -2.0204041641190997]",184.63533880338872,,,pending,next_pareto_front
+nitroxide_cdf7e4577621,Cc1ccc(CO[C@@H]2C[C@H](O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.5673727888424764,[0.5673727888424764],88.04402334141818,,,pending,next_pareto_front
+quinone_3aaadd3dc8a0,CC1=CC(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.5893069541798468,"[-1.119922389392741, -2.0586915189669526]",176.12565440773534,,,pending,next_pareto_front
+nitroxide_ed36fedc9f08,Cc1ccc(CO[C@@H]2[C@@H](O)C(C)(C)[N+]([O-])C(C)(C)[C@H]2O)cc1,catholyte,oxidation,1,0.6431089797079039,[0.6431089797079039],83.6477163418041,,,pending,next_pareto_front
+quinone_8ac42ea11a88,CCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6456038883989095,"[-1.3177907652170688, -1.9734170115807501]",168.8878038574937,,,pending,next_pareto_front
+nitroxide_f23bd047c33a,Cc1ccc(COC(=O)[C@H]2C[C@@H](C(=O)O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.6438356783182826,[0.6438356783182826],74.3597401585914,,,pending,next_pareto_front
+quinone_4ff43d0b9d8d,CCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.662923881000097,"[-1.343567620489921, -1.982280141510273]",161.739698838985,,,pending,next_pareto_front
+nitroxide_a6ed29513133,Cc1ccc(CNc2cccc(N3CC(C)(C)[N+]([O-])C(C)(C)C3=O)c2)cc1,catholyte,oxidation,1,0.6537748528171505,[0.6537748528171505],70.81047394255448,,,pending,next_pareto_front
+quinone_b2b9b49e316b,Cc1ccc(COc2ccc3c(c2)C(=O)C=C(N(C)C)C3=O)cc1,anolyte,reduction,2,-1.6771696697487641,"[-1.238656818819436, -2.1156825206780923]",160.78300080903637,,,pending,next_pareto_front
+nitroxide_e198ca6d04dd,Cc1ccc(COc2cccc(N3CC(C)(C)[N+]([O-])C(C)(C)C3=O)c2)cc1,catholyte,oxidation,1,0.6578699088095163,[0.6578699088095163],70.62686082365632,,,pending,next_pareto_front
+quinone_6ebed402f35d,CC1=C(CCCC(=O)O)C(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.6947125247170334,"[-1.2649820798251312, -2.1244429696089355]",137.29036149608055,,,pending,next_pareto_front
+nitroxide_d796f610b846,Cc1ccc(COC(=O)[C@]2(C)c3cccc4cccc(c34)[C@@H](C(=O)O)[N+]2[O-])cc1,catholyte,oxidation,1,1.1892886954155983,[1.1892886954155983],66.5997752266531,,,complete,next_pareto_front
+pyridinium_df8296304001,Cc1ccc(C[n+]2ccc[nH]2)cc1,anolyte,reduction,1,-2.2775538506575685,[-2.2775538506575685],81.16446750984552,,,pending,next_pareto_front
+pyridinium+nitroxide_1d5fd93c173c,Cc1ccc(C[n+]2ncnc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.2357693163212389,[1.2357693163212389],58.857397604463046,,,pending,next_pareto_front
+pyridinium_1f71a3517f12,Cc1ccc(C[n+]2c[nH]cc2C#N)cc1,anolyte,reduction,1,-2.323523760998796,[-2.323523760998796],75.44994720304798,,,pending,next_pareto_front
+pyridinium_01924425ee34,Cc1ccc(C[n+]2cc(C)c(C)[nH]2)cc1,anolyte,reduction,1,-2.4253712144745805,[-2.4253712144745805],74.80888821535146,,,pending,next_pareto_front
+pyridinium_a4aa8d3500b3,Cc1ccc(C[n+]2c[nH]c3nc[nH]c32)cc1,anolyte,reduction,1,-2.4741868734636228,[-2.4741868734636228],72.39006675551364,,,pending,next_pareto_front
+pyridinium_f7359b443de1,Cc1ccc(C[n+]2[nH]c(C)c(C)c2C)cc1,anolyte,reduction,1,-2.5266018078909838,[-2.5266018078909838],71.99029029651675,,,pending,next_pareto_front
+pyridinium_032e4a28eaca,Cc1ccc(C[n+]2ccn(CF)c2C)cc1,anolyte,reduction,1,-2.6531150713562965,[-2.6531150713562965],71.23203655320077,,,pending,next_pareto_front
+pyridinium_dbd86b9eca68,Cc1ccc(C[n+]2cc(CCl)n(C(C)C)c2)cc1,anolyte,reduction,1,-2.7234422388646635,[-2.7234422388646635],63.6970307543667,,,pending,next_pareto_front
+pyridinium_9aeb780a113b,CCC[C@@H](C)C[C@H](O)c1[nH]cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.787853474430449,[-2.787853474430449],60.30936351341383,,,pending,next_pareto_front
+pyridinium_9bf8c4a1c715,CCCn1c[n+](Cc2ccc(C)cc2)cc1[C@@H](O)COC,anolyte,reduction,1,-2.853673546851496,[-2.853673546851496],60.04292640524295,,,pending,next_pareto_front
+pyridinium_81d101615919,C#CC(=O)CCCc1c(Cl)cc(C)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.8644274820471765,[-2.8644274820471765],55.39556269968399,,,pending,next_pareto_front
+pyridinium_60319b885d8c,CCCc1n(Cc2cccc(Cl)c2)cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.9402846791781485,[-2.9402846791781485],53.94139057519095,,,pending,next_pareto_front
+pyridinium_a4ebd9e99870,COc1ccnc(NNC(=O)c2cccc(C#N)c2)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.9429388719800045,[-2.9429388719800045],50.43589095414747,,,pending,next_pareto_front
+quinone_fc9ba3eb949d,Cc1ccc(COC2=CC(=O)C(O)=CC2=O)cc1,anolyte,reduction,2,-1.303723753489976,"[-0.7717927924604737, -1.8356547145194781]",209.17657777435238,,,pending,next_pareto_front
+nitroxide_116e1c47c0c7,Cc1ccc(CO[C@H]2CC(C)(C)N([O])C2(C)C)cc1,catholyte,oxidation,1,0.4521070007394883,[0.4521070007394883],97.67873179690183,,,pending,next_pareto_front
+quinone_16751efe0ca3,Cc1ccc(COC2=CC(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.46896146871768,"[-0.9830622254630725, -1.9548607119722874]",184.63533880338872,,,pending,next_pareto_front
+nitroxide_e916eda469e5,Cc1ccc(COC2CC(C)(C)[N+]([O-])C(C)(C)C2)cc1,catholyte,oxidation,1,0.4645899994793581,[0.4645899994793581],92.92808230393817,,,pending,next_pareto_front
+quinone_9aa8605d8dad,CC1=C(OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.550683371930063,"[-1.0752109132808982, -2.0261558305792278]",176.12565440773534,,,pending,next_pareto_front
+nitroxide_857c50724f65,Cc1ccc(CO[C@H]2[C@@H](O)C(C)(C)N([O])C2(C)C)cc1,catholyte,oxidation,1,0.5097647910915839,[0.5097647910915839],92.29700480180009,,,pending,next_pareto_front
+quinone_4a9c9724167f,CC1=C(N(C)Cc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5726054852802918,"[-1.095130127545417, -2.0500808430151665]",168.8878038574937,,,pending,next_pareto_front
+nitroxide_d29f0e496822,Cc1ccc(CO[C@@H]2[C@@H](O)CC(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.540391621649178,[0.540391621649178],88.04402334141818,,,pending,next_pareto_front
+quinone_6efa39db2519,CC1=C(O)C(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.5811094079217582,"[-1.0927752414318093, -2.0694435744117072]",167.32937807707404,,,pending,next_pareto_front
+nitroxide_6f05aaa477c0,Cc1ccc(CO[C@H]2[C@H](O)[C@@H](O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.5771565726317931,[0.5771565726317931],83.6477163418041,,,pending,next_pareto_front
+quinone_ba8bdf799eda,CC1=C(CCOCc2ccc(C)cc2)C(=O)c2occc2C1=O,anolyte,reduction,2,-1.589955925805043,"[-1.015575956011162, -2.1643358955989243]",166.2829206189422,,,pending,next_pareto_front
+nitroxide_a0b75fa59aa2,Cc1ccc(CNc2csc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6340637062603491,[0.6340637062603491],81.8433310390814,,,pending,next_pareto_front
+quinone_9d85c178c92f,Cc1ccc(CN(C)C2=CC(=O)c3nc(C)c(C)cc3C2=O)cc1,anolyte,reduction,2,-1.6046804492161755,"[-1.1417068254304468, -2.067654073001904]",161.25896063128855,,,pending,next_pareto_front
+nitroxide_1075d07ac333,Cc1ccc(CSc2ccc3c(c2S)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6402122559957206,[0.6402122559957206],72.32638214112337,,,pending,next_pareto_front
+quinone_42c3b34efbfc,CC1=C(O)C(=O)c2c(C)ccc(OCc3ccc(C)cc3)c2C1=O,anolyte,reduction,2,-1.6089998010447744,"[-1.1641028477242799, -2.053896754365269]",160.30984233298403,,,pending,next_pareto_front
+nitroxide_3fc83c397474,Cc1ccc(COc2ccc(N3CC(C)(C)[N+]([O-])C(C)(C)C3=O)cc2)cc1,catholyte,oxidation,1,0.6494327839609468,[0.6494327839609468],70.62686082365632,,,pending,next_pareto_front
+quinone_49a3060b1166,CCCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.652211476201046,"[-1.275465303006058, -2.028957649396034]",155.1721049864296,,,pending,next_pareto_front
+nitroxide_9f02997f86ad,Cc1ccc(COC(=O)c2ccc(C(=O)O)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6523364865061012,[0.6523364865061012],67.94697676838992,,,complete,next_pareto_front
+quinone_10212867cf8a,CC1=C(CCCOCc2ccc(C)cc2)C(=O)c2ccc(C)cc2C1=O,anolyte,reduction,2,-1.6543105788423418,"[-1.1551840908141457, -2.153437066870538]",148.70999073588567,,,pending,next_pareto_front
+nitroxide_a0c1f85b5bea,Cc1ccc(COC(=O)[C@@H]2c3cccc4cccc(c34)[C@@](C)(C(=O)O)[N+]2[O-])cc1,catholyte,oxidation,1,1.1437375862296904,[1.1437375862296904],66.5997752266531,,,complete,next_pareto_front
+quinone_25384232b593,Cc1ccc(CN(C2=CC(=O)c3ccccc3C2=O)C2CCCCC2)cc1,anolyte,reduction,2,-1.676454465075949,"[-1.331750281395216, -2.021158648756682]",144.29568830279473,,,pending,next_pareto_front
+pyridinium+nitroxide_926d8e5bb6c5,Cc1ccc(C[n+]2cnnc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.2158214004302863,[1.2158214004302863],58.857397604463046,,,pending,next_pareto_front
+quinone_3597a0761766,CCCCCCCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6848998721579846,"[-1.2758447502419585, -2.0939549940740108]",133.49013146736945,,,complete,next_pareto_front
+pyridinium_0efa83b6df0f,Cc1ccc(C[n+]2cc[nH]n2)cc1,anolyte,reduction,1,-2.0440556138801185,[-2.0440556138801185],80.92234645338499,,,pending,next_pareto_front
+pyridinium_8291e5b6639c,C=Cc1[nH]cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.0671596876782132,[-2.0671596876782132],75.23222777645225,,,pending,next_pareto_front
+pyridinium_f1d1dc3fdb7f,Cc1ccc(C[n+]2ccc(N)nc2)cc1,anolyte,reduction,1,-2.1471691708575236,[-2.1471691708575236],75.02416077058182,,,pending,next_pareto_front
+pyridinium_f465ac10f572,Cc1ccc(C[n+]2ccsc2N)cc1,anolyte,reduction,1,-2.2432115602423437,[-2.2432115602423437],73.98022282649866,,,pending,next_pareto_front
+pyridinium_01b7f9569823,Cc1ccc(C[n+]2c(N)cccc2N)cc1,anolyte,reduction,1,-2.3397221295599593,[-2.3397221295599593],72.18962505315908,,,pending,next_pareto_front
+pyridinium_58e72cf71d81,Cc1ccc(C[n+]2c(C)cc(N)nc2C)cc1,anolyte,reduction,1,-2.3883718892248,[-2.3883718892248],69.56147842509345,,,pending,next_pareto_front
+pyridinium_6fdae866db1c,Cc1ccc(C[n+]2c(N)[nH]c(C)cc2=O)cc1,anolyte,reduction,1,-2.420118333928258,[-2.420118333928258],69.20726208829406,,,pending,next_pareto_front
+pyridinium_0974d79379e2,CC(=O)[N-][n+]1cnc2n(Cc3ccccc3)cnc(NCc3ccc(C)cc3)c1-2,anolyte,reduction,1,-2.4405498387277476,[-2.4405498387277476],67.26097609697368,,,complete,next_pareto_front
+pyridinium_cd2a2b2d1b99,Cc1ccc(C[n+]2ccc(N)n2CCC(C)C)cc1,anolyte,reduction,1,-2.508646440343,[-2.508646440343],64.52559729912971,,,pending,next_pareto_front
+pyridinium_fc4c510a3a14,COC(=O)c1c[n+](Cc2ccc(C)cc2)c(C)n1C,anolyte,reduction,1,-2.6313588497469027,[-2.6313588497469027],64.37990003737939,,,pending,next_pareto_front
+pyridinium_ce631b2270b1,CNc1ncnc2[nH]c(NC)[n+](Cc3ccc(C)cc3)c12,anolyte,reduction,1,-2.666969751491706,[-2.666969751491706],60.866530584561445,,,pending,next_pareto_front
+pyridinium_99379a7bc653,CNc1[nH]c2c(N(C)C)ncnc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.782789854420116,[-2.782789854420116],58.98745517390678,,,pending,next_pareto_front
+pyridinium_710f4df557c1,Cc1ccc(C[n+]2ccn(Cc3ccccc3Cl)c2)cc1,anolyte,reduction,1,-2.8218652849973296,[-2.8218652849973296],58.932589999958466,,,pending,next_pareto_front
+pyridinium_6ba4bfd3ba25,COc1ccc(C=O)cc1COc1cccc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.8769660911311803,[-2.8769660911311803],53.03076038615559,,,pending,next_pareto_front
+pyridinium_ecef374c2896,Cc1ccc(C[n+]2c(N)[nH]c([C@@H](O)c3ccccc3)c2C(F)(F)F)cc1,anolyte,reduction,1,-2.8801718368704314,[-2.8801718368704314],51.60601589947609,,,pending,next_pareto_front
+pyridinium_b5b7a5fe912c,CC[C@@H](C)n1ccc(COc2c(F)cc(C=O)cc2F)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.935858885241032,[-2.935858885241032],48.16650518365359,,,complete,next_pareto_front
+pyridinium_43e1e1f780fe,C#CC(=O)CNc1cc(Br)c(Br)c2c1sc[n+]2Cc1ccc(C)cc1,anolyte,reduction,1,-2.940861808223417,[-2.940861808223417],42.12810818365755,,,pending,next_pareto_front
+quinone_01f0f5761094,Cc1ccc(COC2=CC(=O)C=C(O)C2=O)cc1,anolyte,reduction,2,-1.2191084039041016,"[-0.660616899967863, -1.7775999078403402]",209.17657777435238,,,pending,next_pareto_front
+nitroxide_8a09039ed837,Cc1ccc(COC2CC(C)(C)N([O])C(C)(C)C2)cc1,catholyte,oxidation,1,0.46458799244283,[0.46458799244283],92.92808230393817,,,pending,next_pareto_front
+quinone_bc47136cdc9d,Cc1ccc(CN(C)C2=CC(=O)c3ccncc3C2=O)cc1,anolyte,reduction,2,-1.4976222683762899,"[-1.0471850528847426, -1.9480594838678371]",176.1233396223487,,,pending,next_pareto_front
+nitroxide_41d5161ff443,Cc1ccc(CO[C@@H]2[C@H](O)C(C)(C)N([O])C2(C)C)cc1,catholyte,oxidation,1,0.49557825352894724,[0.49557825352894724],92.29700480180009,,,pending,next_pareto_front
+quinone_77a2c95d2652,COC1=CC(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.526802188180227,"[-1.0379666773151257, -2.015637699045328]",167.32937807707404,,,pending,next_pareto_front
+nitroxide_50a7956adda4,Cc1ccc(COc2cc3c([nH]2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5055836366336734,[0.5055836366336734],86.0663160365476,,,pending,next_pareto_front
+quinone_300f067b924a,CCN(Cc1ccc(C)cc1)C1=C(C)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5837214270286495,"[-1.097503305409191, -2.069939548648108]",161.739698838985,,,pending,next_pareto_front
+nitroxide_724668f9c276,Cc1ccc(COc2ccc3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5532182489478146,[0.5532182489478146],83.12392579230435,,,pending,next_pareto_front
+quinone_3aa70d8dc586,COC1=C(C)C(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.5880588030904619,"[-1.076156515526236, -2.0999610906546877]",160.30984233298403,,,pending,next_pareto_front
+nitroxide_fa912089906d,Cc1ccc(CNc2cc3c(s2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5997635627136333,[0.5997635627136333],81.8433310390814,,,pending,next_pareto_front
+quinone_5fdc2402d95a,Cc1ccc(COCCNC2=CC(=O)c3ccncc3C2=O)cc1,anolyte,reduction,2,-1.5964624495572934,"[-1.1068146258221532, -2.0861102732924337]",160.30792460776735,,,pending,next_pareto_front
+nitroxide_c0d78288b71c,Cc1ccc(CNc2ccc(N)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6066954732777958,[0.6066954732777958],79.6574951044885,,,pending,next_pareto_front
+quinone_51ad105a978e,CCCN(Cc1ccc(C)cc1)C1=C(C)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6159526211395132,"[-1.1457289850732195, -2.086176257205807]",155.1721049864296,,,pending,next_pareto_front
+nitroxide_d0e5f678b111,Cc1ccc(CSc2cccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6091728480678285,[0.6091728480678285],79.17813251961944,,,pending,next_pareto_front
+quinone_4578454b0803,CC1=C(CCC(=O)OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6233815164505359,"[-1.1216341305371316, -2.12512890236394]",148.7281457752781,,,pending,next_pareto_front
+nitroxide_f78385535f50,Cc1ccc(COC(=O)c2ccc3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6150331973476568,[0.6150331973476568],76.47995121922024,,,pending,next_pareto_front
+quinone_eb0ed08976ea,CCCCCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6655793626814557,"[-1.373065211391804, -1.9580935139711073]",143.5168309452369,,,pending,next_pareto_front
+nitroxide_74994f38fb17,CC[C@H]1c2c(OCc3ccc(C)cc3)cccc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.615291224392422,[0.615291224392422],76.47034981928059,,,pending,next_pareto_front
+quinone_6bc072364321,Cc1ccc(CN(CCCN(C)C)C2=CC(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.6711019129470515,"[-1.2964223357048468, -2.045781490189256]",143.13819092597336,,,pending,next_pareto_front
+nitroxide_49eba6620138,Cc1ccc(COC(=O)[C@@H]2CC(C)(C)[N+]([O-])C(C)(C)[C@H]2C(=O)O)cc1,catholyte,oxidation,1,0.6234616294896114,[0.6234616294896114],74.35974015859142,,,pending,next_pareto_front
+quinone_8bde0dddcf1f,CCCCCCCCCCCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6781954225953086,"[-1.34287129308359, -2.0135195521070273]",117.12449534526262,,,pending,next_pareto_front
+nitroxide_172b6e40e7ef,Cc1ccc(COC(=O)c2cc(C(=O)O)c3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6433547524284222,[0.6433547524284222],67.94697676838992,,,complete,next_pareto_front
+mono-imide_ac9664b58dcf,Cc1ccc(COCC#CCN2C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,1,-1.888391435099038,[-1.888391435099038],80.88058745442751,,,pending,next_pareto_front
+nitroxide_3d404f76225a,Cc1ccc(COC(=O)[C@@H]2[C@@H](C(=O)O)[C@H](C(=O)O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.83007801239728,[0.83007801239728],66.26829050947386,,,complete,next_pareto_front
+pyridinium_205fca0f27b8,Cc1ccc(C[n+]2cc(Cl)c[nH]2)cc1,anolyte,reduction,1,-2.0378218574151106,[-2.0378218574151106],73.4977832466156,,,pending,next_pareto_front
+pyridinium+nitroxide_5fbfc7a7bf29,Cc1ccc(C[n+]2[nH]cc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.924797554671386,[0.924797554671386],60.586940043405676,,,pending,next_pareto_front
+pyridinium_e5e1256f87d1,Cc1ccc(C[n+]2c(C)cccc2N)cc1,anolyte,reduction,1,-2.1456838278245414,[-2.1456838278245414],72.38224665685718,,,pending,next_pareto_front
+pyridinium+nitroxide_e8c30e500586,Cc1ccc(C[n+]2n[nH]c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.0916149913718982,[1.0916149913718982],60.451923404791465,,,pending,next_pareto_front
+pyridinium_d92f9442756c,Cc1ccc(C[n+]2cccc(N)c2N)cc1,anolyte,reduction,1,-2.1656814763555303,[-2.1656814763555303],72.18962505315909,,,pending,next_pareto_front
+pyridinium+nitroxide_4259732211cd,Cc1ccc(C[n+]2nccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.108589682222373,[1.108589682222373],58.98537803655814,,,pending,next_pareto_front
+pyridinium_764f704fad0e,Cc1ccc(C[n+]2ccc(N)nc2N)cc1,anolyte,reduction,1,-2.3297212795441737,[-2.3297212795441737],71.99802592688604,,,pending,next_pareto_front
+pyridinium+nitroxide_a96d992df46f,Cc1ccc(C[n+]2cnc3c(n2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.1360624220505997,[1.1360624220505997],58.857397604463046,,,pending,next_pareto_front
+pyridinium_64e4d03be3e0,Cc1ccc(C[n+]2[nH]ccc2C(C)(C)O)cc1,anolyte,reduction,1,-2.41310422168317,[-2.41310422168317],69.02403640909705,,,pending,next_pareto_front
+pyridinium_ed0ef0fc9d86,CCc1c2c([nH][n+]1Cc1ccc(C)cc1)CCCC2=O,anolyte,reduction,1,-2.4336547143575444,[-2.4336547143575444],62.863954312067364,,,pending,next_pareto_front
+pyridinium_ed9021c1dd63,COC(=O)Cc1c(C)[nH][n+](Cc2ccc(C)cc2)c1O,anolyte,reduction,1,-2.4722919306732365,[-2.4722919306732365],61.997268443425085,,,pending,next_pareto_front
+pyridinium_0b95e4e81915,Cc1ccc(C[n+]2c3n(c4ccc(N)cc42)CCC3)cc1,anolyte,reduction,1,-2.543859767516551,[-2.543859767516551],61.56278401238794,,,pending,next_pareto_front
+pyridinium_72d514bf6f70,Cc1ccc(C[n+]2ccn(CC(=O)OC(C)(C)C)c2)cc1,anolyte,reduction,1,-2.6386363559977326,[-2.6386363559977326],60.315335328792926,,,pending,next_pareto_front
+pyridinium_a89b478848ef,Cc1ccc(C[n+]2cc(Br)n3c2CCCC3)cc1,anolyte,reduction,1,-2.7762167452747235,[-2.7762167452747235],57.86157414801621,,,pending,next_pareto_front
+pyridinium_1ee87bb8d5ce,Cc1ccc(C[n+]2ccccc2OC(=O)c2cccc(C)c2)cc1,anolyte,reduction,1,-2.8069866489204287,[-2.8069866489204287],56.3803721853152,,,pending,next_pareto_front
+pyridinium_d66524076518,Cc1ccc(C[n+]2ccn(C[C@@H]3CN(C(=O)c4ccco4)CCO3)c2)cc1,anolyte,reduction,1,-2.847338241619582,[-2.847338241619582],51.2051285318335,,,pending,next_pareto_front
+pyridinium_b6f6ca676368,CCCc1scc(COc2c(F)cc(C=O)cc2F)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.8978314576961566,[-2.8978314576961566],47.9060684435519,,,pending,next_pareto_front
+pyridinium_083729325eb6,Cc1ccc(C[n+]2ccn(Cc3cccc(NC(=O)NC[C@@H]4Cc5ccccc5O4)c3)c2)cc1,anolyte,reduction,1,-2.933777693375305,[-2.933777693375305],43.89806571793301,,,pending,next_pareto_front
+quinone_d654fae5c25a,Cc1ccc(COC(=O)C2=CC(=O)C=CC2=O)cc1,anolyte,reduction,2,-1.0947559987198474,"[-0.5108173451735638, -1.678694652266131]",199.81124208150885,,,complete,next_pareto_front
+nitroxide_1bd5e71ac6db,Cc1ccc(CO[C@@H]2CCC(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.448089776073175,[0.448089776073175],92.92808230393817,,,pending,next_pareto_front
+quinone_0a6ba232adb0,Cc1ccc(CNC2=C(Cl)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.4804927758377744,"[-1.0631586569943465, -1.8978268946812022]",165.55416593022466,,,pending,next_pareto_front
+nitroxide_cd71424adb96,Cc1ccc(COC(=O)[C@@H]2CC(C)(C)N([O])C2(C)C)cc1,catholyte,oxidation,1,0.4902864985378983,[0.4902864985378983],88.63099514329355,,,pending,next_pareto_front
+quinone_2da1d8b3b3f3,CC1=C(COCc2ccc(C)cc2)C(=O)c2ccc(C)cc2C1=O,anolyte,reduction,2,-1.5615709578869428,"[-1.0721861147139862, -2.0509558010598994]",161.260901178169,,,pending,next_pareto_front
+nitroxide_b4f3d93da12c,Cc1ccc(COC(=O)[C@H]2CCC(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.4995420698724047,[0.4995420698724047],84.70196714301865,,,pending,next_pareto_front
+quinone_f56865f4c675,Cc1ccc(CN(C)C2=CC(=O)C(=O)c3cc(C)c(C)nc32)cc1,anolyte,reduction,2,-1.5825094231749972,"[-1.0272794686170528, -2.1377393777329416]",161.25896063128855,,,pending,next_pareto_front
+nitroxide_97bdaedc1e5e,Cc1ccc(CNc2scc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5438247052079532,[0.5438247052079532],81.8433310390814,,,pending,next_pareto_front
+quinone_1a2f87776320,CC(C)=CC1=C(N(C)Cc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5890455006574484,"[-1.1710435896638955, -2.0070474116510013]",149.95807082531746,,,pending,next_pareto_front
+nitroxide_2214da9cc0bc,Cc1ccc(COc2cc3c(s2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.592055911605712,[0.592055911605712],81.59814266513152,,,pending,next_pareto_front
+quinone_d9717b6d6a31,CCCCCN(Cc1ccc(C)cc1)C1=C(C)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6158674623511615,"[-1.1440503275407536, -2.0876845971615694]",143.5168309452369,,,pending,next_pareto_front
+nitroxide_f383e0fbf74d,COc1sc(OCc2ccc(C)cc2)c2c1C(C)(C)N([O])C2(C)C,catholyte,oxidation,1,0.6050167893481557,[0.6050167893481557],74.76360425839188,,,pending,next_pareto_front
+quinone_d51bb88a5fec,COC1=C(C)C(=O)c2c(cc(OC)c(C)c2OCc2ccc(C)cc2)C1=O,anolyte,reduction,2,-1.6502670279187441,"[-1.1679746138688643, -2.132559441968624]",141.64789307951455,,,pending,next_pareto_front
+nitroxide_a046791c8384,Cc1ccc(COC(=O)[C@H]2[C@H](C(=O)O)CC(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.6206663814191415,[0.6206663814191415],74.3597401585914,,,pending,next_pareto_front
+pyridinium_0cfdc58a188d,Cc1ccc(C[n+]2ccccc2)cc1,anolyte,reduction,1,-1.733585453566775,[-1.733585453566775],78.54259130910108,,,pending,next_pareto_front
+nitroxide_c59f04a37ba4,Cc1ccc(COC(=O)c2cc(C(=O)O)cc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6231458852707874,[0.6231458852707874],67.94697676838992,,,pending,next_pareto_front
+pyridinium_462c1540491f,Cc1ccc(C[n+]2cnccc2N)cc1,anolyte,reduction,1,-1.8672038473960129,[-1.8672038473960129],75.02416077058182,,,pending,next_pareto_front
+nitroxide_95104c7d3c4f,Cc1ccc(COC(=O)[C@@H]2[C@@H](C(=O)O)C(C)(C)[N+]([O-])C(C)(C)[C@H]2C(=O)O)cc1,catholyte,oxidation,1,0.7529536106158048,[0.7529536106158048],66.26829050947386,,,complete,next_pareto_front
+pyridinium_a073316c8a4c,Cc1ccc(C[n+]2ccn(C#N)c2C)cc1,anolyte,reduction,1,-2.018283829365828,[-2.018283829365828],72.58376094548966,,,pending,next_pareto_front
+pyridinium+nitroxide_71d8cd66b3b1,Cc1ccc(C[n+]2[nH]nc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.060460960456112,[1.060460960456112],60.451923404791465,,,pending,next_pareto_front
+pyridinium_af862b24709c,Cc1ccc(C[n+]2c(N)ccnc2N)cc1,anolyte,reduction,1,-2.2275515653054754,[-2.2275515653054754],71.99802592688604,,,pending,next_pareto_front
+pyridinium+nitroxide_70649b85c7ee,Cc1ccc(C[n+]2cncc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.074146635721263,[1.074146635721263],58.98537803655814,,,pending,next_pareto_front
+pyridinium_d5997e488ddd,Cc1ccc(C[n+]2c(N)cc(C)nc2C)cc1,anolyte,reduction,1,-2.230891051105573,[-2.230891051105573],69.56147842509345,,,pending,next_pareto_front
+pyridinium+nitroxide_73707421e26a,Cc1ccc(C[n+]2cc3c(nn2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.112434113452764,[1.112434113452764],58.857397604463046,,,pending,next_pareto_front
+pyridinium_f6f0471e1d55,Cc1ccc(C[n+]2c(C)cc(C)n2CO)cc1,anolyte,reduction,1,-2.366310632769455,[-2.366310632769455],69.02403640909705,,,pending,next_pareto_front
+pyridinium_62eeda82b06b,Cc1ccc(C[n+]2cn(C)c(Cl)c2Cl)cc1,anolyte,reduction,1,-2.4127283739871928,[-2.4127283739871928],64.87436404939162,,,pending,next_pareto_front
+pyridinium_f63294ed5d18,Cc1ccc(C[n+]2c(C)n(C)c3ccc(CO)cc32)cc1,anolyte,reduction,1,-2.520837149597355,[-2.520837149597355],61.14145970672224,,,pending,next_pareto_front
+pyridinium_b23d77def41c,Cc1ccc(C[n+]2ccn(C)c2[C@@H](C)S(N)(=O)=O)cc1,anolyte,reduction,1,-2.531670595773903,[-2.531670595773903],59.37767909325792,,,pending,next_pareto_front
+pyridinium_38d7167095ca,Cc1ccc(C[n+]2c(N[C@H]3CCCC[C@H]3O)ccn2C)cc1,anolyte,reduction,1,-2.5940681049869454,[-2.5940681049869454],58.59540826578349,,,pending,next_pareto_front
+pyridinium_e0038c382b9e,Cc1ccc(C[n+]2ccn(C)c2COc2ccc(C)cc2)cc1,anolyte,reduction,1,-2.638195538736909,[-2.638195538736909],57.713303786388835,,,pending,next_pareto_front
+pyridinium_9ef29f289b1a,Cc1ccc(C[n+]2ccn(C[C@@H](C)NS(C)(=O)=O)c2)cc1,anolyte,reduction,1,-2.6529491135224816,[-2.6529491135224816],57.588055748519785,,,pending,next_pareto_front
+pyridinium_43bf9fe05a85,Cc1ccc(C[n+]2cc[nH]c2[C@@H](O)c2ccc(F)cc2C)cc1,anolyte,reduction,1,-2.683643862066674,[-2.683643862066674],57.22495883523989,,,pending,next_pareto_front
+pyridinium_b1cedbfd6d78,Cc1ccc(C[n+]2c[nH]c(CN3C[C@H](CO)OC[C@@H]3C)c2)cc1,anolyte,reduction,1,-2.770525953717879,[-2.770525953717879],56.61511274944361,,,pending,next_pareto_front
+pyridinium_8dee120c9e5a,Cc1ccc(C[n+]2c(SCC(=O)c3ccco3)nc(C)c(C)c2C)cc1,anolyte,reduction,1,-2.7754024018722703,[-2.7754024018722703],51.10232130021736,,,pending,next_pareto_front
+pyridinium_65e4dcbadad6,CC(=O)c1cccc(Oc2nc[n+](Cc3ccc(C)cc3)c3sccc23)c1,anolyte,reduction,1,-2.7954206902359147,[-2.7954206902359147],50.33652454025593,,,pending,next_pareto_front
+pyridinium_6b45ab81c0d4,Cc1ccc(C[n+]2c(Oc3ccc4nccnc4c3)cc(Cl)nc2N)cc1,anolyte,reduction,1,-2.825990525474481,[-2.825990525474481],50.01993435313821,,,pending,next_pareto_front
+pyridinium_93990751d687,Cc1ccc(C[n+]2ccn(CC(=O)N3CCC[C@H]3CNC(=O)OC(C)(C)C)c2)cc1,anolyte,reduction,1,-2.8631560330395587,[-2.8631560330395587],46.9776975984174,,,pending,next_pareto_front
+pyridinium_8e294ff85ef9,Cc1ccc(C[n+]2c(Br)ccc(NC(=O)COc3ccc(C=O)cc3)c2C)cc1,anolyte,reduction,1,-2.918560120560869,[-2.918560120560869],43.84219831177784,,,complete,next_pareto_front
+quinone_927b0abdf89c,Cc1ccc(COC(=O)C2=C(C(=O)O)C(=O)C=CC2=O)cc1,anolyte,reduction,2,-0.9632051787139062,"[-0.42478766218482633, -1.501622695242986]",171.65197017622882,,,pending,next_pareto_front
+nitroxide_eb77402f0b15,Cc1ccc(CO[C@H]2CC(C)(C)[N+]([O-])C(C)(C)[C@@H]2O)cc1,catholyte,oxidation,1,0.2693068237458647,[0.2693068237458647],88.04402334141818,,,pending,next_pareto_front
+quinone_b3b07b5a1765,Cc1ccc(COc2cccc3c2C(=O)C=C(Cl)C3=O)cc1,anolyte,reduction,2,-1.3526651330903405,"[-0.8422081343524042, -1.863122131828277]",165.052553063995,,,pending,next_pareto_front
+nitroxide_94e24ca38b9e,Cc1ccc(COc2cccc3c2C(C)(C)N([O])[C@@H]3C)cc1,catholyte,oxidation,1,0.4738604726480844,[0.4738604726480844],86.90465058596148,,,pending,next_pareto_front
+quinone_2092e58c1946,Cc1ccc(CN(CCO)C2=CC(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.4062944025863544,"[-1.0425895548978588, -1.76999925027485]",160.78300080903637,,,pending,next_pareto_front
+nitroxide_f8559e8c553e,Cc1ccc(COc2scc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5650830984232016,[0.5650830984232016],81.59814266513152,,,pending,next_pareto_front
+quinone_6b26b6ad2651,Cc1ccc(COc2cc(C)c(Cl)c3c2C(=O)C=CC3=O)cc1,anolyte,reduction,2,-1.559104943949933,"[-1.0774917503949837, -2.040718137504882]",158.21884438951037,,,pending,next_pareto_front
+nitroxide_8ebf236e978d,CC[C@H]1c2cc(OCc3ccc(C)cc3)ccc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.5859782391744375,[0.5859782391744375],76.47034981928059,,,pending,next_pareto_front
+quinone_ad991fe5f5b9,Cc1ccc(COC2=C(CC(C)(C)C)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.5642210022560903,"[-1.0964745160199527, -2.031967488492228]",148.7099907358857,,,pending,next_pareto_front
+nitroxide_3f6d5149f980,Cc1ccc(COC(=O)c2ccc3c(c2N)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6174769826975535,[0.6174769826975535],73.3376963531866,,,pending,next_pareto_front
+quinone_d954afe7876e,Cc1ccc(COC2=C(C3CCCCC3)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.5691585414206202,"[-1.0814035972834972, -2.056913485557743]",143.91447842132987,,,pending,next_pareto_front
+nitroxide_3cda40e71be0,CC[C@@H]1c2cc(C(=O)OCc3ccc(C)cc3)ccc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.6205479522250243,[0.6205479522250243],70.8112222857051,,,pending,next_pareto_front
+quinone_1794f360bac3,CC1=C(CCCC(=O)OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6117151403632306,"[-1.1137046427465975, -2.1097256379798637]",143.15654021173765,,,pending,next_pareto_front
+nitroxide_1aa2e4851151,Cc1ccc(COC(=O)[C@H]2[C@H](C(=O)O)[C@@H](C(=O)O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.7493681113337516,[0.7493681113337516],66.26829050947386,,,complete,next_pareto_front
+quinone_316b70cad08f,Cc1ccc(CNNC(=O)c2ccc3c(c2)C(=O)c2ccccc2C3=O)cc1,anolyte,reduction,2,-1.6411250907258363,"[-1.1758638468163554, -2.1063863346353173]",140.16814617140415,,,pending,next_pareto_front
+pyridinium+nitroxide_fcd3aa8c3fec,Cc1ccc(C[n+]2ccc3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.8884580002668372,[0.8884580002668372],59.113916246740885,,,pending,next_pareto_front
+pyridinium_2f5d51d84888,Cc1ccc(C[n+]2cc[nH]c2Cl)cc1,anolyte,reduction,1,-1.7710048739209014,[-1.7710048739209014],73.4977832466156,,,pending,next_pareto_front
+pyridinium+nitroxide_be1ac592b6e7,Cc1ccc(C[n+]2ccc3c(n2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.0112942303021555,[1.0112942303021555],58.98537803655815,,,pending,next_pareto_front
+pyridinium_051a458ee7b0,Cc1ccc(C[n+]2ccc(C)c(C)c2)cc1,anolyte,reduction,1,-1.968469808161899,[-1.968469808161899],72.57589894462362,,,pending,next_pareto_front
+pyridinium+nitroxide_8a9f7ea2ca9e,Cc1ccc(C[n+]2ncc3c(n2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.1058632284475607,[1.1058632284475607],58.857397604463046,,,pending,next_pareto_front
+pyridinium_206f870be86e,Cc1ccc(C[n+]2cc(N)ccc2N)cc1,anolyte,reduction,1,-2.004044882090966,[-2.004044882090966],72.18962505315909,,,pending,next_pareto_front
+pyridinium_edc1e5eb8afb,Cc1ccc(C[n+]2cccc(O)c2N)cc1,anolyte,reduction,1,-2.0172079449585,[-2.0172079449585],71.99879958135847,,,pending,next_pareto_front
+pyridinium_53b362720a0c,Cc1ccc(C[n+]2c(O)cc(O)nc2N)cc1,anolyte,reduction,1,-2.3005839131255925,[-2.3005839131255925],68.85663490879854,,,pending,next_pareto_front
+pyridinium_84a7e3ff7f61,Cc1ccc(C[n+]2cc(C3CCCCC3)c[nH]2)cc1,anolyte,reduction,1,-2.3101490070985164,[-2.3101490070985164],64.99566188933186,,,pending,next_pareto_front
+pyridinium_9e2e216ef4a4,Cc1ccc(C[n+]2c(C)cc(C)n2CC(=O)O)cc1,anolyte,reduction,1,-2.394707318395376,[-2.394707318395376],64.37990003737939,,,pending,next_pareto_front
+pyridinium_b106656a5da1,Cc1ccc(C[n+]2cn(CCCl)c(N)c2C#N)cc1,anolyte,reduction,1,-2.395129861855821,[-2.395129861855821],61.93494681598275,,,pending,next_pareto_front
+pyridinium_5a5bc2b7bf94,CNc1nc2c(NC)nc[n+](Cc3ccc(C)cc3)c2[nH]1,anolyte,reduction,1,-2.4234917363573913,[-2.4234917363573913],60.866530584561445,,,pending,next_pareto_front
+pyridinium_a3cc08acf71b,Cc1ccc(C[n+]2c(C(C)C)[nH]c3cc(C)c(C)cc32)cc1,anolyte,reduction,1,-2.5135038948137662,[-2.5135038948137662],59.50502799770232,,,pending,next_pareto_front
+pyridinium_08f7140dade0,Cc1ccc(C[n+]2ccn(S(=O)(=O)N(C)C)c2N)cc1,anolyte,reduction,1,-2.5240898842093884,[-2.5240898842093884],59.2479925222579,,,pending,next_pareto_front
+pyridinium_70c984a06687,CCCCCC[C@@H](C)n1ccc(N)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.560712081442034,[-2.560712081442034],58.589772158194805,,,pending,next_pareto_front
+pyridinium_f6dbc84d86ca,CCC[C@@H](C)n1c(N)[n+](Cc2ccc(C)cc2)c2cccnc21,anolyte,reduction,1,-2.581295576565026,[-2.581295576565026],57.46335015407283,,,pending,next_pareto_front
+pyridinium_04a9f6801b10,Cc1ccc(C[n+]2c(NC[C@H](C)O)n(C)c3ccccc32)cc1,anolyte,reduction,1,-2.6416304653976113,[-2.6416304653976113],57.34237312708572,,,pending,next_pareto_front
+pyridinium_40a67c9d149f,Cc1ccc(C[n+]2cc([C@H]3CC(=O)C=CO3)n(C(C)C)c2)cc1,anolyte,reduction,1,-2.6676112342975102,[-2.6676112342975102],57.22190441344621,,,pending,next_pareto_front
+pyridinium_6d9a52712804,Cc1ccc(C[n+]2c[nH]c(CN3C[C@@H](C)S[C@H](C)C3)c2)cc1,anolyte,reduction,1,-2.7678300539191696,[-2.7678300539191696],56.606862031273785,,,pending,next_pareto_front
+pyridinium_cf77ddf5be57,Cc1ccc(C[n+]2c(C[C@H](N)c3ccc4nccnc4c3)sc(C)c2C)cc1,anolyte,reduction,1,-2.7925057318570907,[-2.7925057318570907],49.04016706651913,,,complete,next_pareto_front
+pyridinium_61607f3eb8a0,C#Cc1ccc2c(c1Br)-c1c[n+](Cc3ccc(C)cc3)cn1CCC2,anolyte,reduction,1,-2.807791843879386,[-2.807791843879386],48.79268649948406,,,pending,next_pareto_front
+pyridinium_054c73bbe608,Cc1ccc(C[n+]2c(C)csc2NC(=O)COC(=O)c2ccc(Cl)s2)cc1,anolyte,reduction,1,-2.822386164611089,[-2.822386164611089],46.29533608100735,,,pending,next_pareto_front
+pyridinium_ed8d4c5454b2,Cc1ccc(C[n+]2ccc(C(C)(C)CNC(=O)N3CCC(C(=O)c4ccccc4)CC3)cc2)cc1,anolyte,reduction,1,-2.85308316454757,[-2.85308316454757],42.704037770846696,,,complete,next_pareto_front
+quinone_23e80e6d75a3,Cc1ccc(COC(=O)C2=CC(=O)C=C(C(=O)O)C2=O)cc1,anolyte,reduction,2,-0.9327227414287336,"[-0.35181291340632015, -1.513632569451147]",171.65197017622882,,,pending,next_pareto_front
+nitroxide_f08b5c474335,Cc1ccc(COC(=O)C2CC(C)(C)[N+]([O-])C(C)(C)C2)cc1,catholyte,oxidation,1,0.4708355298243987,[0.4708355298243987],84.70196714301865,,,pending,next_pareto_front
+quinone_df8a8f47515f,Cc1ccc(COc2cccc3c2C(=O)C(Cl)=CC3=O)cc1,anolyte,reduction,2,-1.3413030868578062,"[-0.8273985442865524, -1.85520762942906]",165.052553063995,,,pending,next_pareto_front
+nitroxide_498192222ec0,Cc1ccc(CO[C@@H]2c3cccc4cccc(c34)[C@H](N)[N+]2[O-])cc1,catholyte,oxidation,1,0.552465350679995,[0.552465350679995],80.87472999098087,,,pending,next_pareto_front
+quinone_c7db488e1fcb,Cc1ccc(CN(C)C2=C(Cl)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.40319167996131,"[-0.9678605010340107, -1.8385228588886093]",158.6797223575727,,,pending,next_pareto_front
+nitroxide_393d4b549356,CC[C@H]1c2cccc(OCc3ccc(C)cc3)c2C(CC)(CC)N1[O],catholyte,oxidation,1,0.5798489957815036,[0.5798489957815036],76.47034981928059,,,pending,next_pareto_front
+quinone_3a089e89b41a,CC(C)=CC1=C(OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5114427175558376,"[-1.0364093302159745, -1.9864761048957007]",155.6370671313905,,,pending,next_pareto_front
+nitroxide_35c86bea6cbf,Cc1ccc(CNc2c(C(=O)O)ccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.591134254111239,[0.591134254111239],73.33769635318659,,,pending,next_pareto_front
+quinone_79cc387e6c56,CC(=O)CCC1=C(OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5355455834160239,"[-1.0524371370484005, -2.0186540297836473]",148.7281457752781,,,pending,next_pareto_front
+nitroxide_0f82d29462d8,Cc1ccc(CNCc2c(CN)sc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6167229935599607,[0.6167229935599607],72.33048114751121,,,pending,next_pareto_front
+quinone_3f22d89447fc,C=C1OC2=C(C(=O)C(=O)c3c(OCc4ccc(C)cc4)cccc32)C1(C)C,anolyte,reduction,2,-1.5409301922118175,"[-1.0558004729355162, -2.026059911488119]",143.93148136706463,,,pending,next_pareto_front
+nitroxide_7b73e05683a1,COc1c(C(=O)OCc2ccc(C)cc2)ccc2c1C(C)(C)N([O])C2(C)C,catholyte,oxidation,1,0.6198149023548467,[0.6198149023548467],70.44419746772651,,,pending,next_pareto_front
+quinone_b438b9326738,COC(=O)C1=C(NCc2ccc(C)cc2)C(=O)c2cc(OC)ccc2C1=O,anolyte,reduction,2,-1.5509529727860354,"[-1.151815664008609, -1.9500902815634618]",142.0337319174612,,,pending,next_pareto_front
+pyridinium+nitroxide_6c7e9fdeb529,Cc1ccc(C[n+]2cc3c(cn2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,1.0053362940598163,[1.0053362940598163],58.98537803655814,,,pending,next_pareto_front
+quinone_b5c581870262,COC1=C(O)C(=O)c2c(OC)c(C)cc(OCc3ccc(C)cc3)c2C1=O,anolyte,reduction,2,-1.563633363948611,"[-1.1057613217053586, -2.0215054061918636]",140.91358029716983,,,pending,next_pareto_front
+quinone_55465724fba6,CCCCCCN(Cc1ccc(C)cc1)C1=C(C)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.6015719517163234,"[-1.152177841111552, -2.050966062321095]",138.32201518547853,,,complete,next_pareto_front
+quinone_67083f4e05e7,COC(=O)CCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.61685584906445,"[-1.1595325114394655, -2.0741791866894346]",137.63724394268394,,,pending,next_pareto_front
+quinone_20d7bcac02ce,Cc1ccc(CN(C#N)/N=N/c2ccc3c(c2)C(=O)c2ccccc2C3=O)cc1,anolyte,reduction,2,-1.624351587419369,"[-1.1724496619208367, -2.0762535129179014]",136.5965941692843,,,pending,next_pareto_front
+pyridinium_857a247f5759,Cc1ccc(C[n+]2cc(C)ccc2C)cc1,anolyte,reduction,1,-1.8239036578925152,[-1.8239036578925152],72.5758989446236,,,pending,next_pareto_front
+pyridinium_2633da503cb7,Cc1ccc(C[n+]2cc(N)ccc2C)cc1,anolyte,reduction,1,-1.859506895794766,[-1.859506895794766],72.38224665685718,,,pending,next_pareto_front
+pyridinium_4ebd63b3555f,Cc1ccc(C[n+]2cc(C)c(C)c(O)c2)cc1,anolyte,reduction,1,-1.912713210011134,[-1.912713210011134],69.56220060152694,,,pending,next_pareto_front
+pyridinium_8a2768723ccc,Cc1ccc(C[n+]2ccc(N)nc2Cl)cc1,anolyte,reduction,1,-1.9411070552960155,[-1.9411070552960155],68.4264600336525,,,pending,next_pareto_front
+pyridinium_3c9cfcb2cc6e,Cc1ccc(C[n+]2c(N)cc(N)[nH]c2=S)cc1,anolyte,reduction,1,-2.295673546654143,[-2.295673546654143],66.2877946808496,,,pending,next_pareto_front
+pyridinium_c6d9e777d1d0,Cc1ccc(C[n+]2[nH]c3c(c2C)[C@@H](Cl)CC3)cc1,anolyte,reduction,1,-2.3668013096357754,[-2.3668013096357754],64.00368990818153,,,pending,next_pareto_front
+pyridinium_81a88730e6e8,Cc1ccc(C[n+]2c(N)c3c(=O)cc[nH]c3n2C)cc1,anolyte,reduction,1,-2.368582984112436,[-2.368582984112436],62.86985286302661,,,pending,next_pareto_front
+pyridinium_139141d108e9,Cc1ccc(C[n+]2c(C)[nH]c3cc(F)cc(F)c32)cc1,anolyte,reduction,1,-2.385500806474738,[-2.385500806474738],62.2886107510734,,,pending,next_pareto_front
+pyridinium_8228a55d6918,Cc1ccc(C[n+]2cccn2C[C@H](O)C(C)(C)C)cc1,anolyte,reduction,1,-2.388327597931493,[-2.388327597931493],62.275005972403264,,,pending,next_pareto_front
+pyridinium_c0ad22ae4a3c,Cc1ccc(C[n+]2c[nH]c3c4c(ccc32)CCNC4)cc1,anolyte,reduction,1,-2.3900318460000562,[-2.3900318460000562],61.56278401238794,,,pending,next_pareto_front
+pyridinium_7ed9c71132c6,Cc1ccc(C[n+]2cccn2CCC(=O)NC(C)C)cc1,anolyte,reduction,1,-2.4057159713738656,[-2.4057159713738656],60.44919648818849,,,pending,next_pareto_front
+pyridinium_88fd826e5e6f,CNc1nc2c([nH]1)c(N(C)C)nc[n+]2Cc1ccc(C)cc1,anolyte,reduction,1,-2.454569342509785,[-2.454569342509785],58.98745517390678,,,pending,next_pareto_front
+pyridinium_74d1e45898c8,Cc1ccc(C[n+]2cnc(N3CCOCC3)cc2NN)cc1,anolyte,reduction,1,-2.4980635683932633,[-2.4980635683932633],58.60053294099627,,,pending,next_pareto_front
+pyridinium_168ef05a10b9,Cc1ccc(C[n+]2c([C@@H](C)C(C)C)[nH]c3nc(N)ccc32)cc1,anolyte,reduction,1,-2.5408642261463683,[-2.5408642261463683],57.46335015407283,,,pending,next_pareto_front
+pyridinium_9fa0616c034d,Cc1ccc(C[n+]2cccc(N[C@H](C)c3cnccn3)c2C)cc1,anolyte,reduction,1,-2.698191882107494,[-2.698191882107494],56.257766281548484,,,pending,next_pareto_front
+pyridinium_9a7f6988304f,COc1ccc(C)cc1[C@H](O)c1[nH]cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.703660216786375,[-2.703660216786375],55.79120493050654,,,pending,next_pareto_front
+pyridinium_8492b7065017,CCn1cc(-c2cc(C)cc(CO)c2F)[n+](Cc2ccc(C)cc2)c1,anolyte,reduction,1,-2.7127545018265664,[-2.7127545018265664],53.99094119414333,,,pending,next_pareto_front
+pyridinium_12253bff039d,CC(=O)NNc1cc(N(C)C)nc(N(C)C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.739865858013218,[-2.739865858013218],53.55711739822932,,,pending,next_pareto_front
+pyridinium_414fee465003,Cc1ccc(C[n+]2c3ccccc3n3cc(C)n(CCCCl)c32)cc1,anolyte,reduction,1,-2.752215047534264,[-2.752215047534264],52.56614759554762,,,pending,next_pareto_front
+pyridinium_5982ca894290,Cc1ccc(C[n+]2ccn(Cc3cccc(CNC(=O)N[C@@H](C)CO)c3)c2)cc1,anolyte,reduction,1,-2.8054170037139556,[-2.8054170037139556],48.687121052312335,,,complete,next_pareto_front
+quinone_4af16e63aedf,Cc1ccc(COC(=O)C2=CC(=O)C(C(=O)O)=CC2=O)cc1,anolyte,reduction,2,-0.9321710617514327,"[-0.3444832542045333, -1.5198588692983321]",171.65197017622882,,,pending,next_pareto_front
+nitroxide_557bbd37012f,Cc1ccc(CO[C@@H]2CC(C)(C)[N+]([O-])C3(CCCCC3)C2)cc1,catholyte,oxidation,1,0.4541353691529366,[0.4541353691529366],81.59342279302324,,,pending,next_pareto_front
+quinone_b2f900f41cdb,Cc1ccc(COC2=C(Cl)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.3339488461133442,"[-0.8584188027089112, -1.8094788895177771]",165.052553063995,,,pending,next_pareto_front
+nitroxide_f261e54468d2,COC(=O)[C@@H]1[C@H](COCc2ccc(C)cc2)C(C)(C)N([O])C1(C)C,catholyte,oxidation,1,0.5296180187106074,[0.5296180187106074],77.3609849280297,,,pending,next_pareto_front
+quinone_e41ac9f2e414,CCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.4123709657105792,"[-0.9652002282746253, -1.859541703146533]",152.35342418341145,,,pending,next_pareto_front
+nitroxide_e80a3f868961,Cc1ccc(COC(=O)c2cccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5448815694144287,[0.5448815694144287],76.47995121922024,,,pending,next_pareto_front
+quinone_bf817c638a65,CC(C)=CCC1=C(OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5064729756904853,"[-1.0208169157995144, -1.9921290355814563]",149.54639808591804,,,pending,next_pareto_front
+nitroxide_f4df53fb0654,CC[C@H]1c2ccc(OCc3ccc(C)cc3)cc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.5788104323873995,[0.5788104323873995],76.47034981928059,,,pending,next_pareto_front
+quinone_8bf78f61b898,CC1=C(SCC(=O)OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5097052818309749,"[-0.9842574373396928, -2.035153126322257]",141.6385359473065,,,pending,next_pareto_front
+nitroxide_eb88b602f905,Cc1ccc(CNCc2sc3c(c2CN)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6160157850317773,[0.6160157850317773],72.33048114751121,,,pending,next_pareto_front
+quinone_809b997e0c02,Cc1ccc(COC2=C(CCCC3CCCCC3)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.5743743118582643,"[-1.0915673353010789, -2.0571812884154497]",129.30553327316025,,,pending,next_pareto_front
+nitroxide_d923686c17e0,Cc1ccc(CSc2cc3c(cc2S)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6161142200508039,[0.6161142200508039],72.32638214112337,,,pending,next_pareto_front
+quinone_ad1d5d538cba,Cc1ccc(COc2c3c(cc4c2C(=O)C(=O)C(C(C)C)=C4)C(C)(C)CCC3)cc1,anolyte,reduction,2,-1.618555959972582,"[-1.0812165377792553, -2.155895382165909]",129.3055332731602,,,pending,next_pareto_front
+nitroxide_c7abb54fabbb,COc1cc2c(cc1C(=O)OCc1ccc(C)cc1)C(C)(C)N([O])C2(C)C,catholyte,oxidation,1,0.6177485654043267,[0.6177485654043267],70.44419746772651,,,pending,next_pareto_front
+pyridinium_ad526b0cd7ec,Cc1ccc(C[n+]2cccc3cc[nH]c32)cc1,anolyte,reduction,1,-1.7945655206931406,[-1.7945655206931406],70.4797648666247,,,pending,next_pareto_front
+pyridinium+nitroxide_5aa2a0aec21a,Cc1ccc(C[n+]2cnc3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.9786582132837793,[0.9786582132837793],58.98537803655814,,,pending,next_pareto_front
+pyridinium_589ad492aeee,Cc1ccc(C[n+]2c[nH]c3cncnc32)cc1,anolyte,reduction,1,-1.8517468218306021,[-1.8517468218306021],70.1154254446357,,,pending,next_pareto_front
+pyridinium_177c046880f5,Cc1ccc(C[n+]2ccccc2NCCO)cc1,anolyte,reduction,1,-1.8690607447533694,[-1.8690607447533694],66.95298597652557,,,pending,next_pareto_front
+mono-imide_f6d0ba6c3bd6,CCCn1c(O)c2c(=O)n(Cc3ccc(C)cc3)c(=O)c(C#N)c-2c2ccccc21,anolyte,reduction,1,-2.0047740543886903,[-2.0047740543886903],65.13735480485659,,,complete,next_pareto_front
+pyridinium_bcad44131fbf,Cc1ccc(C[n+]2cccn2[C@@H]2CCC[C@@H]2O)cc1,anolyte,reduction,1,-2.2805064566819055,[-2.2805064566819055],64.68631560678953,,,pending,next_pareto_front
+pyridinium_35cc9c2b0750,Cc1ccc(C[n+]2cc(Cl)c(N)n2CCO)cc1,anolyte,reduction,1,-2.3111160495172953,[-2.3111160495172953],63.25206477163516,,,pending,next_pareto_front
+pyridinium_4ebf907cf2b4,CCCC(=O)Nc1ccn(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.3128305032514618,[-2.3128305032514618],62.42411381374212,,,pending,next_pareto_front
+pyridinium_101f90202115,Cc1ccc(C[n+]2ccoc2NCc2cccnc2)cc1,anolyte,reduction,1,-2.346922379310854,[-2.346922379310854],61.28518248566533,,,pending,next_pareto_front
+pyridinium_f8c486bff273,Cc1ccc(C[n+]2ccsc2N[C@H]2CCSC2)cc1,anolyte,reduction,1,-2.3832597240398172,[-2.3832597240398172],59.76630246625198,,,pending,next_pareto_front
+pyridinium_791fa1e70709,CC(=O)NCc1cn2ccsc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.4577095767017454,[-2.4577095767017454],58.59784237474552,,,pending,next_pareto_front
+pyridinium_7becb12920e1,Cc1ccc(C[n+]2[nH]c(NC(=O)CC[C@H](C)O)cc2C)cc1,anolyte,reduction,1,-2.4733192705862166,[-2.4733192705862166],58.34386834467371,,,pending,next_pareto_front
+pyridinium_8a4459ebe7f1,C=CCn1c(CCO)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.489933939268667,[-2.489933939268667],57.71330378638883,,,pending,next_pareto_front
+pyridinium_70e8de351efe,Cc1ccc(C[n+]2c(Cl)c(Cl)n(CC(N)=O)c2C)cc1,anolyte,reduction,1,-2.5036496059256024,[-2.5036496059256024],57.00247595151889,,,pending,next_pareto_front
+pyridinium_27bd26d8c20c,Cc1ccc(C[n+]2c(N)ccn2[C@@H](C)C(=O)N2CCCC2)cc1,anolyte,reduction,1,-2.5130079268747068,[-2.5130079268747068],56.97618005467943,,,pending,next_pareto_front
+pyridinium_b3961e2a7e9a,Cc1ccc(C[n+]2ccccc2[C@H](C)C(=O)c2cccnc2)cc1,anolyte,reduction,1,-2.5344687221731874,[-2.5344687221731874],56.497319994015626,,,pending,next_pareto_front
+pyridinium_0afbd8af1c76,CC[C@@H](C)[C@@H](C)n1c(N)[n+](Cc2ccc(C)cc2)c2cccnc21,anolyte,reduction,1,-2.6044051706558093,[-2.6044051706558093],55.78563088471767,,,pending,next_pareto_front
+pyridinium_51e8b64c681c,CC[C@H](O)c1ccn(Cc2n(C)cc[n+]2Cc2ccc(C)cc2)c1,anolyte,reduction,1,-2.696579023162485,[-2.696579023162485],55.671607896957354,,,pending,next_pareto_front
+pyridinium_bf5e08ded26b,Cc1ccc(C[n+]2c(N)cc(C)n2Cc2ccc(F)cc2Cl)cc1,anolyte,reduction,1,-2.726327368625789,[-2.726327368625789],53.40919373584854,,,pending,next_pareto_front
+pyridinium_f59c8f5c9a84,Cc1ccc(C[n+]2ccn(CCOc3cccc(Br)c3)c2)cc1,anolyte,reduction,1,-2.7297870215334115,[-2.7297870215334115],50.63963228846578,,,pending,next_pareto_front
+pyridinium_6aa30a564489,COCCOc1ccc(NC(=O)c2ccncc2)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.7449191858031554,[-2.7449191858031554],50.05646196079956,,,pending,next_pareto_front
+pyridinium_6a4ddf786bda,Cc1ccc(C[n+]2ccc3c(-c4coc(C=O)n4)c[nH]c(Br)c2-3)cc1,anolyte,reduction,1,-2.7589102321871906,[-2.7589102321871906],48.358484632344464,,,pending,next_pareto_front
+pyridinium_ce3c8434fbcd,Cc1ccc(C[n+]2ccc3c(c2Br)OC(=O)C(=O)CCN3C=O)cc1,anolyte,reduction,1,-2.800303676383919,[-2.800303676383919],47.75634410707005,,,pending,next_pareto_front
+pyridinium_a1ac678befa1,Cc1ccc(C[n+]2c(C(=O)N/N=C/[C@H]3N=NC=C3Br)csc2C)cc1,anolyte,reduction,1,-2.8044563696312252,[-2.8044563696312252],46.50604657177604,,,pending,next_pareto_front
+quinone_9acb3eec87d8,Cc1ccc(CN(CCO)C2=CC(=O)c3ccncc3C2=O)cc1,anolyte,reduction,2,-1.289770277297066,"[-0.9503317693379358, -1.6292087852561963]",160.30792460776735,,,pending,next_pareto_front
+nitroxide_a4cf60839919,Cc1ccc(CNCc2sc(C)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5602864357715589,[0.5602864357715589],75.38522009681714,,,pending,next_pareto_front
+quinone_92856a21ff2f,Cc1ccc(COc2ccc([N+](=O)[O-])c3c2C(=O)C=CC3=O)cc1,anolyte,reduction,2,-1.3224061316486768,"[-0.7905094548223133, -1.8543028084750404]",159.8585279236605,,,pending,next_pareto_front
+nitroxide_2ab21dbbf5bb,COC(=O)[C@@H]1[C@H](C(=O)OCc2ccc(C)cc2)C(C)(C)N([O])C1(C)C,catholyte,oxidation,1,0.5663026723559597,[0.5663026723559597],74.3597401585914,,,pending,next_pareto_front
+quinone_aebad88ca193,COC1=C(Cl)C(=O)c2c(OCc3ccc(C)cc3)cccc2C1=O,anolyte,reduction,2,-1.3994468456257891,"[-0.912716788945545, -1.8861769023060333]",151.08405923160586,,,pending,next_pareto_front
+nitroxide_ff6810d7a05c,Cc1ccc(CNc2ccc(C(=O)O)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5693254351172072,[0.5693254351172072],73.3376963531866,,,pending,next_pareto_front
+quinone_16a6e5d82114,CCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.414334463297564,"[-0.9463184157939395, -1.8823505108011886]",146.51222404942385,,,pending,next_pareto_front
+nitroxide_b451b80cc133,Cc1ccc(CSc2c(S)ccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.6056304233352421,[0.6056304233352421],72.32638214112337,,,pending,next_pareto_front
+quinone_3cfc8ca8f9be,Cc1ccc(CNC2=C(Br)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.4752029973242315,"[-1.0591198716210783, -1.8912861230273847]",145.56924283931838,,,pending,next_pareto_front
+nitroxide_d62a2327d32f,CC[C@@H]1c2c(C(=O)OCc3ccc(C)cc3)cccc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.6062257549347123,[0.6062257549347123],70.8112222857051,,,pending,next_pareto_front
+quinone_23dbe1b759e8,CC1=C(SCCC(=O)OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5077408109900716,"[-0.993719178622996, -2.0217624433571473]",136.57640796054332,,,pending,next_pareto_front
+quinone_c3a24cc8631c,Cc1ccc(COc2cc3c(cc2C)C(=O)C(NC(=O)OC(C)(C)C)=CC3=O)cc1,anolyte,reduction,2,-1.5689840819541132,"[-1.0918696281732991, -2.0460985357349273]",127.78522372078135,,,complete,next_pareto_front
+quinone_46ee683d9268,Cc1ccc(COC2=C3CCc4ccc(c(Br)c4)CCC(=CC3=O)C2=O)cc1,anolyte,reduction,2,-1.5743064571288414,"[-1.0302068489036174, -2.1184060653540655]",119.29159461508821,,,pending,next_pareto_front
+quinone_7d80bb0c7445,Cc1ccc(COc2cc(CC3(C)OCCO3)cc3c2C(=O)C=C(NC(=O)OC(C)(C)C)C3=O)cc1,anolyte,reduction,2,-1.604806502291467,"[-1.112463019650022, -2.097149984932912]",106.02543736185747,,,complete,next_pareto_front
+pyridinium_2bf3b9e01d1b,Cc1ccc(C[n+]2nc(N)ccc2N)cc1,anolyte,reduction,1,-1.6075257080665324,[-1.6075257080665324],71.99802592688604,,,pending,next_pareto_front
+pyridinium_0b444340cede,Cc1ccc(C[n+]2cc3ccccc3[nH]2)cc1,anolyte,reduction,1,-1.7649837710196152,[-1.7649837710196152],70.4797648666247,,,pending,next_pareto_front
+pyridinium_17d9fbfbe8ca,Cc1ccc(C[n+]2cc(S)ccc2N)cc1,anolyte,reduction,1,-1.834449082998617,[-1.834449082998617],69.01959261469653,,,pending,next_pareto_front
+mono-imide_4654d7ac88a8,CCCn1c(OCc2ccc(C)cc2)c2c(=O)[nH]c(=O)c(C#N)c-2c2ccccc21,anolyte,reduction,1,-1.8878886317907018,[-1.8878886317907018],65.13735480485659,,,pending,next_pareto_front
+pyridinium_ec322a07a347,CCn1cc(N=C=S)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.0096476258440816,[-2.0096476258440816],64.52854904346793,,,complete,next_pareto_front
+mono-imide_ff86909cc225,Cc1ccc(Cn2c(=O)c3nc(Br)c(nc[nH]c(=O)c2=O)NC3)cc1,anolyte,reduction,1,-2.0894243514194386,[-2.0894243514194386],64.39026306139826,,,pending,next_pareto_front
+pyridinium_408162acc253,Cc1ccc(C[n+]2cc(CCO)n3ccccc32)cc1,anolyte,reduction,1,-2.212313105315843,[-2.212313105315843],63.162625688708204,,,pending,next_pareto_front
+pyridinium_11b40f95ccf0,Cc1ccc(C[n+]2cn(C)c3cccc(Cl)c32)cc1,anolyte,reduction,1,-2.2439262990446878,[-2.2439262990446878],62.5116179943302,,,pending,next_pareto_front
+pyridinium_95249f473dbc,COCC(=O)Nc1ccn(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.2751798401150154,[-2.2751798401150154],62.13870806242534,,,pending,next_pareto_front
+pyridinium_1ceb6a5bc43a,CSCc1c[n+](Cc2ccc(C)cc2)c(NN)s1,anolyte,reduction,1,-2.320680889461073,[-2.320680889461073],61.27243269060527,,,pending,next_pareto_front
+pyridinium_129fe18f249d,Cc1ccc(C[n+]2cc3c(n2C)CCC[C@H]3CCO)cc1,anolyte,reduction,1,-2.333796937189618,[-2.333796937189618],60.58420093258597,,,pending,next_pareto_front
+pyridinium_2041e1df242a,CC[C@H](C)Nc1nc[n+](Cc2ccc(C)cc2)c2[nH]ccc12,anolyte,reduction,1,-2.34878875789218,[-2.34878875789218],59.245111211873805,,,pending,next_pareto_front
+pyridinium_b80d48f59ba4,CC(=O)N1CC[C@H](c2c(C)c[nH][n+]2Cc2ccc(C)cc2)C1,anolyte,reduction,1,-2.382073040069372,[-2.382073040069372],58.85481264202025,,,pending,next_pareto_front
+pyridinium_8b5e896bbb9d,Cc1ccc(C[n+]2ccn(C)c2SCCC(C)(C)O)cc1,anolyte,reduction,1,-2.454422262875596,[-2.454422262875596],57.95666712516458,,,pending,next_pareto_front
+pyridinium_cdd89a580188,Cc1ccc(C[n+]2c(N)n(C(C)(C)C)c3nccc(C)c32)cc1,anolyte,reduction,1,-2.4801857160382497,[-2.4801857160382497],57.46335015407283,,,pending,next_pareto_front
+pyridinium_c91799cb69f2,Cc1ccc(C[n+]2c([C@H]3C[C@H]4C=C[C@@H]3C4)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.4905005716063897,[-2.4905005716063897],56.73315752394855,,,pending,next_pareto_front
+pyridinium_67cf23ada962,Cc1ccc(C[n+]2c(CNc3cc(F)ccc3C)ccn2C)cc1,anolyte,reduction,1,-2.548442623588926,[-2.548442623588926],55.67449905142774,,,pending,next_pareto_front
+pyridinium_33d84548e179,CCn1c(C)cc(NCc2ccnn2C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.5861316502050613,[-2.5861316502050613],55.671145340107195,,,pending,next_pareto_front
+pyridinium_d6fc99200c18,Cc1ccc(C[n+]2cccc(Oc3ccc4[nH]nc(C=O)c4c3)c2)cc1,anolyte,reduction,1,-2.6680779374983103,[-2.6680779374983103],53.4568113684409,,,pending,next_pareto_front
+pyridinium_6058e075eebd,Cc1ccc(C[n+]2cccc3c2[C@@H](C(=O)c2ccsc2)CCC3)cc1,anolyte,reduction,1,-2.688298173554358,[-2.688298173554358],53.02352125049678,,,pending,next_pareto_front
+pyridinium_df033f4269f8,CCn1c[n+](Cc2ccc(C)cc2)cc1C[S@](=O)c1cccc(F)c1,anolyte,reduction,1,-2.699513553416182,[-2.699513553416182],52.09765271322625,,,pending,next_pareto_front
+pyridinium_3f265510248d,Cc1ccc(C[n+]2ccn(C)c2N2CCN(C(=O)[C@@H](C)Cl)CC2)cc1,anolyte,reduction,1,-2.724602106747625,[-2.724602106747625],51.653557047740485,,,pending,next_pareto_front
+pyridinium_8542a6d7ae8e,Cc1ccc(C[n+]2c(C)csc2C[C@H](N)c2ccc3nccnc3c2)cc1,anolyte,reduction,1,-2.726746145992365,[-2.726746145992365],50.33198711227,,,pending,next_pareto_front
+pyridinium_dcde4eb94799,Cc1ccc(C[n+]2cc(-c3cc(C=O)co3)c(Br)c3c2CCN3)cc1,anolyte,reduction,1,-2.742368590144906,[-2.742368590144906],48.26895333363549,,,pending,next_pareto_front
+pyridinium_dcc35f483cf2,Cc1ccc(C[n+]2noc3c2NCc2ccc(C=O)c(Br)c2C3)cc1,anolyte,reduction,1,-2.7545441791880876,[-2.7545441791880876],48.18321760776553,,,pending,next_pareto_front
+pyridinium_15e5efa1bd72,Cc1ccc(C[n+]2c(Cl)ncc(C)c2Nc2cccc(I)c2)cc1,anolyte,reduction,1,-2.7823193926160457,[-2.7823193926160457],44.10285458934137,,,pending,next_pareto_front
+mono-imide+pyridinium_d7b0b13176b5,Cc1ccc(C[n+]2c(C(F)(F)F)cc(C)n2CC(=O)NN2C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,1,-2.800915662679472,[-2.800915662679472],43.621847389524994,,,pending,next_pareto_front
+quinone_c58286e85215,Cc1ccc(CN(C)C2=C(Cl)C(=O)c3ccncc3C2=O)cc1,anolyte,reduction,2,-1.2516641483962303,"[-0.8113226583300275, -1.6920056384624331]",158.21697636534944,,,pending,next_pareto_front
+nitroxide_53164a936bd7,Cc1ccc(COC(=O)[C@@H]2CC(C)(C)[N+]([O-])C3(CCCCC3)C2)cc1,catholyte,oxidation,1,0.4396278347885527,[0.4396278347885527],75.18242271887561,,,pending,next_pareto_front
+quinone_0f7a7ffd6248,Cc1ccc(COc2ccc(C(C)(C)C3=CC(=O)C(=O)C=C3)cc2)cc1,anolyte,reduction,2,-1.2699801647122513,"[-0.6927142906606605, -1.847246038763842]",149.54639808591807,,,pending,next_pareto_front
+nitroxide_51667a931d02,Cc1ccc(COC(=O)[C@@H]2C[C@H](C(=O)O)C(C)(C)[N+]([O-])C2(C)C)cc1,catholyte,oxidation,1,0.5036032402495039,[0.5036032402495039],74.3597401585914,,,pending,next_pareto_front
+quinone_e1fdf6594a4a,CCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ncccc2C1=O,anolyte,reduction,2,-1.3388588946363598,"[-0.8489045273818192, -1.8288132618909003]",146.11763534412677,,,pending,next_pareto_front
+nitroxide_192b4121fdd8,Cc1ccc(CNc2ccc3c(c2C(=O)O)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5674304410968034,[0.5674304410968034],73.3376963531866,,,pending,next_pareto_front
+quinone_e890c7362d8b,Cc1ccc(CNC2=C(Br)C(=O)C(=O)c3ccccc32)cc1,anolyte,reduction,2,-1.4101513275527395,"[-0.8913309809067869, -1.9289716741986922]",145.56924283931838,,,pending,next_pareto_front
+nitroxide_472a887c5cdb,CC[C@@H]1c2ccc(C(=O)OCc3ccc(C)cc3)cc2C(CC)(CC)N1[O],catholyte,oxidation,1,0.5793739099171944,[0.5793739099171944],70.8112222857051,,,pending,next_pareto_front
+quinone_01d3e83bae90,Cc1ccc(COC(=O)CCSC2=CC(=O)C(=O)c3ccccc32)cc1,anolyte,reduction,2,-1.440954656311078,"[-1.0099221767450217, -1.8719871358771343]",141.63853594730654,,,pending,next_pareto_front
+quinone_25479ae6a7cb,Cc1ccc(COc2c(C)sc3c(=O)c4ccccc4c(=O)c=3n2C)cc1,anolyte,reduction,2,-1.4457519005591166,"[-1.0270583695019013, -1.864445431616332]",137.6284091721241,,,pending,next_pareto_front
+quinone_212861be5e4a,CC1=CC(=O)c2c(C=O)c(O)c(OCc3ccc(C)cc3)c(C(C)C)c2C1=O,anolyte,reduction,2,-1.4527302424030495,"[-1.030344051476277, -1.875116433329822]",137.29036149608055,,,pending,next_pareto_front
+quinone_494afab4726b,CCCCCCCCCCC1=C(OCc2ccc(C)cc2)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.5578593334867037,"[-1.0774923292847234, -2.038226337688684]",124.48782197999526,,,pending,next_pareto_front
+quinone_c5beb556a85d,CCCCNC1=C(F)C(=O)c2c(F)c(F)c(F)c(N(CCCC)Cc3ccc(C)cc3)c2C1=O,anolyte,reduction,2,-1.5650475025140622,"[-1.152181799589016, -1.9779132054391084]",109.72409250442084,,,pending,next_pareto_front
+pyridinium_74e0fec91732,Cc1ccc(C[n+]2ccn3ccncc32)cc1,anolyte,reduction,1,-1.63250788933874,[-1.63250788933874],70.29712307968606,,,pending,next_pareto_front
+pyridinium_487071c67ff7,Cc1ccc(C[n+]2c(N)ccnc2Cl)cc1,anolyte,reduction,1,-1.686217117261549,[-1.686217117261549],68.42646003365248,,,pending,next_pareto_front
+pyridinium_f6a00f6533f2,COc1ccc(B(O)O)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.8628584390535252,[-1.8628584390535252],64.569590717336,,,pending,next_pareto_front
+pyridinium_f4eebf28f19b,Cc1ccc(C[n+]2cnc3ccc(N)cc3c2N)cc1,anolyte,reduction,1,-1.9118878256376775,[-1.9118878256376775],63.46354752366397,,,pending,next_pareto_front
+pyridinium_e6d6580dc909,CCn1cc(Cl)c(CO)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.0297481510060607,[-2.0297481510060607],63.39989436780104,,,pending,next_pareto_front
+pyridinium_ad986d0a39e9,COc1cc(C)c2[nH]ccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.1638175866319216,[-2.1638175866319216],63.162625688708204,,,pending,next_pareto_front
+pyridinium_65cc1a12c25b,Cc1ccc(C[n+]2c(Cl)nc3[nH]ccc3c2N)cc1,anolyte,reduction,1,-2.2254312049699365,[-2.2254312049699365],62.224835497216546,,,pending,next_pareto_front
+pyridinium_12fb5fc52ebc,CCCc1c(CCl)c[n+](Cc2ccc(C)cc2)n1C,anolyte,reduction,1,-2.252595031124656,[-2.252595031124656],61.642075165506974,,,pending,next_pareto_front
+pyridinium_f1697d8177d9,CNc1nc2c(NC)[n+](Cc3ccc(C)cc3)cnc2[nH]1,anolyte,reduction,1,-2.273679086312768,[-2.273679086312768],60.866530584561445,,,pending,next_pareto_front
+pyridinium_ab5f441eb93b,Cc1ccc(C[n+]2c([C@@H](C)O)[nH]c3cc(F)ccc32)cc1,anolyte,reduction,1,-2.2766249997293926,[-2.2766249997293926],60.59365191178483,,,pending,next_pareto_front
+pyridinium_c5e9e54de93f,Cc1ccc(C[n+]2c(CO)cn3c2OC(Cl)=CC3)cc1,anolyte,reduction,1,-2.322817506006686,[-2.322817506006686],59.72727791340716,,,pending,next_pareto_front
+pyridinium_c8211064de62,Cc1ccc(C[n+]2c(C)ccn2Cc2cnc(N)s2)cc1,anolyte,reduction,1,-2.340938985485991,[-2.340938985485991],58.72418063559081,,,pending,next_pareto_front
+pyridinium_adc3e044390d,Cc1ccc(C[n+]2c([C@@H]3CCCO3)[nH]c3cc(N)ccc32)cc1,anolyte,reduction,1,-2.4038594205121626,[-2.4038594205121626],57.59077813167169,,,pending,next_pareto_front
+pyridinium_1540600608f6,Cc1ccc(C[n+]2c(N3CCC(=O)[C@H](C)[C@@H]3C)ccn2C)cc1,anolyte,reduction,1,-2.4693771649072005,[-2.4693771649072005],57.09610179877102,,,pending,next_pareto_front
+pyridinium_93299131c0f4,CC[C@@H](CC#N)n1c(C)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.4797416721703485,[-2.4797416721703485],56.374679797653656,,,pending,next_pareto_front
+pyridinium_3928460f332b,Cc1ccc(C[n+]2c(CC3(C)OCCO3)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.484805392621638,[-2.484805392621638],55.79120493050654,,,pending,next_pareto_front
+pyridinium_766d6873d3b6,Cc1ccc(C[n+]2ccn3nc(CC#CC=O)nc3c2Cl)cc1,anolyte,reduction,1,-2.5513897367418394,[-2.5513897367418394],55.518115192399215,,,pending,next_pareto_front
+pyridinium_f64eff5fcd5a,Cc1ccc(C[n+]2c(C[C@H](C)C(C)(C)C)[nH]c3nc(N)ccc32)cc1,anolyte,reduction,1,-2.5834432006849966,[-2.5834432006849966],54.20309900288211,,,pending,next_pareto_front
+pyridinium_e43872ca2aa9,CCn1cc[n+](Cc2ccc(C)cc2)c1CS(=O)(=O)N1CCCC1,anolyte,reduction,1,-2.5922927986321156,[-2.5922927986321156],53.02341635001652,,,pending,next_pareto_front
+pyridinium_a7dc8e42577e,CCOc1ccc(Nc2[nH]c3ccccc3[n+]2Cc2ccc(C)cc2)cc1,anolyte,reduction,1,-2.6106203378076316,[-2.6106203378076316],51.997487855689926,,,pending,next_pareto_front
+pyridinium_cb675b67b899,CCN(Cc1cccc[n+]1Cc1ccc(C)cc1)c1cc(C(C)=O)ccn1,anolyte,reduction,1,-2.6871974141868122,[-2.6871974141868122],51.79490572178611,,,pending,next_pareto_front
+pyridinium_ca0678a28052,Cc1ccc(C[n+]2ccc3c(c2)[nH]c(=S)n3Cc2cnc(C)cn2)cc1,anolyte,reduction,1,-2.71193359191966,[-2.71193359191966],51.59538582814893,,,pending,next_pareto_front
+pyridinium_76384f2f54d6,Cc1ccc(C[n+]2ccn(Cc3ccccc3)c2CNC(=O)N[C@@H](C)CO)cc1,anolyte,reduction,1,-2.7142643855986535,[-2.7142643855986535],48.687121052312335,,,complete,next_pareto_front
+pyridinium_8c897e6bda87,Cc1ccc(C[n+]2c(N3CCN(c4ccccc4F)CC3)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.7194930634796037,[-2.7194930634796037],47.98987459821642,,,complete,next_pareto_front
+pyridinium_ed0726bd3310,Cc1ccc(C[n+]2ccn(CC(=O)N(C)[C@@H](C)CNC(=O)OC(C)(C)C)c2)cc1,anolyte,reduction,1,-2.737367973655637,[-2.737367973655637],47.98798423173532,,,pending,next_pareto_front
+pyridinium_31063c222b0d,Cc1ccc(C[n+]2ccn(Cc3cccc(CNC(=O)N4C[C@@H]5CCCC[C@H]5C4)c3)c2)cc1,anolyte,reduction,1,-2.737649270624388,[-2.737649270624388],44.62540234796749,,,pending,next_pareto_front
+pyridinium_7e999992ac07,Cc1ccc(C[n+]2c(N3CCC(CNC(=O)COc4ccc(C)cc4)CC3)oc3ccccc32)cc1,anolyte,reduction,1,-2.794998845522059,[-2.794998845522059],41.77333784090708,,,complete,next_pareto_front
+pyridinium_1b24953f960e,Cc1ccc(C[n+]2ccn(C)c2[C@@H](NC(=O)NCCSc2ccccc2)c2ccc(Cl)cc2)cc1,anolyte,reduction,1,-2.8006183686302393,[-2.8006183686302393],40.42041109714404,,,pending,next_pareto_front
+quinone_a8542c6faf06,Cc1ccc(COc2c(Cl)cc(O)c3c2C(=O)C=C(O)C3=O)cc1,anolyte,reduction,2,-1.2124350345911807,"[-0.7514360339046107, -1.6734340352777508]",150.24894058129172,,,pending,next_pareto_front
+nitroxide_38bb9fa052bb,Cc1ccc(COC(=O)c2c(N)ccc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5569163927139016,[0.5569163927139016],73.3376963531866,,,pending,next_pareto_front
+quinone_1230d3f724d8,CCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2cccnc2C1=O,anolyte,reduction,2,-1.338486157663283,"[-0.8513987720216392, -1.8255735433049267]",146.11763534412677,,,pending,next_pareto_front
+quinone_052be0b03f0e,COC1=CC(=O)C2=C(CCc3cccc(OCc4ccc(C)cc4)c32)C1=O,anolyte,reduction,2,-1.373235261098671,"[-0.8577499104249, -1.8887206117724418]",143.9314813670646,,,pending,next_pareto_front
+quinone_32006129d9b1,CCCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.4178254700818798,"[-0.9533092187411967, -1.8823417214225628]",141.10238647472065,,,pending,next_pareto_front
+quinone_0e2502fa623a,COc1cc2c(c(OC)c1OCc1ccc(C)cc1)C1=C(CC2)C(=O)C=CC1=O,anolyte,reduction,2,-1.4316722671865136,"[-0.8949273901598644, -1.9684171442131628]",133.19293095402162,,,complete,next_pareto_front
+quinone_262d943eaeed,CC(=O)c1cc(C)c(OCc2ccc(C)cc2)c(CC2=C(C)C(=O)C(O)=C(C)C2=O)c1O,anolyte,reduction,2,-1.5118113734861254,"[-1.0175687002920313, -2.0060540466802195]",120.05169617562903,,,pending,next_pareto_front
+pyridinium_6a49d09fdbec,Cc1ccc(C[n+]2ncc[nH]2)cc1,anolyte,reduction,1,-1.562935614343587,[-1.562935614343587],80.92234645338499,,,pending,next_pareto_front
+pyridinium_f4e0d7cd88e6,Cc1ccc(C[n+]2ccccc2C(C)(C)O)cc1,anolyte,reduction,1,-1.6527520043600816,[-1.6527520043600816],67.11864354046581,,,pending,next_pareto_front
+pyridinium_d59b082b0ef8,Cc1ccc(C[n+]2ccn(CC(N)=O)c2C#N)cc1,anolyte,reduction,1,-1.665139468939742,[-1.665139468939742],65.0089046249851,,,pending,next_pareto_front
+pyridinium_3bf1c25b57fa,Cc1ccc(C[n+]2ccc(C(C)(C)OO)cc2)cc1,anolyte,reduction,1,-1.7445426009762741,[-1.7445426009762741],64.53305485815818,,,pending,next_pareto_front
+pyridinium_9052c71d9090,Cc1ccc(C[n+]2c[nH]c(=O)c(CCO)c2C)cc1,anolyte,reduction,1,-1.7907122057076776,[-1.7907122057076776],64.37990003737939,,,pending,next_pareto_front
+mono-imide_bdfc3ca57921,COc1ccccc1N(Cc1ccc(C)cc1)CN1C(=O)c2ccc(F)cc2C1=O,anolyte,reduction,1,-1.853216866904404,[-1.853216866904404],64.35671132654207,,,complete,next_pareto_front
+pyridinium_0050b1055ec7,Cc1ccc(C[n+]2c(C)ccc3c2C(C)(C)CC3)cc1,anolyte,reduction,1,-1.8895259646087652,[-1.8895259646087652],63.303457513117294,,,pending,next_pareto_front
+pyridinium_0a8a667e241e,CCc1scc(CCl)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.8989440272271167,[-1.8989440272271167],63.24236330579087,,,pending,next_pareto_front
+pyridinium_4bcfc51bd7fc,Cc1ccc(C[n+]2cc(C=O)n3cccc(F)c32)cc1,anolyte,reduction,1,-1.9123737647241796,[-1.9123737647241796],62.87413000469444,,,pending,next_pareto_front
+pyridinium_6aef22ffa88f,Cc1ccc(C[n+]2c(C)c3c(=O)[nH]cnc3n2C)cc1,anolyte,reduction,1,-2.007677368925215,[-2.007677368925215],62.86985286302661,,,pending,next_pareto_front
+pyridinium_7b531df3d524,Cc1ccc(C[n+]2cc(CCl)n3ccccc32)cc1,anolyte,reduction,1,-2.1124581340882287,[-2.1124581340882287],62.5116179943302,,,pending,next_pareto_front
+pyridinium_53b2d37841bf,Cc1ccc(C[n+]2cc(N[C@H](C)[C@@H](C)O)cn2C)cc1,anolyte,reduction,1,-2.19509612233378,[-2.19509612233378],62.1323697445089,,,pending,next_pareto_front
+pyridinium_b5c51b4c612e,Cc1ccc(C[n+]2cc(CCl)c(C)n2C(C)C)cc1,anolyte,reduction,1,-2.2079955653207435,[-2.2079955653207435],61.642075165506974,,,pending,next_pareto_front
+pyridinium_cabfa2cf6a3a,Cc1ccc(C[n+]2c(NC(=O)CCl)ccn2C)cc1,anolyte,reduction,1,-2.2226861143353744,[-2.2226861143353744],61.50853072814985,,,pending,next_pareto_front
+pyridinium_28d4a58ddb6d,Cc1ccc(C[n+]2ccn(C(=O)N3CC4(C=C4)C3)c2)cc1,anolyte,reduction,1,-2.2366798613002175,[-2.2366798613002175],61.28518248566533,,,pending,next_pareto_front
+pyridinium_6d56a1518806,Cc1ccc(C[n+]2cccn2CCn2ccnc2C#N)cc1,anolyte,reduction,1,-2.2654985282097186,[-2.2654985282097186],59.64646101353568,,,pending,next_pareto_front
+pyridinium_e38b2d21b1f0,Cc1ccc(C[n+]2cccn2CCn2ccc([C@H](C)O)c2)cc1,anolyte,reduction,1,-2.2875732824431907,[-2.2875732824431907],57.342373127085736,,,pending,next_pareto_front
+pyridinium_d7deb8102135,CCOc1ccc2c(c1)[nH]c([C@H](C)O)[n+]2Cc1ccc(C)cc1,anolyte,reduction,1,-2.403655507354415,[-2.403655507354415],57.22190441344621,,,pending,next_pareto_front
+pyridinium_ffa554b57772,Cc1ccc(C[n+]2cc(CNC(=O)N3CCCC3)c(N)[nH]2)cc1,anolyte,reduction,1,-2.4662920554073935,[-2.4662920554073935],56.8567610097905,,,pending,next_pareto_front
+pyridinium_1739823e1760,C=C(C)Cn1c(CC(C)C)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.542599962307577,[-2.542599962307577],54.64426337356894,,,pending,next_pareto_front
+pyridinium_60fc095612d2,Cc1ccc(C[n+]2c(N(C)C)nc(NC(C)C)c3cnn(C)c32)cc1,anolyte,reduction,1,-2.5441938770272827,[-2.5441938770272827],53.98735223866147,,,pending,next_pareto_front
+pyridinium_6d597fd529aa,Cc1ccc(C[n+]2c(C)n(CCCCCS)c3ccccc32)cc1,anolyte,reduction,1,-2.5825163913250435,[-2.5825163913250435],53.98071936483735,,,pending,next_pareto_front
+pyridinium_9fc815fb19b0,Cc1ccc(C[n+]2cccc3c2[C@@H](C(=O)c2ccc(Cl)cc2)CC3)cc1,anolyte,reduction,1,-2.6645582898927387,[-2.6645582898927387],51.55588434684632,,,pending,next_pareto_front
+pyridinium_751f20f22aeb,CCn1c(C)cc(NCc2ccc3c(c2)OCO3)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.700149471493205,[-2.700149471493205],51.398777132185565,,,pending,next_pareto_front
+pyridinium_16b0307eb7a0,CCCc1cc(NC(=O)NCCNC(=O)C(C)(C)C)n(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.7083983312550117,[-2.7083983312550117],46.89287345635811,,,pending,next_pareto_front
+pyridinium_87fe9f2955c5,Cc1ccc(C[n+]2ccn(Cc3cccc(CNC(=O)Nc4cccc(CS(C)(=O)=O)c4)c3)c2)cc1,anolyte,reduction,1,-2.7607630529018934,[-2.7607630529018934],40.57013195971836,,,complete,next_pareto_front
+pyridinium_c1fee0674084,Cc1ccc(C[n+]2n[nH]nc2Cc2c(C=O)cc(Br)c(Br)c2Br)cc1,anolyte,reduction,1,-2.7732204466010444,[-2.7732204466010444],39.01172054794044,,,pending,next_pareto_front
+quinone_02d276cdcc16,Cc1ccc(COc2cccc3c2C(=O)C(Br)=CC3=O)cc1,anolyte,reduction,2,-1.3256434297727537,"[-0.8132100826551323, -1.8380767768903752]",145.18128318731743,,,pending,next_pareto_front
+nitroxide_56abe147cfd2,Cc1ccc(CNc2cc(C(=O)O)c3c(c2)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5511424406613514,[0.5511424406613514],73.3376963531866,,,pending,next_pareto_front
+quinone_d534be747c73,Cc1ccc(COC2=C(Br)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.327116927881434,"[-0.8628945196760469, -1.7913393360868213]",145.1812831873174,,,pending,next_pareto_front
+nitroxide_9cac85c78962,Cc1ccc(CNc2cc3c(cc2NC(=O)C(C)(C)C)C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5538450202366221,[0.5538450202366221],63.72550364228452,,,pending,next_pareto_front
+quinone_14943acfa584,CCc1c(OC)cc2c(c1OCc1ccc(C)cc1)C(=O)C(Cl)=CC2=O,anolyte,reduction,2,-1.3818011988296348,"[-0.8748263886664063, -1.8887760089928634]",140.01290944518303,,,pending,next_pareto_front
+quinone_03ec75c65351,Cc1ccc(CN2CCS(=O)(=O)C3=C2C(=O)c2nc(C)ccc2C3=O)cc1,anolyte,reduction,2,-1.4175842784388806,"[-0.8329236553690862, -2.002244901508675]",135.89223097036444,,,pending,next_pareto_front
+quinone_b0be47c5961c,Cc1ccc(CN(C2=C(Cl)C(=O)c3ccccc3C2=O)C2CCCCC2)cc1,anolyte,reduction,2,-1.4270585570011463,"[-0.9651235620767693, -1.8889935519255232]",132.0513944465657,,,pending,next_pareto_front
+quinone_63d077235a5a,Cc1ccc(CN(CCCNC(=O)OC(C)(C)C)C2=C(Cl)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.510136033728486,"[-1.1167094739575987, -1.9035625934993732]",111.4425235569868,,,pending,next_pareto_front
+pyridinium_920c639bc82e,Cc1ccc(C[n+]2ccc3ccccc3c2)cc1,anolyte,reduction,1,-1.5196563093886652,[-1.5196563093886652],68.49431029111311,,,complete,next_pareto_front
+pyridinium_a9d0aec9e2e6,Cc1ccc(C[n+]2c(C)ccc(O)c2CO)cc1,anolyte,reduction,1,-1.616394261138339,[-1.616394261138339],66.7888098676536,,,pending,next_pareto_front
+pyridinium_1bc12bd5582f,Cc1ccc(C[n+]2oc(C)c(NC(N)=O)c2C)cc1,anolyte,reduction,1,-1.7727672506262024,[-1.7727672506262024],64.22747045306886,,,pending,next_pareto_front
+pyridinium_1b21c61039df,COc1cc(Cl)[n+](Cc2ccc(C)cc2)c(N)n1,anolyte,reduction,1,-1.8421361174114281,[-1.8421361174114281],63.55444428589646,,,complete,next_pareto_front
+pyridinium_81a6231354cc,CCc1nc2[nH][n+](Cc3ccc(C)cc3)cc2c(=O)[nH]1,anolyte,reduction,1,-1.850181642381358,[-1.850181642381358],62.86985286302661,,,pending,next_pareto_front
+pyridinium_674349472623,Cc1ccc(C[n+]2c(Cl)nc(N)c3cc[nH]c32)cc1,anolyte,reduction,1,-2.0577800968458178,[-2.0577800968458178],62.224835497216546,,,pending,next_pareto_front
+pyridinium_18919ecf983a,Cc1ccc(C[n+]2ccc3[nH]c4ccncc4c3c2)cc1,anolyte,reduction,1,-2.0880887210842047,[-2.0880887210842047],62.13827586330592,,,pending,next_pareto_front
+pyridinium_333ab978e272,CNC(=S)Nc1cn(C)[n+](Cc2ccc(C)cc2)c1,anolyte,reduction,1,-2.118888736862573,[-2.118888736862573],61.986801115148246,,,pending,next_pareto_front
+pyridinium_2472b8474cf2,Cc1ccc(C[n+]2c(/C=C/CO)cn3ccccc32)cc1,anolyte,reduction,1,-2.180486711800768,[-2.180486711800768],61.423951141691504,,,pending,next_pareto_front
+pyridinium_19707a91e7cd,Cc1ccc(C[n+]2cc(Br)c(N)n2C)cc1,anolyte,reduction,1,-2.2117598037948483,[-2.2117598037948483],61.16964771279496,,,pending,next_pareto_front
+pyridinium_8e8ebe2b913d,Cc1ccc(C[n+]2c(N)cc3sc4ccccc4n32)cc1,anolyte,reduction,1,-2.2124630481630447,[-2.2124630481630447],59.377284448799024,,,pending,next_pareto_front
+pyridinium_e57c3324ab71,Cc1ccc(C[n+]2ccn(C(=O)C3CCCCC3)c2C)cc1,anolyte,reduction,1,-2.219530469057645,[-2.219530469057645],58.98278182057706,,,pending,next_pareto_front
+pyridinium_6da2a2f463d2,CC[C@H](Nc1cn(C)[n+](Cc2ccc(C)cc2)c1)/C(N)=N/O,anolyte,reduction,1,-2.2584944480004197,[-2.2584944480004197],58.34336031643234,,,pending,next_pareto_front
+pyridinium_279ec28ba3a4,Cc1ccc(C[n+]2cnc(N[C@@H]3CCC[C@@H](C)C3)c(N)c2)cc1,anolyte,reduction,1,-2.3031486823201703,[-2.3031486823201703],57.2160408375306,,,pending,next_pareto_front
+pyridinium_606ce875d6a2,CCCC(=O)N1CC[C@H](c2cc[nH][n+]2Cc2ccc(C)cc2)C1,anolyte,reduction,1,-2.3386865974607645,[-2.3386865974607645],57.096101798771016,,,pending,next_pareto_front
+pyridinium_774be9e1cbf4,Cc1ccc(C[n+]2cccn2CCN2[C@H](C)COC[C@@H]2C)cc1,anolyte,reduction,1,-2.422509856878605,[-2.422509856878605],56.85193677345142,,,pending,next_pareto_front
+pyridinium_880d40587b5c,CO[C@H](C)[C@@H](O)Cc1ccn(C(C)C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.452784766261175,[-2.452784766261175],56.49243748310823,,,pending,next_pareto_front
+pyridinium_a47b72a96aa1,CCc1csc(N[C@H](CO)C(C)C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.4649251013979665,[-2.4649251013979665],56.25044577139887,,,pending,next_pareto_front
+pyridinium_0d3fa9c1bf0b,C#Cc1[nH]n[n+](Cc2ccc(C)cc2)c1-c1cc(F)c(C=O)nc1C,anolyte,reduction,1,-2.4908131951051473,[-2.4908131951051473],54.437488997046934,,,pending,next_pareto_front
+pyridinium_f0abb8833c15,CCn1c(CC[C@@H](C)C=O)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.540579461667221,[-2.540579461667221],54.42543953294406,,,pending,next_pareto_front
+pyridinium_9f756d8ef447,Cc1ccc(C[n+]2c(N[C@H](C)c3cc(F)ccc3O)ccn2C)cc1,anolyte,reduction,1,-2.5541447652976785,[-2.5541447652976785],53.88369634869893,,,pending,next_pareto_front
+pyridinium_504169dcf942,Cc1ccc(C[n+]2c(Nc3ccc(F)cc3)[nH]c3cc(N)ccc32)cc1,anolyte,reduction,1,-2.5823091435340757,[-2.5823091435340757],53.13642448375484,,,pending,next_pareto_front
+pyridinium_863f2311a8fc,Cc1ccc(C[n+]2c(N)n(Cc3ccc(Cl)cc3)c3ccncc32)cc1,anolyte,reduction,1,-2.6548506941689993,[-2.6548506941689993],51.45769114681163,,,pending,next_pareto_front
+pyridinium_a02b415fdd2d,CCN(Cc1n(Cc2ccc(F)cc2)cc[n+]1Cc1ccc(C)cc1)C(C)=O,anolyte,reduction,1,-2.677394365244254,[-2.677394365244254],49.86693176303558,,,complete,next_pareto_front
+pyridinium_500d655f4436,Cc1ccc(C[n+]2c(C)cc(C)nc2[C@H](C#N)C(=O)c2cc(C)sc2C)cc1,anolyte,reduction,1,-2.6924486471834825,[-2.6924486471834825],48.95202992732687,,,pending,next_pareto_front
+pyridinium_d9147339d576,Cc1ccc(C[n+]2c(N)sc3cc(NC(=O)c4ccc(I)cc4)ccc32)cc1,anolyte,reduction,1,-2.701503119933477,[-2.701503119933477],40.77151437323515,,,pending,next_pareto_front
+quinone_da69cb195263,Cc1ccc(COc2cccc3c2C(=O)C=C(Br)C3=O)cc1,anolyte,reduction,2,-1.321294897752523,"[-0.8012566667966894, -1.8413331287083565]",145.18128318731743,,,pending,next_pareto_front
+nitroxide_4eeac22d592c,Cc1ccc(COC(=O)c2ccc(N)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5376257258722035,[0.5376257258722035],73.3376963531866,,,pending,next_pareto_front
+quinone_c4b812f2635c,Cc1ccc(COc2cc(C)cc3c2C(=O)C(Br)=CC3=O)cc1,anolyte,reduction,2,-1.370272348067374,"[-0.8922285056687542, -1.8483161904659937]",139.86750449644532,,,pending,next_pareto_front
+quinone_f0ed78833bb1,CCN(Cc1ccc(C)cc1)C1=C(Br)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.4028177435830003,"[-0.9391410099487985, -1.866494477217202]",135.26400836451182,,,pending,next_pareto_front
+quinone_ee91ff2c9b30,Cc1ccc(CN2C=Cc3cc4c5c(nc2n35)=C(Br)C(=O)C4=O)cc1,anolyte,reduction,2,-1.4165024530011578,"[-1.0016508619955857, -1.83135404400673]",131.94932611276172,,,pending,next_pareto_front
+quinone_cf772049e177,CCCCCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.4245674804442388,"[-0.9707422573337681, -1.8783927035547094]",131.39881083470942,,,complete,next_pareto_front
+quinone_7475cf974406,CCCCNc1c(F)c(F)c(F)c2c1C(=O)C(N(CCCC)Cc1ccc(C)cc1)=C(F)C2=O,anolyte,reduction,2,-1.428841197048314,"[-1.0317527946826885, -1.8259295994139393]",109.72409250442084,,,pending,next_pareto_front
+quinone_43779259eb80,Cc1ccc(COc2cccc3c2OCCOCCOC2=C(OCCOCCO3)C(=O)C=CC2=O)cc1,anolyte,reduction,2,-1.4394392911708564,"[-0.8373471533559496, -2.0415314289857633]",102.57958528508695,,,complete,next_pareto_front
+mono-imide_f4bbac6a62db,Cc1ccc(COc2ccc(N3C(=O)c4nccnc4C3=O)cc2)cc1,anolyte,reduction,1,-1.441563910455443,[-1.441563910455443],74.99665932232818,,,pending,next_pareto_front
+pyridinium_1ae55054ca89,Cc1ccc(C[n+]2cc(C(=O)O)c(C)o2)cc1,anolyte,reduction,1,-1.4611185214707803,[-1.4611185214707803],68.85734252415297,,,pending,next_pareto_front
+pyridinium_0354f5d4b41f,Cc1ccc(C[n+]2ccccc2CCl)cc1,anolyte,reduction,1,-1.4750995427129965,[-1.4750995427129965],68.77341475868052,,,pending,next_pareto_front
+pyridinium_6dd9b01a4e3d,Cc1ccc(C[n+]2cccc(C(=O)NN)c2)cc1,anolyte,reduction,1,-1.4990735170249536,[-1.4990735170249536],67.12536759216357,,,complete,next_pareto_front
+pyridinium_db607de00309,CCOC(=O)c1cc[nH][n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.549452966402896,[-1.549452966402896],66.6247744586691,,,complete,next_pareto_front
+pyridinium_a66edf8c7459,Cc1ccc(C[n+]2c(C)cc(C(=O)O)n2C)cc1,anolyte,reduction,1,-1.5528152400547697,[-1.5528152400547697],66.62477445866908,,,complete,next_pareto_front
+mono-imide_0603a6563a51,Cc1ccc(Cn2c(=O)ccc3[nH]c(=O)c(ccc2=O)cc3Br)cc1,anolyte,reduction,1,-1.5947220235175337,[-1.5947220235175337],65.16998248133422,,,pending,next_pareto_front
+pyridinium_ff9e8eb5c287,CCOC(=O)c1c(C)c[nH][n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.6059977303702908,[-1.6059977303702908],64.37990003737939,,,pending,next_pareto_front
+pyridinium_bb16dbb5abb4,Cc1ccc(C[n+]2c(N)[nH]c(C)c(N)c2=S)cc1,anolyte,reduction,1,-1.7254137701493164,[-1.7254137701493164],64.06519263998811,,,complete,next_pareto_front
+pyridinium_07a1e5e6325e,COc1cc(Cl)nc(N)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.810893211284565,[-1.810893211284565],63.55444428589646,,,complete,next_pareto_front
+pyridinium_e3b50c36836d,CCOC(=O)c1c(N)o[n+](Cc2ccc(C)cc2)c1C,anolyte,reduction,1,-1.9808593658963218,[-1.9808593658963218],61.997268443425085,,,pending,next_pareto_front
+pyridinium_8d3caf5950b0,Cc1ccc(C[n+]2c(CC#N)[nH]c3cc(C)ccc32)cc1,anolyte,reduction,1,-2.083961015170644,[-2.083961015170644],61.84919126350246,,,pending,next_pareto_front
+pyridinium_0ae93efeedec,CC#Cc1n[nH]c2nc[n+](Cc3ccc(C)cc3)c(N)c12,anolyte,reduction,1,-2.091592507033056,[-2.091592507033056],61.56844090068988,,,pending,next_pareto_front
+pyridinium_c8fe49799208,Cc1ccc(C[n+]2c(C(N)=O)cn3cccc(C)c32)cc1,anolyte,reduction,1,-2.1252820281988534,[-2.1252820281988534],61.28518248566533,,,pending,next_pareto_front
+pyridinium_e8f673d0cc50,CC[C@@H](C)n1c(NC(C)=O)cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.1889616797780036,[-2.1889616797780036],60.44919648818849,,,pending,next_pareto_front
+pyridinium_e66a78832d77,CC[C@H](C)Nc1c2cc[nH]c2nc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.190371700842661,[-2.190371700842661],59.245111211873805,,,pending,next_pareto_front
+pyridinium_12ee99b04067,Cc1ccc(C[n+]2ccc(NC[C@]3(C)CCCO3)nc2)cc1,anolyte,reduction,1,-2.21515854907193,[-2.21515854907193],58.85481264202025,,,pending,next_pareto_front
+pyridinium_f6fbcae6220d,Cc1ccc(C[n+]2ccc(N(CCC#N)CCC#N)cc2)cc1,anolyte,reduction,1,-2.2205324725291575,[-2.2205324725291575],57.96443850131518,,,pending,next_pareto_front
+pyridinium_ca95597a9cda,Cc1ccc(C[n+]2ccc(NC(=O)c3ccccc3)n2C)cc1,anolyte,reduction,1,-2.25381967452995,[-2.25381967452995],57.84134466218876,,,pending,next_pareto_front
+pyridinium_e148dd0b8f82,CCn1cc(NCc2cccs2)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.25745449236274,[-2.25745449236274],57.09306111679169,,,pending,next_pareto_front
+pyridinium_1759b6711a8f,CCCc1c(N)c[n+](Cc2ccc(C)cc2)n1C1CCCCC1,anolyte,reduction,1,-2.2849842613213696,[-2.2849842613213696],57.09075041508027,,,pending,next_pareto_front
+pyridinium_f879ba46a7f6,CCC[C@H]1CN(Cc2cc[nH][n+]2Cc2ccc(C)cc2)CCO1,anolyte,reduction,1,-2.3140223163754854,[-2.3140223163754854],56.851936773451406,,,pending,next_pareto_front
+pyridinium_de4aafff11f8,CCCCNC(=O)[C@H](C)n1ccc(N)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.319238752595993,[-2.319238752595993],56.733037431915875,,,pending,next_pareto_front
+pyridinium_be1b9d8f29eb,Cc1ccc(C[n+]2c(C/C=C/CCCl)ccn2C(C)C)cc1,anolyte,reduction,1,-2.364135479372635,[-2.364135479372635],56.44116259286713,,,pending,next_pareto_front
+pyridinium_59ce0a75b19b,Cc1ccc(C[n+]2c(C)n(CCC(=O)NN)c3ccccc32)cc1,anolyte,reduction,1,-2.425313836971327,[-2.425313836971327],55.79074038414612,,,pending,next_pareto_front
+pyridinium_f6b24d1df2ea,Cc1ccc(C[n+]2c(CC#CC=O)nn3ccnc(Cl)c32)cc1,anolyte,reduction,1,-2.4632548844165285,[-2.4632548844165285],55.518115192399215,,,pending,next_pareto_front
+pyridinium_20fa14a6e5e6,Cc1ccc(C[n+]2c([C@H]3CCO[C@H]3C)[nH]c3cc(C)c(C)cc32)cc1,anolyte,reduction,1,-2.5392374977163854,[-2.5392374977163854],54.42543953294406,,,pending,next_pareto_front
+pyridinium_065a1bf2c37f,Cc1ccc(C[n+]2c(N[C@H](C)c3cccc(Cl)c3)ccn2C)cc1,anolyte,reduction,1,-2.541056184723857,[-2.541056184723857],53.8343422939014,,,pending,next_pareto_front
+pyridinium_6909cb3283de,Cc1ccc(C[n+]2[nH]cc(C)c2Nc2c(Cl)cc(=O)oc2N)cc1,anolyte,reduction,1,-2.5516448555281386,[-2.5516448555281386],53.30625964951302,,,pending,next_pareto_front
+pyridinium_d4a85a222c19,COCCn1ccc(NCc2sccc2C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.5707613924969337,[-2.5707613924969337],52.19495128486177,,,pending,next_pareto_front
+pyridinium_e291acdff0a3,Cc1ccc(C[n+]2cccc3c2[C@@H](C(=O)c2cccc(F)c2)CCC3)cc1,anolyte,reduction,1,-2.5787541858226177,[-2.5787541858226177],51.797808658957535,,,pending,next_pareto_front
+pyridinium_21dc4fd66fba,CCCNc1nc(NCCOC)[n+](Cc2ccc(C)cc2)c2c1cnn2C,anolyte,reduction,1,-2.600255262255814,[-2.600255262255814],50.908284951660896,,,pending,next_pareto_front
+pyridinium_0cbd758ba189,Cc1ccc(C[n+]2c(CC(=O)c3ccc(Cl)cc3)cn3ccccc32)cc1,anolyte,reduction,1,-2.6146252677353914,[-2.6146252677353914],50.29817124710258,,,pending,next_pareto_front
+pyridinium_b8c607b21841,Cc1ccc(C[n+]2c[nH]c3c2CN(S(=O)(=O)c2ccccc2F)CC3)cc1,anolyte,reduction,1,-2.675320311151154,[-2.675320311151154],49.317743553369894,,,pending,next_pareto_front
+pyridinium_2a605ec777af,Cc1ccc(C[n+]2ccn(Cc3ccccc3)c2CNC(=O)N2C[C@@H](C)C[C@H](C)C2)cc1,anolyte,reduction,1,-2.6793450069162645,[-2.6793450069162645],45.53606604634755,,,pending,next_pareto_front
+quinone_4432b2e721e6,CCCN(Cc1ccc(C)cc1)C1=C([N+](=O)[O-])C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.2106735991474125,"[-0.7888930295302998, -1.632454168764525]",142.40503036758184,,,pending,next_pareto_front
+nitroxide_35bdf3ca4a9d,Cc1ccc(COC(=O)c2cc(N)cc3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.5104376543167746,[0.5104376543167746],73.3376963531866,,,pending,next_pareto_front
+quinone_6a03748d3804,Cc1ccc(CN(C)C2=C(Br)C(=O)c3ccncc3C2=O)cc1,anolyte,reduction,2,-1.2457479131917353,"[-0.7693191254875273, -1.7221767008959432]",139.8660446730478,,,pending,next_pareto_front
+nitroxide_715e579abc26,COc1cc(C(=O)OCc2ccc(C)cc2)c2c(c1)C(C)(C)N([O])C2(C)C,catholyte,oxidation,1,0.5324586686620023,[0.5324586686620023],70.44419746772651,,,pending,next_pareto_front
+quinone_e698ac8f1e5b,C#CCN(Cc1ccc(C)cc1)C1=C(Br)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.2997529482963728,"[-0.8146081684171804, -1.7848977281755651]",131.93633510647166,,,pending,next_pareto_front
+quinone_92df9398cdce,Cc1ccc(CN(CCCN(C)C)C2=C(Cl)C(=O)c3ccccc3C2=O)cc1,anolyte,reduction,2,-1.4098203377179743,"[-0.9344795426004566, -1.885161132835492]",131.0813424597478,,,complete,next_pareto_front
+quinone_e3383e099abe,CCCCCCCCN(Cc1ccc(C)cc1)C1=C(Cl)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.4147019591619028,"[-0.9463333264211542, -1.8830705919026514]",122.9439839693625,,,pending,next_pareto_front
+pyridinium_191ff1819030,Cc1ccc(C[n+]2cnc3nc[nH]c3c2)cc1,anolyte,reduction,1,-1.4273504377997597,[-1.4273504377997597],70.1154254446357,,,pending,next_pareto_front
+pyridinium_4e37c4db4528,Cc1ccc(C[n+]2cccc(O)c2Cl)cc1,anolyte,reduction,1,-1.455500138035859,[-1.455500138035859],68.42715883506929,,,pending,next_pareto_front
+pyridinium_0b0ccd06d3b6,C=CCSc1cccc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.4896045070854598,[-1.4896045070854598],64.8370120144112,,,pending,next_pareto_front
+pyridinium_83d95b610420,COC[C@@H](N)c1cc[n+](Cc2ccc(C)cc2)cn1,anolyte,reduction,1,-1.5041294042421214,[-1.5041294042421214],64.5324333290662,,,pending,next_pareto_front
+mono-imide_b799393069cb,Cc1ccc(CN2Cc3nc(Br)c2nc[nH]c(=O)c(=O)[nH]c3=O)cc1,anolyte,reduction,1,-1.5356492238133796,[-1.5356492238133796],64.39026306139826,,,pending,next_pareto_front
+pyridinium_a209f7e67da5,CCOC(=O)c1cc(C)[nH][n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.602549355415249,[-1.602549355415249],64.37990003737939,,,pending,next_pareto_front
+pyridinium_ba06421f44d9,CNc1c(N)c(=S)[nH]c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.6774147647811333,[-1.6774147647811333],64.06519263998811,,,complete,next_pareto_front
+pyridinium_6d9f80e4c6ec,CC(=O)n1c[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-1.7610786297045706,[-1.7610786297045706],63.464148633728165,,,pending,next_pareto_front
+pyridinium_ac6c0a2f4e89,Cc1ccc(C[n+]2cnc(N)c3cc(N)ccc32)cc1,anolyte,reduction,1,-1.7829904429090675,[-1.7829904429090675],63.46354752366397,,,pending,next_pareto_front
+pyridinium_fe5aba0d40f4,Cc1ccc(C[n+]2cccc3c2[C@H]([C@H](C)O)CC3)cc1,anolyte,reduction,1,-1.7888998038761201,[-1.7888998038761201],63.00997323484519,,,pending,next_pareto_front
+pyridinium_1e47402a43cc,Cc1ccc(C[n+]2c(Cl)c3cnccn3c2C)cc1,anolyte,reduction,1,-1.8074777070069104,[-1.8074777070069104],62.3678970738998,,,pending,next_pareto_front
+pyridinium_1e91790c32df,CC(=O)c1c[n+](Cc2ccc(C)cc2)c(N(C)C)s1,anolyte,reduction,1,-1.884935068217601,[-1.884935068217601],61.98737457585195,,,pending,next_pareto_front
+pyridinium_9bf47e68427e,Cc1ccc(C[n+]2ccsc2CCC[C@H](C)O)cc1,anolyte,reduction,1,-2.014930218068912,[-2.014930218068912],61.84034339189638,,,pending,next_pareto_front
+pyridinium_d5826cd3d0fb,Cc1ccc(C[n+]2c(Br)cc(N)n2C)cc1,anolyte,reduction,1,-2.0776092763480847,[-2.0776092763480847],61.16964771279495,,,pending,next_pareto_front
+pyridinium_3f5b211b5e1c,Cc1ccc(C[n+]2[nH]c(C)c([C@H](C)NC(N)=O)c2C)cc1,anolyte,reduction,1,-2.1660378482447413,[-2.1660378482447413],60.31479238761612,,,pending,next_pareto_front
+pyridinium_a15f3501c90e,Cc1ccc(C[n+]2cnc(NCC(=O)N(C)C)c(N)c2)cc1,anolyte,reduction,1,-2.167095967899513,[-2.167095967899513],58.60053294099627,,,pending,next_pareto_front
+pyridinium_33bce3bb081c,COCC(=O)N/N=C/c1cn(C)[n+](Cc2ccc(C)cc2)c1,anolyte,reduction,1,-2.1961988455805113,[-2.1961988455805113],58.474725577484776,,,pending,next_pareto_front
+pyridinium_51c7d9ef2311,CCCn1cc(C(=O)[C@H](C)OC)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.202726918665576,[-2.202726918665576],58.46962288165379,,,pending,next_pareto_front
+pyridinium_c62bcf28de8b,Cc1ccc(C[n+]2cnc(NC3CCCC3)c3nc[nH]c32)cc1,anolyte,reduction,1,-2.2294301654255833,[-2.2294301654255833],57.59028313377206,,,pending,next_pareto_front
+pyridinium_973e520412d0,Cc1ccc(C[n+]2c[nH]c3ncnc(NC4CCCC4)c32)cc1,anolyte,reduction,1,-2.2509761349392647,[-2.2509761349392647],57.59028313377205,,,pending,next_pareto_front
+pyridinium_584a2539a688,Cc1ccc(C[n+]2cccn2CC(=O)N2CCSCC2)cc1,anolyte,reduction,1,-2.268202317551186,[-2.268202317551186],56.61212308096798,,,pending,next_pareto_front
+pyridinium_a4e552d79758,Cc1ccc(C[n+]2cc(C[C@]3(O)CS[C@H](C)C3)cn2C)cc1,anolyte,reduction,1,-2.300027782388497,[-2.300027782388497],56.489460756455586,,,pending,next_pareto_front
+pyridinium_0df11bb89981,Cc1ccc(C[n+]2cc(NCc3ccc(F)cc3)c(C)n2C)cc1,anolyte,reduction,1,-2.343195846719027,[-2.343195846719027],55.67449905142774,,,pending,next_pareto_front
+pyridinium_e5a80bc63ea3,CCn1cc(NCc2cccs2)c(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.368095763369638,[-2.368095763369638],55.43658270011109,,,pending,next_pareto_front
+pyridinium_149c2e09200d,Cc1ccc(C[n+]2c(N)c(C(C)C)c3c(F)c(N)[nH]c(C)c2-3)cc1,anolyte,reduction,1,-2.420779310330545,[-2.420779310330545],55.3292344041311,,,pending,next_pareto_front
+pyridinium_f38eed57a020,CCn1c(C(C)C)[n+](Cc2ccc(C)cc2)c2ccc(Cl)cc21,anolyte,reduction,1,-2.4217056344496086,[-2.4217056344496086],55.277654099315065,,,pending,next_pareto_front
+pyridinium_752e218a1997,COC(=O)Cn1c(Cl)c(Cl)[n+](Cc2ccc(C)cc2)c1C,anolyte,reduction,1,-2.4610127075211494,[-2.4610127075211494],55.23891808884134,,,pending,next_pareto_front
+pyridinium_b8165c2493d0,CCC(=O)CCCc1n(C)c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.503325264675368,[-2.503325264675368],54.42543953294405,,,pending,next_pareto_front
+pyridinium_f3f96760d71e,CCCn1c(CC(C)(C)C)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.5252298989507835,[-2.5252298989507835],54.42057704017379,,,pending,next_pareto_front
+pyridinium_896841e90237,CCc1nn(C)cc1NCc1c(C)n(C)[n+](Cc2ccc(C)cc2)c1C,anolyte,reduction,1,-2.5347435827025038,[-2.5347435827025038],52.60566411051507,,,pending,next_pareto_front
+pyridinium_b0fbd117fbe9,Cc1ccc(C[n+]2c(COC(=O)c3cnccn3)sc3ccccc32)cc1,anolyte,reduction,1,-2.574876525475702,[-2.574876525475702],50.243293725861314,,,pending,next_pareto_front
+pyridinium_680060e352e3,Cc1ccc(C[n+]2c(NCCCCl)[nH]c3c(=O)n(C)c(=O)n(C)c32)cc1,anolyte,reduction,1,-2.5799209313408937,[-2.5799209313408937],50.20498827433843,,,pending,next_pareto_front
+pyridinium_1130da450415,COc1ccc(F)cc1C(=O)[C@H](C#N)c1ccc(F)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.6032929095745203,[-2.6032929095745203],48.69579012794857,,,pending,next_pareto_front
+pyridinium_5afd157fda53,Cc1ccc(C[n+]2c(CSc3cccc4cccnc34)cn3cccnc32)cc1,anolyte,reduction,1,-2.6350907067317166,[-2.6350907067317166],48.33450161471795,,,complete,next_pareto_front
+pyridinium_bf7cfcbc5950,Cc1ccc(C[n+]2n[nH]nc2Nc2c3cnoc(Br)c-3oc2=O)cc1,anolyte,reduction,1,-2.6479308719353867,[-2.6479308719353867],47.75940771870748,,,pending,next_pareto_front
+pyridinium_f55178f0ddad,COc1cc(Cl)c(NCc2n(CC(F)(F)F)cc[n+]2Cc2ccc(C)cc2)cc1OC,anolyte,reduction,1,-2.6562269082278362,[-2.6562269082278362],43.802359550692884,,,pending,next_pareto_front
+quinone_732ad479f445,Cc1ccc(COc2c(C)cc3c(c2C#N)C(=O)C=C(Br)C3=O)cc1,anolyte,reduction,2,-1.1204177182080457,"[-0.5953051827818854, -1.645530253634206]",131.29903488472095,,,pending,next_pareto_front
+nitroxide_e7829b6e2df7,Cc1ccc(COc2[nH]c(OC(C)(C)C)c3c2C(C)(C)N([O])C3(C)C)cc1,catholyte,oxidation,1,0.46899018825934036,[0.46899018825934036],69.88433515864197,,,complete,next_pareto_front
+quinone_0aee1acb9937,CCCN(Cc1ccc(C)cc1)C1=C(Br)C(=O)c2ccccc2C1=O,anolyte,reduction,2,-1.3993409195099957,"[-0.9481695786089404, -1.850512260411051]",130.63983732028194,,,pending,next_pareto_front
+nitroxide_29afd45bf1ac,Cc1ccc(COc2ccc(N3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)cc2)cc1,catholyte,oxidation,1,0.49292264346877346,[0.49292264346877346],66.08479380553675,,,pending,next_pareto_front
+pyridinium_92e340c0ea3d,Cc1ccc(C[n+]2cncc3[nH]cnc32)cc1,anolyte,reduction,1,-1.4007797424710589,[-1.4007797424710589],70.1154254446357,,,pending,next_pareto_front
+pyridinium_8cd250968565,Cc1ccc(C[n+]2cccc(C(=O)NO)c2)cc1,anolyte,reduction,1,-1.4121258007144206,[-1.4121258007144206],66.9603460393423,,,complete,next_pareto_front
+pyridinium_4e6b93d87871,COC(=O)c1c(C#N)[nH]c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.4487919655257429,[-1.4487919655257429],64.85411327877769,,,pending,next_pareto_front
+pyridinium_f556a8d7ae3a,COC[C@H](N)c1cc[n+](Cc2ccc(C)cc2)cn1,anolyte,reduction,1,-1.4970840013011184,[-1.4970840013011184],64.5324333290662,,,pending,next_pareto_front
+pyridinium_6ef92b74e45b,Cc1ccc(C[n+]2c(CC#N)ccc3[nH]ccc32)cc1,anolyte,reduction,1,-1.6287088404787937,[-1.6287088404787937],63.91821102185049,,,pending,next_pareto_front
+pyridinium_4cb8a6e64d70,Cc1ccc(C[n+]2cccc(C3=NCCC3)c2C)cc1,anolyte,reduction,1,-1.724927930645208,[-1.724927930645208],63.457537049248174,,,pending,next_pareto_front
+pyridinium_7abc670ee7bb,Cc1ccc(C[n+]2c(C)c(C#N)cn2CN=[N+]=[N-])cc1,anolyte,reduction,1,-1.7671019927292946,[-1.7671019927292946],63.16798490029462,,,pending,next_pareto_front
+pyridinium_eb5ed234f016,CCc1[nH]c(=O)c2cn[nH]c2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.776177011681284,[-1.776177011681284],62.86985286302661,,,pending,next_pareto_front
+pyridinium_b672602474f8,Cc1ccc(C[n+]2cccc(Br)c2N)cc1,anolyte,reduction,1,-1.7837293033735477,[-1.7837293033735477],61.59192810082387,,,pending,next_pareto_front
+pyridinium_928ad8ec9cf7,Cc1ccc(C[n+]2c(C)n(C)c3ccccc3c2=O)cc1,anolyte,reduction,1,-1.8690206774917897,[-1.8690206774917897],61.42395114169152,,,pending,next_pareto_front
+pyridinium_07b442268a19,Cc1ccc(C[n+]2c(C)cc(C)c3c2SCCN3)cc1,anolyte,reduction,1,-1.9838563162666105,[-1.9838563162666105],60.580777392325004,,,pending,next_pareto_front
+pyridinium_1a6807fe39c0,Cc1ccc(C[n+]2coc(C[C@H]3CCCO3)c2CO)cc1,anolyte,reduction,1,-2.0869580758881057,[-2.0869580758881057],60.18206571464748,,,pending,next_pareto_front
+pyridinium_b22b4b5faa86,Cc1ccc(C[n+]2ccccc2NC2C=CC=CC=C2)cc1,anolyte,reduction,1,-2.1404519951065595,[-2.1404519951065595],60.042522868353075,,,pending,next_pareto_front
+pyridinium_9704a169722e,Cc1ccc(C[n+]2cnc(NN)cc2N2CCOCC2)cc1,anolyte,reduction,1,-2.1460034668161825,[-2.1460034668161825],58.600532940996246,,,pending,next_pareto_front
+pyridinium_1792fc51a56b,COCc1[nH]c2ccc(Cl)cc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.2022931735409657,[-2.2022931735409657],58.420300249277645,,,pending,next_pareto_front
+pyridinium_da23fc8304a4,Cc1ccc(C[n+]2[nH]c(C(C)(C)C)c(C#N)c2C(C)(C)C)cc1,anolyte,reduction,1,-2.2265327930763306,[-2.2265327930763306],57.33697548201282,,,pending,next_pareto_front
+pyridinium_3543f5254da1,Cc1ccc(C[n+]2cnc3c(ncn3CCC(N)=O)c2N)cc1,anolyte,reduction,1,-2.248170955612295,[-2.248170955612295],57.22630288413404,,,pending,next_pareto_front
+pyridinium_2ad78274efc7,Cc1ccc(C[n+]2cc(Cc3ccc(C#N)cc3)sc2N)cc1,anolyte,reduction,1,-2.2612574230661266,[-2.2612574230661266],56.138867199874966,,,pending,next_pareto_front
+pyridinium_883555082de1,Cc1ccc(C[n+]2c(C[C@@H]3CCCO3)[nH]c3cc(C)cnc32)cc1,anolyte,reduction,1,-2.2870034111510904,[-2.2870034111510904],55.90571885016031,,,pending,next_pareto_front
+pyridinium_cab1fd668b6a,Cc1ccc(C[n+]2ccn(C)c2Sc2ccc(N)c(N)n2)cc1,anolyte,reduction,1,-2.342252451373497,[-2.342252451373497],55.44116971375134,,,pending,next_pareto_front
+pyridinium_de2b71a68c7b,CCOC(=O)c1nsc2c(=O)[nH]c[n+](Cc3ccc(C)cc3)c12,anolyte,reduction,1,-2.4346885474878945,[-2.4346885474878945],54.992964460423885,,,pending,next_pareto_front
+pyridinium_7d5c0253dfdf,CC(=O)N1CCC[C@@H]1c1[nH]c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.459181340105715,[-2.459181340105715],54.539292870726854,,,pending,next_pareto_front
+pyridinium_6108e0212c47,CCCC[C@@H](O)Cc1n(C)c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.5062987024430186,[-2.5062987024430186],54.20353748606784,,,pending,next_pareto_front
+pyridinium_b1484ee8e777,Cc1ccc(C[n+]2c(C)n(CC(=O)N3CCCC3)c3ccccc32)cc1,anolyte,reduction,1,-2.5206902578247536,[-2.5206902578247536],53.02572425646632,,,pending,next_pareto_front
+pyridinium_2949cfc43ab0,Cc1ccc(C[n+]2c(N)n(CCc3cc(F)cc(F)c3)c3ncccc32)cc1,anolyte,reduction,1,-2.552789420726185,[-2.552789420726185],49.96482362340742,,,pending,next_pareto_front
+pyridinium_2a5fe3f6fea8,CCc1cc(C[C@H](CO)c2ccc(Cl)cc2)n(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.573539590506698,[-2.573539590506698],49.548323853169634,,,pending,next_pareto_front
+pyridinium_5ce8ce7503bb,Cc1ccc(C[n+]2c[nH]c3c2CCc2c(Br)cccc2N3C=O)cc1,anolyte,reduction,1,-2.5832102974891313,[-2.5832102974891313],48.354645750278486,,,pending,next_pareto_front
+pyridinium_2561731492c7,Cc1ccc(C[n+]2[nH]c(C)c(NC(=O)N[C@H](CO)c3ccc(Cl)cc3)c2C)cc1,anolyte,reduction,1,-2.641087626427179,[-2.641087626427179],46.945852607559786,,,complete,next_pareto_front
+quinone_0c4ceff9ed95,Cc1ccc(CNC2=C(Cl)C(=O)C(NCc3ccccc3)=C(Cl)C2=O)cc1,anolyte,reduction,2,-1.398092398630979,"[-1.0358624118744046, -1.7603223853875534]",129.69379026266915,,,pending,next_pareto_front
+nitroxide_4bd709675c68,Cc1ccc(CNc2ccccc2[C@@H]2CC(C)(C)[N+]([O-])C3(CCCCC3)C2)cc1,catholyte,oxidation,1,0.41438678912527394,[0.41438678912527394],66.40769381144501,,,pending,next_pareto_front
+mono-imide_bb703c6f8777,Cc1ccc(CN2C(=O)c3c(n4c(c(Br)c3=O)COCC4)C2=O)cc1,anolyte,reduction,1,-1.4002686074672965,[-1.4002686074672965],64.54408899213496,,,pending,next_pareto_front
+nitroxide_c787cb0bd922,Cc1ccc(CNc2cccc(N3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)c2)cc1,catholyte,oxidation,1,0.4507091092746123,[0.4507091092746123],66.24552285433487,,,pending,next_pareto_front
+pyridinium_d14d568876e0,COC[C@H](N)c1ccnc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.406974468336557,[-1.406974468336557],64.5324333290662,,,pending,next_pareto_front
+nitroxide_975613805891,Cc1ccc(COc2cccc(N3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)c2)cc1,catholyte,oxidation,1,0.48291786908521317,[0.48291786908521317],66.08479380553673,,,pending,next_pareto_front
+pyridinium_f17053806c7a,Cc1ccc(C[n+]2ccccc2C2=CC=CBN2)cc1,anolyte,reduction,1,-1.4846920216841681,[-1.4846920216841681],64.09844102399039,,,pending,next_pareto_front
+nitroxide_7226ace2fb34,CC1=CC(C)=[N+]2C1=C(N(Cc1ccc(C)cc1)C1CC(C)(C)N([O])C(C)(C)C1)c1c(C)cc(C)n1[B-]2(F)F,catholyte,oxidation,1,0.49167782542645,[0.49167782542645],50.237454723861276,,,complete,next_pareto_front
+pyridinium_b6cd4146acb3,Cc1ccc(C[n+]2c(C)sc(C(=O)O)c2C)cc1,anolyte,reduction,1,-1.619537844635488,[-1.619537844635488],63.915467273419345,,,complete,next_pareto_front
+pyridinium_a3dda8193415,Cc1ccc(C[n+]2c[nH]c(=O)c3c(C)nn(C)c32)cc1,anolyte,reduction,1,-1.650026559480466,[-1.650026559480466],62.86985286302661,,,pending,next_pareto_front
+pyridinium_5c2af324771e,Cc1ccc(C[n+]2cccnc2/N=C(\N)N(C)C)cc1,anolyte,reduction,1,-1.77442542915378,[-1.77442542915378],62.718023521144175,,,pending,next_pareto_front
+pyridinium_d62801cfe166,Cc1ccc(C[n+]2c(N)ccc3c(=O)cc(C)[nH]c32)cc1,anolyte,reduction,1,-1.832735296455212,[-1.832735296455212],61.28518248566533,,,pending,next_pareto_front
+pyridinium_7e839d295c16,CC(=O)[C@@H](C)CCc1cc[n+](Cc2ccc(C)cc2)cc1,anolyte,reduction,1,-1.8558584349812008,[-1.8558584349812008],60.99840945277689,,,pending,next_pareto_front
+pyridinium_6357c92aceaa,Cc1ccc(C[n+]2cc(N)c(NC(=O)C(C)C)n2C)cc1,anolyte,reduction,1,-1.9719451124910847,[-1.9719451124910847],60.314792387616144,,,pending,next_pareto_front
+pyridinium_65a14837f0cb,COC(=O)c1c(N)oc(C(C)C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.0716002502522315,[-2.0716002502522315],60.04884556953878,,,pending,next_pareto_front
+pyridinium_a3f6b657c66b,Cc1ccc(C[n+]2c([C@H](O)CC#N)cn3ccccc32)cc1,anolyte,reduction,1,-2.1263166476928745,[-2.1263166476928745],59.64699198896391,,,pending,next_pareto_front
+pyridinium_015cf61a4ff2,Cc1ccc(C[n+]2cc(C(=O)c3ccncc3)c(N)[nH]2)cc1,anolyte,reduction,1,-2.13588006941427,[-2.13588006941427],59.51612763585494,,,pending,next_pareto_front
+pyridinium_f6015ab0b23d,CNc1nc[n+](Cc2ccc(C)cc2)c2c1[nH]c1ccccc12,anolyte,reduction,1,-2.1576059862236434,[-2.1576059862236434],58.21827419587435,,,pending,next_pareto_front
+pyridinium_80131ecfdbdd,CCn1cc(NC(=O)OCCO)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.186361342202872,[-2.186361342202872],58.094478826732185,,,pending,next_pareto_front
+pyridinium_58af8acf6bd4,Cc1ccc(C[n+]2cnc(N)c3ncn(CCC(N)=O)c32)cc1,anolyte,reduction,1,-2.2228730922615796,[-2.2228730922615796],57.22630288413404,,,pending,next_pareto_front
+pyridinium_84189ec0c2dd,COc1cc(OC)c2c(c1)sc(N)[n+]2Cc1ccc(C)cc1,anolyte,reduction,1,-2.2287460170628037,[-2.2287460170628037],56.73579967730356,,,pending,next_pareto_front
+pyridinium_d60e416c58f6,Cc1ccc(C[n+]2coc(C(C)C)c2CSC(C)(C)C)cc1,anolyte,reduction,1,-2.240427328251826,[-2.240427328251826],56.36732883126511,,,pending,next_pareto_front
+pyridinium_69471bf265af,Cc1ccc(C[n+]2[nH]c(COc3ccccc3)c(CO)c2C)cc1,anolyte,reduction,1,-2.2564275528347935,[-2.2564275528347935],55.79120493050654,,,pending,next_pareto_front
+pyridinium_644d89ec13f4,Cc1ccc(C[n+]2c([C@H]3CCCCO3)[nH]c3nc(N)ccc32)cc1,anolyte,reduction,1,-2.2747671361576067,[-2.2747671361576067],55.79074038414612,,,pending,next_pareto_front
+pyridinium_7f98d110f319,COC(=O)Cc1[nH]c2nc(N)[nH]c(=O)c2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.304948696059,[-2.304948696059],55.22378024078938,,,pending,next_pareto_front
+pyridinium_2fe75647fe2a,COC(=O)Cc1nc2c(=O)[nH]c(N)[n+](Cc3ccc(C)cc3)c2[nH]1,anolyte,reduction,1,-2.3061869112207205,[-2.3061869112207205],55.223780240789374,,,pending,next_pareto_front
+pyridinium_5563af8eac8e,Cc1ccc(C[n+]2ccc(CN3CCC4(C3)OCCO4)n2C)cc1,anolyte,reduction,1,-2.3314514782832703,[-2.3314514782832703],55.21422376874164,,,pending,next_pareto_front
+pyridinium_2cf8401c8ae0,Cc1ccc(C[n+]2c(N[C@H](CC#N)c3ccccc3)ccn2C)cc1,anolyte,reduction,1,-2.39287961179798,[-2.39287961179798],54.874289837681616,,,pending,next_pareto_front
+pyridinium_3fa9e675d461,CCCn1c(CNc2ccc(C)cc2)cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.412495605141885,[-2.412495605141885],54.534410013757196,,,pending,next_pareto_front
+pyridinium_b283db5e8494,Cc1ccc(C[n+]2[nH]c(C)c(NC(=O)c3cccc(F)c3)c2C)cc1,anolyte,reduction,1,-2.4215456896999967,[-2.4215456896999967],54.10298205083603,,,pending,next_pareto_front
+pyridinium_b81c7d3c530f,Cc1ccc(C[n+]2c(N3CCO[C@H](C)C3)oc3ccc(N)cc32)cc1,anolyte,reduction,1,-2.4345075047422142,[-2.4345075047422142],54.10025180531668,,,pending,next_pareto_front
+pyridinium_87388b3d21a0,Cc1ccc(C[n+]2nocc2Cc2nn(C=O)c(=O)c(F)c2C)cc1,anolyte,reduction,1,-2.47366854703796,[-2.47366854703796],53.56964197341474,,,pending,next_pareto_front
+pyridinium_b71e192a826f,Cc1ccc(C[n+]2c(C[C@H](O)c3ccncc3)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.475914177517552,[-2.475914177517552],53.45212040693384,,,pending,next_pareto_front
+pyridinium_05066329b100,CCCCn1c(CC(C)(C)C)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.481737091777177,[-2.481737091777177],52.9134993936233,,,pending,next_pareto_front
+pyridinium_c5592f86cfb2,CCCCc1n(CCC(N)=O)c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.494253551798465,[-2.494253551798465],52.81506711943448,,,pending,next_pareto_front
+pyridinium_eecb7428fbbd,CCn1c(C[C@@H](C)C[C@H](C)O)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.496510654425947,[-2.496510654425947],52.70829174661517,,,pending,next_pareto_front
+pyridinium_508f49723e47,Cc1ccc(C[n+]2c(N)ccn2[C@H](C)C(=O)NCCn2cccn2)cc1,anolyte,reduction,1,-2.499716075413744,[-2.499716075413744],52.5083727523272,,,pending,next_pareto_front
+pyridinium_9e09ab0baa32,Cc1ccc(C[n+]2c(N)nc(NCc3cccc(Cl)c3)c3cn[nH]c32)cc1,anolyte,reduction,1,-2.5090555926362867,[-2.5090555926362867],49.92377944103565,,,pending,next_pareto_front
+pyridinium_89e403bafc7e,CCSCC[C@@H](C)N(C)C(=O)NCc1cn(C)[n+](Cc2ccc(C)cc2)c1,anolyte,reduction,1,-2.535442533560854,[-2.535442533560854],49.03648834964945,,,complete,next_pareto_front
+pyridinium_7446211cc017,Cc1ccc(C[n+]2cc3cc(-c4c[nH]nc4C=O)[nH]c(Br)c-3c2)cc1,anolyte,reduction,1,-2.546159438614268,[-2.546159438614268],48.44449551888075,,,pending,next_pareto_front
+pyridinium_9b715b5ff012,Cc1ccc(C[n+]2c[nH]c3c2NCc2c-3cc3c(c2Br)CNC3)cc1,anolyte,reduction,1,-2.5483749088234617,[-2.5483749088234617],48.440642969466204,,,pending,next_pareto_front
+pyridinium_8f5e0a7fc77d,CCc1c(CNC(=O)N2CCC[C@@H]2CSC)cn(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.5678506238764385,[-2.5678506238764385],47.98205632094838,,,complete,next_pareto_front
+pyridinium_3442bb0fefad,CNC(=O)NC(=O)[C@@H](C)Nc1ccn(Cc2ccccn2)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.57721738825785,[-2.57721738825785],47.48070520072971,,,complete,next_pareto_front
+pyridinium_4e385345af42,Cc1ccc(C[n+]2c(CNC(=O)NNC(=O)OC(C)(C)C)cn3ccsc32)cc1,anolyte,reduction,1,-2.583972669002833,[-2.583972669002833],46.73318421161483,,,complete,next_pareto_front
+pyridinium_005d21d6b04a,Cc1ccc(C[n+]2[nH]c3cc2NCc2cc(c(Br)c(=O)s2)CC3)cc1,anolyte,reduction,1,-2.6003922453528503,[-2.6003922453528503],46.66605344597763,,,pending,next_pareto_front
+pyridinium_820d38e47d3e,Cc1ccc(C[n+]2cc(Oc3nn4cnc(=O)c-4c(Br)s3)c[nH]2)cc1,anolyte,reduction,1,-2.6330419263176736,[-2.6330419263176736],46.509597532630586,,,pending,next_pareto_front
+quinone_117734671fe8,Cc1ccc(CN(Cc2ccccc2)C2=C(Cl)C(=O)C(N)=C(Cl)C2=O)cc1,anolyte,reduction,2,-1.2119095762500365,"[-0.7050905718861031, -1.7187285806139698]",129.6937902626691,,,pending,next_pareto_front
+nitroxide_cb93871ce054,Cc1ccc(CNc2ccc([C@@H]3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)cc2)cc1,catholyte,oxidation,1,0.40810362542106304,[0.40810362542106304],66.40769381144501,,,pending,next_pareto_front
+quinone_b2032353ccc7,C=CCn1cc(CCNC(=O)OC(C)(C)C)c2c1C(=O)C1=C(C2=O)S(=O)(=O)CCN1Cc1ccc(C)cc1,anolyte,reduction,2,-1.3409645514693693,"[-0.9486398169465247, -1.733289285992214]",97.16578410941821,,,complete,next_pareto_front
+nitroxide_37864b84a335,Cc1ccc(COc2ccc([C@@H]3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)cc2)cc1,catholyte,oxidation,1,0.40868655443773605,[0.40868655443773605],66.24617782003068,,,pending,next_pareto_front
+pyridinium_8fd31bf8b095,Cc1ccc(C[n+]2cccnc2)cc1,anolyte,reduction,1,-1.3840141213531751,[-1.3840141213531751],78.3158383433057,,,pending,next_pareto_front
+nitroxide_ac95f2589043,Cc1ccc(COc2ccccc2N2CC(C)(C)[N+]([O-])C3(CCCCC3)C2)cc1,catholyte,oxidation,1,0.4380500616898644,[0.4380500616898644],66.08479380553673,,,pending,next_pareto_front
+pyridinium_f2b082c07782,COC[C@@H](N)c1ccnc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.405001683946466,[-1.405001683946466],64.5324333290662,,,pending,next_pareto_front
+pyridinium_7c836fe0df6b,Cc1ccc(C[n+]2cc(C#N)ccc2OC(C)C)cc1,anolyte,reduction,1,-1.5444197420729324,[-1.5444197420729324],63.162625688708204,,,pending,next_pareto_front
+pyridinium_aa4b324d931e,COc1nc(OC)[n+](Cc2ccc(C)cc2)cc1C#N,anolyte,reduction,1,-1.5488106846059964,[-1.5488106846059964],62.7250690882224,,,pending,next_pareto_front
+pyridinium_3c10f7df580c,Cc1ccc(C[n+]2cc3c(Cl)cc(C)cc3[nH]2)cc1,anolyte,reduction,1,-1.7250979290765827,[-1.7250979290765827],62.5116179943302,,,pending,next_pareto_front
+pyridinium_c41dce5428cc,Cc1ccc(C[n+]2cc3c(Cl)cc(O)cc3[nH]2)cc1,anolyte,reduction,1,-1.729325510445051,[-1.729325510445051],62.22541337066908,,,pending,next_pareto_front
+pyridinium_a006e62fee88,CCOC(=O)c1c(C)sc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.7587706022786733,[-1.7587706022786733],61.84662226577142,,,pending,next_pareto_front
+pyridinium_7f1bc4cae4c0,Cc1ccc(C[n+]2cn(C)c(=O)c3cc(O)ccc32)cc1,anolyte,reduction,1,-1.8197878622995631,[-1.8197878622995631],61.1475974551254,,,pending,next_pareto_front
+pyridinium_49919086d228,Cc1ccc(C[n+]2cc(N)cn2CC(=O)NCCO)cc1,anolyte,reduction,1,-1.9329678239519126,[-1.9329678239519126],60.048307415469004,,,pending,next_pareto_front
+pyridinium_635a31efedd8,Cc1ccc(C[n+]2ccsc2CC[C@H](O)C(C)C)cc1,anolyte,reduction,1,-1.9618150069472904,[-1.9618150069472904],59.90161735567102,,,pending,next_pareto_front
+pyridinium_7dd07aa855a4,Cc1ccc(C[n+]2cc(C(=O)Cl)cn2CC(C)C)cc1,anolyte,reduction,1,-1.99216669821908,[-1.99216669821908],59.72142197172549,,,pending,next_pareto_front
+mono-imide_04e8d75dbfdd,Cc1ccc(CN2C(C)(C)CC(N3C(=O)c4cc5ccccc5cc4C3=O)CC2(C)C)cc1,anolyte,reduction,1,-2.0894728138373466,[-2.0894728138373466],59.21696769619198,,,pending,next_pareto_front
+pyridinium_0f595528c7dc,Cc1ccc(C[n+]2cc(NC(=O)[C@]3(C)CCCO3)c[nH]2)cc1,anolyte,reduction,1,-2.1133469889318803,[-2.1133469889318803],58.60104545781966,,,pending,next_pareto_front
+pyridinium_88e06ed5ce6a,Cc1ccc(C[n+]2cn(C)c3c2C(N)=NS(=O)(=O)N3)cc1,anolyte,reduction,1,-2.11350217841391,[-2.11350217841391],57.84359168428016,,,pending,next_pareto_front
+pyridinium_cb4c3090a608,Cc1ccc(C[n+]2cnc(NCC[C@@H](C)O)cc2Cl)cc1,anolyte,reduction,1,-2.125343442130543,[-2.125343442130543],57.78796684999916,,,pending,next_pareto_front
+pyridinium_327201d994c0,CCn1cc(NCc2ccccn2)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.1612639983504778,[-2.1612639983504778],57.712806680019774,,,pending,next_pareto_front
+pyridinium_b260fd0c7bd1,Cc1ccc(C[n+]2cc(NCc3cnn(C)c3C)cn2C)cc1,anolyte,reduction,1,-2.161886919657263,[-2.161886919657263],57.341882390085345,,,pending,next_pareto_front
+pyridinium_501607ddfa82,Cc1ccc(C[n+]2c(CC[C@@H](C)O)oc3cccc(N)c32)cc1,anolyte,reduction,1,-2.2022156113271194,[-2.2022156113271194],57.2219044134462,,,pending,next_pareto_front
+pyridinium_6506b151e28d,Cc1ccc(C[n+]2ccc(NC[C@@H]3CN(C)CCO3)nc2)cc1,anolyte,reduction,1,-2.2105667751930014,[-2.2105667751930014],56.97618005467947,,,pending,next_pareto_front
+pyridinium_d373134fb7c8,Cc1ccc(C[n+]2ccsc2N[C@@H]2C[C@@H](C)CC[C@H]2C)cc1,anolyte,reduction,1,-2.227422619922436,[-2.227422619922436],56.72523254019989,,,pending,next_pareto_front
+pyridinium_1248f32db4b9,Cc1ccc(C[n+]2c(C)nc(N3CCOCC3)c3cc[nH]c32)cc1,anolyte,reduction,1,-2.251532614511234,[-2.251532614511234],55.79074038414612,,,pending,next_pareto_front
+pyridinium_b0f8143ecefe,CCOCCNc1nc[n+](Cc2ccc(C)cc2)c2c1CCCC2,anolyte,reduction,1,-2.2624513120208576,[-2.2624513120208576],55.43944949468307,,,pending,next_pareto_front
+pyridinium_c847da1cc2a1,Cc1ccc(C[n+]2c(CCCCCl)[nH]c3cc(C)cnc32)cc1,anolyte,reduction,1,-2.2866082730033668,[-2.2866082730033668],55.16524194253479,,,pending,next_pareto_front
+pyridinium_c1580292f217,Cc1ccc(C[n+]2cn([C@@H]3CCCC[C@@H]3C#N)c3ccccc32)cc1,anolyte,reduction,1,-2.319713449203846,[-2.319713449203846],54.98551815932016,,,pending,next_pareto_front
+pyridinium_45375190e8fd,Cc1ccc(C[n+]2cccn2Cc2ccc(Cl)c(Cl)c2)cc1,anolyte,reduction,1,-2.3208682621771004,[-2.3208682621771004],54.78332378499369,,,pending,next_pareto_front
+pyridinium_7ec39864ed81,CCc1ccc(Oc2cc(NN)[n+](Cc3ccc(C)cc3)cn2)cc1,anolyte,reduction,1,-2.3382320181190153,[-2.3382320181190153],54.42986073500847,,,pending,next_pareto_front
+pyridinium_7a9657844fc6,Cc1ccc(C[n+]2c(C)c([C@@H](C)Nc3cccnc3C)cn2C)cc1,anolyte,reduction,1,-2.4053523351540207,[-2.4053523351540207],54.42499745224086,,,pending,next_pareto_front
+pyridinium_a28f44bba3fa,Cc1ccc(C[n+]2c(NC[C@@H]3CCOC3)oc3cccc(N)c32)cc1,anolyte,reduction,1,-2.4076354028911737,[-2.4076354028911737],54.10025180531668,,,pending,next_pareto_front
+pyridinium_4a9a7ade334f,Cc1ccc(C[n+]2cn([C@@H]3O[C@H](CO)[C@@H](O)[C@H]3O)cc2C(N)=O)cc1,anolyte,reduction,1,-2.4193172106715792,[-2.4193172106715792],53.03527273140524,,,pending,next_pareto_front
+pyridinium_7239ad7b441e,Cc1ccc(C[n+]2c(Cc3cccc(F)c3F)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.447645002481295,[-2.447645002481295],52.92791960409162,,,pending,next_pareto_front
+pyridinium_741152e8a0eb,CNC(=O)c1[nH]c[n+](Cc2ccc(C)cc2)c1C(=O)Nc1ccccn1,anolyte,reduction,1,-2.4488868008120335,[-2.4488868008120335],52.82381107733157,,,pending,next_pareto_front
+pyridinium_6d6384db87db,Cc1ccc(C[n+]2c[nH]c3c2-c2cc(Cl)ccc2C(C)(C)OC3)cc1,anolyte,reduction,1,-2.483848892945389,[-2.483848892945389],52.464893814106595,,,pending,next_pareto_front
+pyridinium_11eb7a2befd9,CNc1c(S(=O)(=O)c2ccccc2)c(N)[nH][n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.490347956234473,[-2.490347956234473],52.09917179600238,,,pending,next_pareto_front
+pyridinium_e459044af0e7,CCCCn1c(N)[n+](Cc2ccc(C)cc2)c2cc(Br)cnc21,anolyte,reduction,1,-2.490719846005959,[-2.490719846005959],50.4470930440712,,,pending,next_pareto_front
+pyridinium_7efc6043350e,CCN(CCC#N)S(=O)(=O)c1c(Cl)n(C)c[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.508291734920931,[-2.508291734920931],49.73534307206606,,,pending,next_pareto_front
+pyridinium_a782e94c9bb5,Cc1ccc(C[n+]2c(C[C@@H](C)C[C@H](C)Br)n(C)c3ccccc32)cc1,anolyte,reduction,1,-2.5431401468085824,[-2.5431401468085824],48.086739998530746,,,pending,next_pareto_front
+pyridinium_a3a673c303e3,Cc1ccc(C[n+]2cn3c(=O)cc(OCC(=O)C=O)c(Br)c3s2)cc1,anolyte,reduction,1,-2.5546933631048887,[-2.5546933631048887],46.269041585215966,,,pending,next_pareto_front
+pyridinium_9a659c0fb369,CC[C@H](CO)NC(=O)N[C@@H](c1cccc(F)c1)c1n(C)cc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.578562398215581,[-2.578562398215581],46.01104744088182,,,pending,next_pareto_front
+pyridinium_daa98310ae45,Cc1ccc(C[n+]2oc(C(=O)Nc3cccc(F)c3I)cc2C)cc1,anolyte,reduction,1,-2.6048814349924214,[-2.6048814349924214],44.06456935077587,,,pending,next_pareto_front
+quinone+pyridinium_c70c3b7278c9,Cc1ccc(C[n+]2c(C)ccc3c2C(=O)C=CC3=O)cc1,anolyte,reduction,2,-0.8655898205925041,"[-0.3231102530444332, -1.408069388140575]",123.13914480620947,,,pending,next_pareto_front
+nitroxide_f4957f2856f1,Cc1ccc(CNc2cccc([C@@H]3CC(C)(C)[N+]([O-])C4(CCCCC4)C3)c2)cc1,catholyte,oxidation,1,0.34770277399366023,[0.34770277399366023],66.40769381144501,,,pending,next_pareto_front
+quinone+pyridinium_564d9a9aaba0,CC1=CC(=O)c2c[n+](Cc3ccc(C)cc3)n(C)c2C1=O,anolyte,reduction,2,-1.171210638489356,"[-0.5302539803633408, -1.812167296615371]",122.2951949102508,,,pending,next_pareto_front
+quinone+pyridinium_af78de3fd4fe,CNC1=CC(=O)c2c(cc(C)c(C)[n+]2Cc2ccc(C)cc2)C1=O,anolyte,reduction,2,-1.1822264669663127,"[-0.7105653468206583, -1.6538875871119672]",112.05264990022893,,,pending,next_pareto_front
+mono-imide_85ee1f5fd0f0,CCn1c(F)c(NCc2ccc(C)cc2)c(=O)n2c(=O)c(=O)onc12,anolyte,reduction,1,-1.3721338045143057,[-1.3721338045143057],74.79573560990346,,,pending,next_pareto_front
+pyridinium_3d0d6a82ce5b,Cc1ccc(C[n+]2ccnc(NC[C@H](C)O)c2)cc1,anolyte,reduction,1,-1.3780514452701027,[-1.3780514452701027],64.53243332906617,,,pending,next_pareto_front
+pyridinium_76651c2b8e6b,Cc1ccc(C[n+]2cc(F)cc(C#CCO)c2N)cc1,anolyte,reduction,1,-1.5099638007122849,[-1.5099638007122849],62.57817437182716,,,pending,next_pareto_front
+pyridinium_abf1272c5218,CSc1nc2nc[n+](Cc3ccc(C)cc3)cc2[nH]1,anolyte,reduction,1,-1.547764768529305,[-1.547764768529305],62.570285298572415,,,pending,next_pareto_front
+pyridinium_cf0f7094dafd,Cc1ccc(C[n+]2cc3c(Cl)cccc3n2C)cc1,anolyte,reduction,1,-1.5865424218427506,[-1.5865424218427506],62.5116179943302,,,pending,next_pareto_front
+pyridinium_39eef20b67ff,Cc1ccc(C[n+]2cccc3c4cccnc4[nH]c32)cc1,anolyte,reduction,1,-1.6652103732194519,[-1.6652103732194519],62.13827586330592,,,pending,next_pareto_front
+pyridinium_02848e8bf4a8,Cc1ccc(C[n+]2cc3c(C)c(C=O)ccc3n2C)cc1,anolyte,reduction,1,-1.7221157743078948,[-1.7221157743078948],61.42395114169152,,,pending,next_pareto_front
+pyridinium_af0e4a89ecc1,Cc1ccc(C[n+]2cc3cc(O)c(C(C)C)cc3[nH]2)cc1,anolyte,reduction,1,-1.8042128491470066,[-1.8042128491470066],61.14145970672224,,,pending,next_pareto_front
+pyridinium_9d88ae349816,COc1cc(OC)[n+](Cc2ccc(C)cc2)c(SC)n1,anolyte,reduction,1,-1.923188080530963,[-1.923188080530963],59.77549996846595,,,pending,next_pareto_front
+pyridinium_e11a7213ea3e,CSc1cc(N)[n+](Cc2ccc(C)cc2)c(SC)n1,anolyte,reduction,1,-1.9779952907047118,[-1.9779952907047118],59.63491463636084,,,pending,next_pareto_front
+pyridinium_f019b9dc01cb,CCC[C@@H]1Nc2c(ccc[n+]2Cc2ccc(C)cc2)NC1=O,anolyte,reduction,1,-2.0034531147466623,[-2.0034531147466623],59.11652401996861,,,pending,next_pareto_front
+pyridinium_b79fdefdac61,CCCCNc1nc[n+](Cc2ccc(C)cc2)c2[nH]ncc12,anolyte,reduction,1,-2.046539614271751,[-2.046539614271751],59.11600244691679,,,pending,next_pareto_front
+pyridinium_973571743794,CCCCNc1ccc(N)c(OC)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.10542170032204,[-2.10542170032204],58.595408265783504,,,pending,next_pareto_front
+pyridinium_0d5a54d0d669,Cc1ccc(C[n+]2c(N)ccc3nc([C@@H](C)C(C)C)[nH]c32)cc1,anolyte,reduction,1,-2.115296083393332,[-2.115296083393332],57.46335015407283,,,pending,next_pareto_front
+pyridinium_97017b827907,Cc1ccc(C[n+]2cc(NC(=O)Cn3cccn3)cn2C)cc1,anolyte,reduction,1,-2.1286398479096533,[-2.1286398479096533],57.34728095910403,,,pending,next_pareto_front
+pyridinium_4304f9e93553,Cc1ccc(C[n+]2cc(NC(=O)[C@@H]3CC=CCC3)cn2C)cc1,anolyte,reduction,1,-2.141877292899153,[-2.141877292899153],57.342373127085736,,,pending,next_pareto_front
+pyridinium_4ebc08a58216,Cc1ccc(C[n+]2cc([C@@H](O)[C@@]3(C#N)CCOC3)cn2C)cc1,anolyte,reduction,1,-2.156325397962064,[-2.156325397962064],57.101454185776355,,,pending,next_pareto_front
+pyridinium_7d8ec6fdd616,CCCC(=O)Nc1cc[n+](Cc2ccc(C)cc2)n1[C@H](C)CC,anolyte,reduction,1,-2.1571940084140806,[-2.1571940084140806],56.85193677345142,,,pending,next_pareto_front
+pyridinium_a47f7328a493,Cc1ccc(C[n+]2cn(C)c3c2N(C)S(=O)(=O)N=C3N)cc1,anolyte,reduction,1,-2.168601961901004,[-2.168601961901004],56.14392400326184,,,pending,next_pareto_front
+pyridinium_3d3bce1f858c,CCCn1cc[n+](Cc2ccc(C)cc2)c1CC(=O)c1ccco1,anolyte,reduction,1,-2.1815425860258983,[-2.1815425860258983],55.79120493050654,,,pending,next_pareto_front
+pyridinium_4bdf2c0c299d,Cc1ccc(C[n+]2coc(C)c2CNC(=O)c2nccn2C)cc1,anolyte,reduction,1,-2.230618342942762,[-2.230618342942762],55.56265721053788,,,pending,next_pareto_front
+pyridinium_c074f558ee0a,Cc1ccc(C[n+]2cn(C)c3ccc(OC(=O)CCl)cc32)cc1,anolyte,reduction,1,-2.256983927123656,[-2.256983927123656],55.058714707590916,,,pending,next_pareto_front
+pyridinium_1214028aade3,COCCNC(=O)NCc1oc(C)c(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.301677645806194,[-2.301677645806194],54.76429390732087,,,pending,next_pareto_front
+pyridinium_d635e3e9d0e4,C=CC(=O)N[C@@H](C)c1n(C)c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.3105930595920654,[-2.3105930595920654],54.539292870726854,,,pending,next_pareto_front
+pyridinium_1ba29b1d60e4,CCS(=O)(=O)CC(=O)Nc1cc(C)[n+](Cc2ccc(C)cc2)[nH]1,anolyte,reduction,1,-2.376510943584435,[-2.376510943584435],54.31888519762694,,,pending,next_pareto_front
+pyridinium_bfef8bf1eb29,Cc1ccc(C[n+]2c[nH]cc2C(F)(F)C(F)(F)C(F)(F)F)cc1,anolyte,reduction,1,-2.382092662686773,[-2.382092662686773],53.79414668805156,,,pending,next_pareto_front
+pyridinium_739ee760173c,CCc1c(NCc2ccc(Cl)o2)cn(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.386753922146454,[-2.386753922146454],53.40653306211974,,,pending,next_pareto_front
+pyridinium_663b1dd77509,Cc1ccc(C[n+]2ccc([C@@H](O)CNc3cnccc3C#N)cc2)cc1,anolyte,reduction,1,-2.3919008122720697,[-2.3919008122720697],53.347003368559854,,,pending,next_pareto_front
+pyridinium_7ce40d7ca7dc,Cc1ccc(C[n+]2c(N[C@@H]3C[C@H]4CC[C@@H]3C4)oc3cc(N)ccc32)cc1,anolyte,reduction,1,-2.393378627635684,[-2.393378627635684],53.02572425646632,,,pending,next_pareto_front
+pyridinium_1d024a9094cf,Cc1ccc(C[n+]2c(NN)nc(NCc3ccco3)c3nc[nH]c32)cc1,anolyte,reduction,1,-2.4107919975322147,[-2.4107919975322147],52.823394632732345,,,pending,next_pareto_front
+pyridinium_2c67cba7860e,Cc1ccc(C[n+]2c(C/C(=N\N)c3ccccc3)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.4452874685666757,[-2.4452874685666757],52.30190022082886,,,pending,next_pareto_front
+pyridinium_fba3263b32a4,Cc1ccc(C[n+]2c(CN(C)c3ncccn3)n(C)c3ccccc32)cc1,anolyte,reduction,1,-2.4477476686988666,[-2.4477476686988666],51.997084338026596,,,pending,next_pareto_front
+pyridinium_0964906ef339,Cc1ccc(C[n+]2c(C[C@@H](O)C(F)(F)F)n(C)c3ccc(C)cc32)cc1,anolyte,reduction,1,-2.482399888926011,[-2.482399888926011],51.50406849155438,,,pending,next_pareto_front
+pyridinium_fae4f57eb71f,Cc1ccc(C[n+]2ccccc2SCC(=O)c2cc3ccccc3o2)cc1,anolyte,reduction,1,-2.4832818427530583,[-2.4832818427530583],50.43010199368738,,,pending,next_pareto_front
+pyridinium_eca889b1eb31,Cc1ccc(C[n+]2c(C)nc(NCCCn3cc(C)cn3)c3cc[nH]c32)cc1,anolyte,reduction,1,-2.487755117694178,[-2.487755117694178],50.33397213635453,,,complete,next_pareto_front
+pyridinium_4bff8d6780cf,Cc1ccc(C[n+]2c(CCNC=O)n(Cc3ccccc3)c3ccccc32)cc1,anolyte,reduction,1,-2.501578250856255,[-2.501578250856255],49.49708047145415,,,complete,next_pareto_front
+pyridinium_e00806e753c6,Cc1ccc(C[n+]2c([C@@H](C)NC(=O)Nc3nc(C)cs3)[nH]c3ccccc32)cc1,anolyte,reduction,1,-2.5019431936671026,[-2.5019431936671026],47.56184676235493,,,complete,next_pareto_front
+pyridinium_6554f0c692d4,Cc1ccc(C[n+]2cc(Cl)n(C)c2CS[C@H](C)c2cc(F)ccc2F)cc1,anolyte,reduction,1,-2.515982415941835,[-2.515982415941835],47.44380723541998,,,pending,next_pareto_front
+pyridinium_886671ac4e58,Cc1ccc(C[n+]2ccn(C)c2[C@H](NC(=O)c2ccsc2)c2ccc(Cl)cc2)cc1,anolyte,reduction,1,-2.5777983194202534,[-2.5777983194202534],45.123301269546495,,,pending,next_pareto_front
+pyridinium_50d1247ed3bb,COCc1cc(CNC(=O)N2CCC[C@@H]2c2c(C)[nH][n+](Cc3ccc(C)cc3)c2C)ccc1F,anolyte,reduction,1,-2.586493047856493,[-2.586493047856493],43.05002384544146,,,pending,next_pareto_front
+pyridinium_f64a843ffc22,Cc1ccc(C[n+]2c(S(=O)(=O)NCCOc3ccc(Br)cc3)cn(C)c2C)cc1,anolyte,reduction,1,-2.5950244608029607,[-2.5950244608029607],42.11466993722607,,,complete,next_pareto_front
+quinone+pyridinium_921ccaf50b5d,CNC1=CC(=O)c2cc[n+](Cc3ccc(C)cc3)cc2C1=O,anolyte,reduction,2,-1.084382770162847,"[-0.6208099004943506, -1.5479556398313434]",119.03331258668236,,,pending,next_pareto_front
+nitroxide_0aa9338b2d9f,Cc1ccc(COc2ccccc2[C@@H]2CC(C)(C)[N+]([O-])C3(CCCCC3)C2)cc1,catholyte,oxidation,1,0.33986132308928063,[0.33986132308928063],66.24617782003067,,,pending,next_pareto_front
+quinone+pyridinium_bbfce5d1672e,Cc1ccc(C[n+]2c3n4c(cc5c4c2=C(Br)C(=O)C5=O)C=CN3)cc1,anolyte,reduction,2,-1.1649452129786368,"[-0.47929364941228414, -1.8505967765449896]",97.07006276739823,,,pending,next_pareto_front
+pyridinium_656757d692ca,Cc1ccc(C[n+]2ccn3ccnc3c2)cc1,anolyte,reduction,1,-1.2865749353950378,[-1.2865749353950378],70.29712307968606,,,pending,next_pareto_front
+pyridinium_99f0e5059439,Cc1ccc(C[n+]2cc3ccccc3cn2)cc1,anolyte,reduction,1,-1.299148429538036,[-1.299148429538036],68.32180121331056,,,pending,next_pareto_front
+pyridinium_b75b4ae34ffe,Cc1ccc(C[n+]2[nH]cc3cc[nH]c(=S)c32)cc1,anolyte,reduction,1,-1.3085484233852185,[-1.3085484233852185],64.84328666010472,,,pending,next_pareto_front
+pyridinium_23aa6c512554,Cc1ccc(C[n+]2ccc3cccc(Cl)c3c2)cc1,anolyte,reduction,1,-1.3339136000649887,[-1.3339136000649887],62.95269682285224,,,pending,next_pareto_front
+pyridinium_6c33264d3771,C=C(C)C[C@@H](O)c1nccc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.3586357550484536,[-1.3586357550484536],62.863954312067364,,,pending,next_pareto_front
+pyridinium_27c8feb6f296,COc1ncc(C#N)c(OC)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.360222732371767,[-1.360222732371767],62.72506908822241,,,pending,next_pareto_front
+pyridinium_6399d7cae677,CSc1nc2c(cnc[n+]2Cc2ccc(C)cc2)[nH]1,anolyte,reduction,1,-1.5030415924884437,[-1.5030415924884437],62.570285298572436,,,pending,next_pareto_front
+pyridinium_e4754b1cc42c,CCC(=O)[C@@H](C)Cc1co[n+](Cc2ccc(C)cc2)c1,anolyte,reduction,1,-1.541929476254154,[-1.541929476254154],62.42469539447924,,,pending,next_pareto_front
+pyridinium_018f23c31691,Cc1ccc(C[n+]2c(Cl)ccc3c2CNCC3)cc1,anolyte,reduction,1,-1.559937834939774,[-1.559937834939774],62.21905735296014,,,pending,next_pareto_front
+pyridinium_679fc63542ea,Cc1ccc(C[n+]2cnc(Cl)c(NC=O)c2N)cc1,anolyte,reduction,1,-1.618021801165014,[-1.618021801165014],61.653986458406806,,,pending,next_pareto_front
+pyridinium_1f863d3093b3,Cc1ccc(C[n+]2cccc(CNc3ncco3)c2)cc1,anolyte,reduction,1,-1.6962503880968143,[-1.6962503880968143],61.28518248566533,,,pending,next_pareto_front
+pyridinium_b2c99dbcbde3,CCCCc1oc2cccnc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.7156479369623412,[-1.7156479369623412],61.14145970672225,,,pending,next_pareto_front
+pyridinium_e4db8384c52b,COCC(=O)CCc1cc[n+](Cc2ccc(C)cc2)cc1,anolyte,reduction,1,-1.745970508109167,[-1.745970508109167],60.725863132740095,,,pending,next_pareto_front
+pyridinium_c790b3ff26fc,CCCNC(=S)Nc1occ[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-1.7820191763457842,[-1.7820191763457842],59.90697306651118,,,pending,next_pareto_front
+pyridinium_06d750ba5f40,Cc1ccc(C[n+]2c(C(C)C)c(C=O)c(Cl)n2C)cc1,anolyte,reduction,1,-1.904286172168213,[-1.904286172168213],59.72142197172549,,,pending,next_pareto_front
+pyridinium_402c1f516e86,Cc1ccc(C[n+]2c(C)csc2Cc2ccccn2)cc1,anolyte,reduction,1,-1.9218908666953212,[-1.9218908666953212],59.24236113155742,,,pending,next_pareto_front
+pyridinium_34802c6cf496,CNc1nc2nc[n+](Cc3ccc(C)cc3)c(N(C)C)c2[nH]1,anolyte,reduction,1,-2.032668366027792,[-2.032668366027792],58.98745517390678,,,pending,next_pareto_front
+pyridinium_1710588b5c10,Cc1ccc(C[n+]2c(N)cc(C)n2C(=O)OC(C)(C)C)cc1,anolyte,reduction,1,-2.0645015236550535,[-2.0645015236550535],58.34386834467371,,,pending,next_pareto_front
+pyridinium_92b484086585,CCOC(=O)c1c(N)[nH][n+](Cc2ccc(C)cc2)c1SC,anolyte,reduction,1,-2.09531090825476,[-2.09531090825476],57.83859853892474,,,pending,next_pareto_front
+pyridinium_920ad6bef264,Cc1ccc(C[n+]2cn(CCC(N)=O)c3ncnc(N)c32)cc1,anolyte,reduction,1,-2.1312254893891804,[-2.1312254893891804],57.22630288413404,,,pending,next_pareto_front
+pyridinium_b740a53f0179,Cc1ccc(C[n+]2cc(NC(=O)[C@@H]3CCC(=O)N3)cn2C)cc1,anolyte,reduction,1,-2.131619889598369,[-2.131619889598369],56.98150998048514,,,pending,next_pareto_front
+pyridinium_a916b841bb12,CCCNc1cc[n+](Cc2ccc(C)cc2)c(C(C)(C)OC)n1,anolyte,reduction,1,-2.1450827800799743,[-2.1450827800799743],56.85193677345142,,,pending,next_pareto_front
+pyridinium_0182127bcc07,Cc1ccc(C[n+]2cc(N)c(NC(=O)c3cccc(C)c3)[nH]2)cc1,anolyte,reduction,1,-2.166710269284522,[-2.166710269284522],56.025856480058835,,,pending,next_pareto_front
+pyridinium_585184aeb1c9,Cc1ccc(C[n+]2cnc(N(C)C[C@@H](C)O)c3cnn(C)c32)cc1,anolyte,reduction,1,-2.1676337688040803,[-2.1676337688040803],55.44403698277213,,,pending,next_pareto_front
+pyridinium_f9856ce32887,Cc1ccc(C[n+]2cc(Nc3ccc(Cl)cc3N)cn2C)cc1,anolyte,reduction,1,-2.1680897374171764,[-2.1680897374171764],55.28221484897466,,,pending,next_pareto_front
+pyridinium_5a617674feb4,Cc1ccc(C[n+]2cc(COc3cccc(F)c3)sc2N)cc1,anolyte,reduction,1,-2.193719649214472,[-2.193719649214472],55.10252233350624,,,pending,next_pareto_front
+pyridinium_4bf0fb0c5a4a,Cc1ccc(C[n+]2c(NC(=O)c3cc(Cl)c[nH]3)ccn2C)cc1,anolyte,reduction,1,-2.234250692075875,[-2.234250692075875],55.058262279288364,,,pending,next_pareto_front
+pyridinium_3e5f50cfb77e,Cc1ccc(C[n+]2cccn2[C@@H](C)C(=O)N2CCSCC2)cc1,anolyte,reduction,1,-2.253667543271149,[-2.253667543271149],54.983036507049135,,,pending,next_pareto_front
+pyridinium_72fef4c867e3,COC(OC)c1csc(N2CCCC2)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.279724317333603,[-2.279724317333603],54.64671453840577,,,pending,next_pareto_front
+pyridinium_e5fccaa74d9d,Cc1ccc(C[n+]2c(Cc3ccsc3)[nH]c3cc(C)cnc32)cc1,anolyte,reduction,1,-2.299529498035554,[-2.299529498035554],54.536518412914475,,,pending,next_pareto_front
+pyridinium_759765cf4ae8,C=Cn1cc[n+](Cc2ccc(C)cc2)c1[C@H](O)c1ccc(OC)cc1,anolyte,reduction,1,-2.30872234684648,[-2.30872234684648],54.43030289472199,,,pending,next_pareto_front
+pyridinium_a49c530fcd05,CC[C@H](O)c1n(CC(C)C)c2ccccc2[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.3426198491106334,[-2.3426198491106334],54.20353748606784,,,pending,next_pareto_front
+pyridinium_54e7641ca85e,Cc1ccc(C[n+]2cccn2C[C@H](C)Nc2nc3ccccc3o2)cc1,anolyte,reduction,1,-2.3723589334622375,[-2.3723589334622375],53.13379091692576,,,pending,next_pareto_front
+pyridinium_d304eac23688,CNc1c(N)c(NCCc2ccccc2)nc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.383129854206345,[-2.383129854206345],53.0253046221683,,,pending,next_pareto_front
+pyridinium_5a98950be8b6,CCc1c(NCc2c(C)nn(C)c2C)cn(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.407871671104658,[-2.407871671104658],52.605664110515065,,,pending,next_pareto_front
+pyridinium_a55d8692af20,CCC(CC)n1ccc(C[C@]2(O)CCSC2)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.4184309877018677,[-2.4184309877018677],51.88735866386033,,,pending,next_pareto_front
+pyridinium_9e8d11bb3f32,CCn1c(C[C@H](O)c2ccoc2)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.440284781714581,[-2.440284781714581],51.69659852356715,,,pending,next_pareto_front
+pyridinium_5d448c4f02e2,CCc1cc(C[C@H](O)c2ccc(Cl)cn2)n(C)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.4483141990640434,[-2.4483141990640434],50.77220857389336,,,pending,next_pareto_front
+pyridinium_bd1cf0adb345,Cc1ccc(C[n+]2c(C)c(CNc3nc(Cl)ncc3F)c(C)n2C)cc1,anolyte,reduction,1,-2.4597968800371746,[-2.4597968800371746],50.393500999092026,,,pending,next_pareto_front
+pyridinium_5eb208ca1779,CCc1c(Nc2cc(=O)c(Cl)cs2)[nH]c(N)[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.470417904580245,[-2.470417904580245],50.29571711603989,,,pending,next_pareto_front
+pyridinium_e0ae88d6eb19,CCCn1c(CCC[C@@H](Cl)CC)[n+](Cc2ccc(C)cc2)c2ccccc21,anolyte,reduction,1,-2.4857461818101,[-2.4857461818101],49.544293746970396,,,complete,next_pareto_front
+pyridinium_fa77f6062b7f,Cc1ccc(C[n+]2cc(CNc3cc4c(cc3Cl)OCCO4)c(C)n2C)cc1,anolyte,reduction,1,-2.486530416434107,[-2.486530416434107],48.213901647926825,,,complete,next_pareto_front
+pyridinium_e5ae7738a670,Cc1ccc(C[n+]2c(C)cc(C)n2CC(=O)NNC(=O)NCc2ccsc2)cc1,anolyte,reduction,1,-2.487876881074044,[-2.487876881074044],47.060432695643115,,,complete,next_pareto_front
+pyridinium_d52e8987f1f6,CC[C@@H](NC(=O)Nc1cn(CCOC)[n+](Cc2ccc(C)cc2)c1)c1cccs1,anolyte,reduction,1,-2.500704761085217,[-2.500704761085217],46.97563912321854,,,complete,next_pareto_front
+pyridinium_6778f8b7716b,COc1ccccc1[C@H](Nc1nccnc1C#N)c1cccc[n+]1Cc1ccc(C)cc1,anolyte,reduction,1,-2.5150369083930855,[-2.5150369083930855],46.25051752048992,,,pending,next_pareto_front
+pyridinium_b985593cc35b,Cc1ccc(C[n+]2ccccc2CCNC(=O)CCC(=O)c2ccc(Cl)s2)cc1,anolyte,reduction,1,-2.5159013786324067,[-2.5159013786324067],45.81841378812053,,,complete,next_pareto_front
+pyridinium_97d002e714b6,Cc1ccc(C[n+]2c(CCOC(=O)/C=C/c3ccnc(Cl)c3)sc3ccccc32)cc1,anolyte,reduction,1,-2.525956046883948,[-2.525956046883948],44.1572060336517,,,complete,next_pareto_front
+pyridinium_84433d84d596,Cc1ccc(C[n+]2cc[nH]c2CNC(=O)Nc2cc(N3CCCS3(=O)=O)ccc2F)cc1,anolyte,reduction,1,-2.5541540100603015,[-2.5541540100603015],43.543393378782376,,,pending,next_pareto_front
+pyridinium_b9d63836c4f5,Cc1ccc(C[n+]2ccn(Cc3ccccc3)c2CCNC(=O)N[C@@H]2CCC[C@]2(C)CO)cc1,anolyte,reduction,1,-2.574203390846378,[-2.574203390846378],43.32581824750462,,,complete,next_pareto_front
+pyridinium_d283c9d3bd52,Cc1ccc(C[n+]2c(NCCNC(=O)Nc3cccc(C)c3)cc(N3CCOCC3)nc2C)cc1,anolyte,reduction,1,-2.5746293530683033,[-2.5746293530683033],42.367854606239575,,,complete,next_pareto_front
+quinone+pyridinium_860ca892f760,Cc1ccc(C[n+]2ccc3c(c2)C(=O)c2ccncc2C3=O)cc1,anolyte,reduction,2,-0.8699493082731351,"[-0.39824624645189033, -1.3416523700943799]",113.48745522833262,,,pending,next_pareto_front
+nitroxide_dd8fe6da4cbe,CCOC(=O)C1=C(C)N(Cc2ccc(C)cc2)C(C)=C(C(=O)OCC)C1C1=CN([O])c2ccccc2N1[O],catholyte,oxidation,1,-1.9414398836888722,[-1.9414398836888722],50.607695240233724,,,complete,next_pareto_front
+quinone+pyridinium_97738822b164,CNC1=CC(=O)C(=O)c2cc(C)c(C)[n+](Cc3ccc(C)cc3)c21,anolyte,reduction,2,-0.9421661856013088,"[-0.506240309234272, -1.3780920619683457]",112.05264990022893,,,pending,next_pareto_front
+quinone+pyridinium_d9f325719d60,Cc1ccc(C[n+]2ccc3c(c2)C(=O)C(NCCO)=CC3=O)cc1,anolyte,reduction,2,-1.080572353086609,"[-0.6045365188947471, -1.5566081872784707]",111.59263090221032,,,pending,next_pareto_front
+pyridinium_26e75b318603,Cc1ccc(C[n+]2ccccn2)cc1,anolyte,reduction,1,-1.132449214494045,[-1.132449214494045],78.3158383433057,,,pending,next_pareto_front
+pyridinium_8276b0d4d761,Cc1ccc(C[n+]2ccc(C(N)=O)cc2)cc1,anolyte,reduction,1,-1.2209533910354367,[-1.2209533910354367],69.74829840566572,,,pending,next_pareto_front

@@ -1,0 +1,16 @@
+{
+  "id": "mono-imide_b799393069cb",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.4330057436964125,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -1.397798699726991,
+      "baseline_potential_V_vs_Fc": -1.5356492238133796,
+      "potential_shift_V": 0.13785052408638876
+    }
+  ],
+  "deferred_states": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "quinone+pyridinium_af78de3fd4fe",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.4330057450715685,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -0.636025657364371,
+      "baseline_potential_V_vs_Fc": -0.7105653468206583,
+      "potential_shift_V": 0.0745396894562873
+    },
+    {
+      "from_delta": -1,
+      "to_delta": -2,
+      "potential_V_vs_Fc": -1.6148365173939965,
+      "baseline_potential_V_vs_Fc": -1.6538875871119672,
+      "potential_shift_V": 0.03905106971797068
+    }
+  ],
+  "deferred_states": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "quinone_cf772049e177",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.433005746737763,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -0.9487677408906166,
+      "baseline_potential_V_vs_Fc": -0.9707422573337681,
+      "potential_shift_V": 0.021974516443151515
+    },
+    {
+      "from_delta": -1,
+      "to_delta": -2,
+      "potential_V_vs_Fc": -1.8911642527236836,
+      "baseline_potential_V_vs_Fc": -1.8783927035547094,
+      "potential_shift_V": -0.012771549168974161
+    }
+  ],
+  "deferred_states": []
+}

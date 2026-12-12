@@ -1,0 +1,84 @@
+{
+  "id": "quinone_92856a21ff2f",
+  "smiles": "Cc1ccc(COc2ccc([N+](=O)[O-])c3c2C(=O)C=CC3=O)cc1",
+  "descriptors": {
+    "mol_weight_g_mol": 323.30400000000003,
+    "cLogP": 3.4174200000000026,
+    "tpsa_A2": 86.50999999999999,
+    "formal_charge": 0,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0
+    },
+    "reduction": {
+      "assumed_electrons": 2,
+      "theoretical_mAh_g": 165.79739901369058
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 159.8585279236605,
+    "mass_g_mol": 335.31500000000005,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 2,
+    "site_loading_mmol_g": 2.9822704024573903,
+    "counterion_smiles": null,
+    "added_counterions": 0
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 159.8585279236605,
+      "mass_g_mol": 335.31500000000005,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 2,
+      "site_loading_mmol_g": 2.9822704024573903,
+      "counterion_smiles": null,
+      "added_counterions": 0,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "quinone_92856a21ff2f",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "pending",
+  "reorganization": {
+    "status": "pending"
+  }
+}

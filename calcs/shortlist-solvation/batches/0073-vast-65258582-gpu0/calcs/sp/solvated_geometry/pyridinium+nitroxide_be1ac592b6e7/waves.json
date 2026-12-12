@@ -1,0 +1,23 @@
+{
+  "id": "pyridinium+nitroxide_be1ac592b6e7",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.433005744969705,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -2.129842407968681,
+      "baseline_potential_V_vs_Fc": -1.6858785016156617,
+      "potential_shift_V": -0.4439639063530194
+    },
+    {
+      "from_delta": 0,
+      "to_delta": 1,
+      "potential_V_vs_Fc": 1.111873546589777,
+      "baseline_potential_V_vs_Fc": 1.0112942303021555,
+      "potential_shift_V": 0.10057931628762162
+    }
+  ],
+  "deferred_states": []
+}

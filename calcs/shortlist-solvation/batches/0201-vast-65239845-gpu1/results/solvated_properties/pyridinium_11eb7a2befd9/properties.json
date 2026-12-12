@@ -1,0 +1,84 @@
+{
+  "id": "pyridinium_11eb7a2befd9",
+  "smiles": "CNc1c(S(=O)(=O)c2ccccc2)c(N)[nH][n+]1Cc1ccc(C)cc1",
+  "descriptors": {
+    "mol_weight_g_mol": 357.4590000000002,
+    "cLogP": 2.11562,
+    "tpsa_A2": 91.85999999999999,
+    "formal_charge": 1,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0
+    },
+    "reduction": {
+      "assumed_electrons": 1,
+      "theoretical_mAh_g": 74.97777687891785
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 52.09917179600238,
+    "mass_g_mol": 514.4320000000002,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 1,
+    "site_loading_mmol_g": 1.943891515302313,
+    "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+    "added_counterions": 1
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 52.09917179600238,
+      "mass_g_mol": 514.4320000000002,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 1,
+      "site_loading_mmol_g": 1.943891515302313,
+      "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+      "added_counterions": 1,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "pyridinium_11eb7a2befd9",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "pending",
+  "reorganization": {
+    "status": "pending"
+  }
+}

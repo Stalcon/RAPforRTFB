@@ -1,0 +1,16 @@
+{
+  "id": "mono-imide+pyridinium_d7b0b13176b5",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.433005741528177,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -1.7078533269814216,
+      "baseline_potential_V_vs_Fc": -2.800915662679472,
+      "potential_shift_V": 1.0930623356980504
+    }
+  ],
+  "deferred_states": []
+}

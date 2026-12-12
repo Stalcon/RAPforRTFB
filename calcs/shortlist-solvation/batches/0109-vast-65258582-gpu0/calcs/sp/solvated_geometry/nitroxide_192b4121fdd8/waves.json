@@ -1,0 +1,16 @@
+{
+  "id": "nitroxide_192b4121fdd8",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.433005747923744,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": 1,
+      "potential_V_vs_Fc": 0.6926674129681487,
+      "baseline_potential_V_vs_Fc": 0.5674304410968034,
+      "potential_shift_V": 0.1252369718713453
+    }
+  ],
+  "deferred_states": []
+}

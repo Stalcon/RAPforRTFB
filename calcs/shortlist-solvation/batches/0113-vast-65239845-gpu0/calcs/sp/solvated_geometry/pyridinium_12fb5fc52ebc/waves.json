@@ -1,0 +1,16 @@
+{
+  "id": "pyridinium_12fb5fc52ebc",
+  "energy_basis": "electronic",
+  "geometry_source": "xtb_alpb",
+  "Fc_oxidized_minus_reduced_eV": 4.433005744613183,
+  "waves": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -2.2284822181864,
+      "baseline_potential_V_vs_Fc": -2.252595031124656,
+      "potential_shift_V": 0.024112812938255956
+    }
+  ],
+  "deferred_states": []
+}

@@ -1,0 +1,165 @@
+{
+  "id": "quinone_67083f4e05e7",
+  "smiles": "COC(=O)CCCN(Cc1ccc(C)cc1)C1=CC(=O)c2ccccc2C1=O",
+  "descriptors": {
+    "mol_weight_g_mol": 377.44000000000017,
+    "cLogP": 3.713320000000003,
+    "tpsa_A2": 63.68,
+    "formal_charge": 0,
+    "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+  },
+  "molecular_capacity": {
+    "scope": "single molecule; assumes all adjacent manifest states are accessible",
+    "oxidation": {
+      "assumed_electrons": 0,
+      "theoretical_mAh_g": 0.0,
+      "electrons_inside_screening_window": 0,
+      "estimated_window_mAh_g": 0.0,
+      "estimated_repeat_window_mAh_g": 0.0
+    },
+    "reduction": {
+      "assumed_electrons": 2,
+      "theoretical_mAh_g": 142.0171743607519,
+      "electrons_inside_screening_window": 2,
+      "estimated_window_mAh_g": 142.0171743607519,
+      "estimated_repeat_window_mAh_g": 137.63724394268394
+    }
+  },
+  "ideal_repeat": {
+    "capacity_ceiling_mAh_g": 137.63724394268394,
+    "mass_g_mol": 389.4510000000002,
+    "scope": "declared composition and full assumed electron utilization",
+    "model": "fully_grafted_para_vinylbenzyl",
+    "grafts_per_repeat": 1,
+    "electrons_per_graft": 2,
+    "site_loading_mmol_g": 2.567717119740351,
+    "counterion_smiles": null,
+    "added_counterions": 0
+  },
+  "polymer_capacity": [
+    {
+      "capacity_ceiling_mAh_g": 137.63724394268394,
+      "mass_g_mol": 389.4510000000002,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 2,
+      "site_loading_mmol_g": 2.567717119740351,
+      "counterion_smiles": null,
+      "added_counterions": 0,
+      "minimum_mAh_g": 30.0,
+      "decision": "pending"
+    }
+  ],
+  "polymer_calculations": {
+    "route_thermodynamics": {
+      "status": "pending",
+      "reason": "balanced grafting reaction records required"
+    },
+    "motif_association": {
+      "status": "pending",
+      "reason": "matched pair and frozen fragment records required"
+    },
+    "occupancy_sensitivity": {
+      "status": "pending",
+      "reason": "matched polymer occupancy records required"
+    }
+  },
+  "scorecard": {
+    "identity": "quinone_67083f4e05e7",
+    "operating_context": "screening",
+    "route_context": "unspecified",
+    "status": "pending",
+    "criteria": {
+      "redox_window": "pending",
+      "material_capacity": "pending",
+      "state_stability": "pending",
+      "charge_transfer": "pending",
+      "practical_attachment": "pending",
+      "route_thermodynamics": "pending",
+      "motif_association": "pending",
+      "intersite_coupling": "pending",
+      "occupancy_sensitivity": "pending",
+      "polymer_accessibility": "pending"
+    }
+  },
+  "redox_status": "complete",
+  "reorganization": {
+    "status": "complete",
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": -1,
+        "status": "complete",
+        "oxidized_distortion_eV": 0.3628873690686305,
+        "reduced_distortion_eV": 0.3467875421847566,
+        "four_point_sum_eV": 0.7096749112533871,
+        "surface": "equilibrium_solution",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      },
+      {
+        "from_delta": -1,
+        "to_delta": -2,
+        "status": "complete",
+        "oxidized_distortion_eV": 0.4527010131641873,
+        "reduced_distortion_eV": 0.13666763632500079,
+        "four_point_sum_eV": 0.5893686494891881,
+        "surface": "equilibrium_solution",
+        "minimum_consistent": true,
+        "scope": "electronic distortion costs; not a measured transfer rate"
+      }
+    ]
+  },
+  "redox_screen": [
+    {
+      "from_delta": 0,
+      "to_delta": -1,
+      "potential_V_vs_Fc": -1.1315594541083556,
+      "baseline_potential_V_vs_Fc": -1.1595325114394655,
+      "potential_shift_V": 0.027973057331109885,
+      "inside_configured_window": true
+    },
+    {
+      "from_delta": -1,
+      "to_delta": -2,
+      "potential_V_vs_Fc": -2.147594253932766,
+      "baseline_potential_V_vs_Fc": -2.0741791866894346,
+      "potential_shift_V": -0.07341506724333158,
+      "inside_configured_window": true
+    }
+  ],
+  "outer_sphere": {
+    "status": "complete",
+    "model": "born_single_cavity",
+    "solvent": "acetonitrile",
+    "eps_static": 37.5,
+    "eps_optical": 1.806,
+    "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+    "probe_radius_A": 2.2,
+    "geometry_source": "xtb_alpb",
+    "pairs": [
+      {
+        "from_delta": 0,
+        "to_delta": -1,
+        "status": "complete",
+        "lambda_outer_eV": 0.485116135381803,
+        "charge_transfer_e": 1,
+        "from_radius_A": 7.864958557561728,
+        "to_radius_A": 7.77920275807043,
+        "candidate_radius_A": 7.822080657816079
+      },
+      {
+        "from_delta": -1,
+        "to_delta": -2,
+        "status": "complete",
+        "lambda_outer_eV": 0.4882213371395159,
+        "charge_transfer_e": 1,
+        "from_radius_A": 7.77920275807043,
+        "to_radius_A": 7.765458036957968,
+        "candidate_radius_A": 7.7723303975141995
+      }
+    ]
+  }
+}

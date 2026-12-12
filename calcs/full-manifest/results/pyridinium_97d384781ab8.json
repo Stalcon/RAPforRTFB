@@ -1,0 +1,103 @@
+{
+  "id": "pyridinium_97d384781ab8",
+  "status": "failed",
+  "error": "{'id': 'pyridinium_97d384781ab8', 'state': 'rest', 'status': 'failed', 'error': \"No UMA geometry gave a passing single point: [{'geometry': '/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz', 'error': 'SCF did not converge to a finite energy'}]\"}",
+  "properties": {
+    "id": "pyridinium_97d384781ab8",
+    "smiles": "Cc1ccc(C[n+]2c(C#CI)cccc2C#CI)cc1",
+    "descriptors": {
+      "mol_weight_g_mol": 484.0980000000001,
+      "cLogP": 3.8188200000000023,
+      "tpsa_A2": 3.88,
+      "formal_charge": 1,
+      "scope": "descriptors only; no calibrated MeCN solubility or polymer swelling prediction"
+    },
+    "molecular_capacity": {
+      "scope": "single molecule; assumes all adjacent manifest states are accessible",
+      "oxidation": {
+        "assumed_electrons": 0,
+        "theoretical_mAh_g": 0.0
+      },
+      "reduction": {
+        "assumed_electrons": 1,
+        "theoretical_mAh_g": 55.363751028430414
+      }
+    },
+    "ideal_repeat": {
+      "capacity_ceiling_mAh_g": 41.80735229851468,
+      "mass_g_mol": 641.0710000000001,
+      "scope": "declared composition and full assumed electron utilization",
+      "model": "fully_grafted_para_vinylbenzyl",
+      "grafts_per_repeat": 1,
+      "electrons_per_graft": 1,
+      "site_loading_mmol_g": 1.559889622210332,
+      "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+      "added_counterions": 1
+    },
+    "polymer_capacity": [
+      {
+        "capacity_ceiling_mAh_g": 41.80735229851468,
+        "mass_g_mol": 641.0710000000001,
+        "scope": "declared composition and full assumed electron utilization",
+        "model": "fully_grafted_para_vinylbenzyl",
+        "grafts_per_repeat": 1,
+        "electrons_per_graft": 1,
+        "site_loading_mmol_g": 1.559889622210332,
+        "counterion_smiles": "[P-](F)(F)(F)(F)(F)F",
+        "added_counterions": 1,
+        "minimum_mAh_g": 30.0,
+        "decision": "pending"
+      }
+    ],
+    "polymer_calculations": {
+      "route_thermodynamics": {
+        "status": "pending",
+        "reason": "balanced grafting reaction records required"
+      },
+      "motif_association": {
+        "status": "pending",
+        "reason": "matched pair and frozen fragment records required"
+      },
+      "occupancy_sensitivity": {
+        "status": "pending",
+        "reason": "matched polymer occupancy records required"
+      }
+    },
+    "scorecard": {
+      "identity": "pyridinium_97d384781ab8",
+      "operating_context": "screening",
+      "route_context": "unspecified",
+      "status": "pending",
+      "criteria": {
+        "redox_window": "pending",
+        "material_capacity": "pending",
+        "state_stability": "pending",
+        "charge_transfer": "pending",
+        "practical_attachment": "pending",
+        "route_thermodynamics": "pending",
+        "motif_association": "pending",
+        "intersite_coupling": "pending",
+        "occupancy_sensitivity": "pending",
+        "polymer_accessibility": "pending"
+      }
+    },
+    "redox_status": "pending",
+    "reorganization": {
+      "status": "pending"
+    }
+  },
+  "waves": null,
+  "files": {
+    "calcs/uma/pyridinium_97d384781ab8/rest/status.json": "{\n  \"status\": \"complete\"\n}\n",
+    "calcs/uma/pyridinium_97d384781ab8/rest/opt.xyz": "32\n\nC 4.575130549551 0.048951058961 1.052994878442\nC 3.197227565771 -0.030441356680 0.458010732872\nC 2.859903692917 -1.053157686639 -0.424312394964\nC 1.604031982201 -1.109801812995 -1.005705761062\nC 0.654644371896 -0.137159176252 -0.722907716788\nC -0.689933823672 -0.195119259949 -1.398968459533\nN -1.809074895904 -0.016224231995 -0.433819296626\nC -2.479640421839 1.164047382477 -0.365917721614\nC -2.106918689873 2.230772778806 -1.227844239596\nC -1.836929609207 3.183063770848 -1.913481609572\nI -1.385930712033 4.739846169647 -3.052703884091\nC -3.514731680985 1.323011934588 0.543251118384\nC -3.856870620994 0.279925405960 1.383243025462\nC -3.157129131068 -0.910471983928 1.312110896830\nC -2.126987792019 -1.046000118969 0.395732074933\nC -1.387867682432 -2.253279883275 0.299701429909\nC -0.778923424602 -3.290859322064 0.271263985581\nI 0.263201119528 -4.973055992029 0.214165994680\nC 0.978894228180 0.888086409499 0.157362005516\nC 2.233413709470 0.933379640125 0.744949265589\nH 4.561965510462 0.525886101649 2.031859281735\nH 5.231299184875 0.636344156706 0.407385895947\nH 5.018205291759 -0.940226915222 1.158814063788\nH 3.589980490492 -1.819550449973 -0.655377277125\nH 1.361401474070 -1.920941898703 -1.682928959747\nH -0.802544013346 0.584721114168 -2.147206642742\nH -0.840664923037 -1.158393211516 -1.881774643636\nH -4.030400838913 2.270777207051 0.571572596387\nH -4.666342178614 0.394691115217 2.091464914731\nH -3.386862484921 -1.748293490536 1.952551166355\nH 0.257697490701 1.664204011095 0.390171827348\nH 2.470756309215 1.735268681281 1.433617086887\n",
+    "calcs/uma/pyridinium_97d384781ab8/rest/result.json": "{\n  \"optimizer_hessian\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/uma_bfgs_hessian.npy\",\n  \"energy_eV\": -35505.41559346349,\n  \"fmax_eV_A\": 0.017360281199216843,\n  \"converged\": true,\n  \"step_limit\": 600,\n  \"steps\": 40,\n  \"charge\": 1,\n  \"mult\": 1,\n  \"status\": \"complete\",\n  \"protocol_hash\": \"630399ebabedb4246b2220c4b0393a08b691695d3b9a11c2ddf5ededa3d92f51\",\n  \"method\": {\n    \"model\": \"uma-s-1p2\",\n    \"task\": \"omol\",\n    \"checkpoint_sha256\": \"ba5c0d912efa22dc238e5fb1b5b7f66ee2e68c48c1b95b7cfd7fe1da5938398b\",\n    \"inference\": {\n      \"compile\": false,\n      \"tf32\": false,\n      \"merge_mole\": false,\n      \"execution_mode\": \"general\"\n    },\n    \"versions\": {\n      \"rapforrtfb\": \"0.1.0\",\n      \"numpy\": \"2.2.6\",\n      \"ase\": \"3.30.0\",\n      \"pyscf\": \"2.15.1\",\n      \"pyscf-dispersion\": \"1.7.0\",\n      \"gpu4pyscf-cuda12x\": \"1.9.3\",\n      \"cupy-cuda12x\": \"13.4.1\",\n      \"fairchem-core\": \"2.21.0\",\n      \"torch\": \"2.8.0+cu128\"\n    },\n    \"fmax\": 0.02,\n    \"steps\": 300,\n    \"scan_spins\": false,\n    \"device\": \"cuda:0\"\n  },\n  \"sources\": {\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/library/pyridinium_97d384781ab8/conformers/conf_00.xyz\": \"b1e8b7110b228eca65f380798610abf794cb2c8952e7aea5593a427482b1eb96\",\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz\": \"a503215d15ba7a0076d1fc422cc9c11819a6f89af915f98736e367a0c9891513\",\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/uma_bfgs_hessian.npy\": \"dba1e322d9a0d937238e6f43f38f8d68384a2b63248c01a4be01acbc60349e4e\",\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/opt.xyz\": \"a503215d15ba7a0076d1fc422cc9c11819a6f89af915f98736e367a0c9891513\"\n  },\n  \"geometry\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/opt.xyz\",\n  \"input_conformer\": \"conf_00.xyz\",\n  \"scope\": \"gas-phase ML preoptimization, not a DFT ground-state decision\",\n  \"sampling_complete\": true,\n  \"failed_attempts\": [],\n  \"conformers\": [\n    {\n      \"geometry\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz\",\n      \"mult\": 1,\n      \"energy_eV\": -35505.41559346349,\n      \"input_conformer\": \"conf_00.xyz\",\n      \"optimizer_hessian\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/uma_bfgs_hessian.npy\"\n    }\n  ],\n  \"integrity_checks\": [\n    {\n      \"passed\": true,\n      \"errors\": [],\n      \"stereochemistry_checked\": true,\n      \"scope\": \"distance-based graph screen; bond orders are not inferred from DFT density\"\n    }\n  ],\n  \"identity\": \"Cc1ccc(C[n+]2c(C#CI)cccc2C#CI)cc1\",\n  \"record_hash\": \"c043768e479838abc05b8a53d464eba9c7617694964d0ece3f3cb833edc08f0a\"\n}\n",
+    "calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/checkpoint.xyz": "32\n\nC 4.575130549551 0.048951058961 1.052994878442\nC 3.197227565771 -0.030441356680 0.458010732872\nC 2.859903692917 -1.053157686639 -0.424312394964\nC 1.604031982201 -1.109801812995 -1.005705761062\nC 0.654644371896 -0.137159176252 -0.722907716788\nC -0.689933823672 -0.195119259949 -1.398968459533\nN -1.809074895904 -0.016224231995 -0.433819296626\nC -2.479640421839 1.164047382477 -0.365917721614\nC -2.106918689873 2.230772778806 -1.227844239596\nC -1.836929609207 3.183063770848 -1.913481609572\nI -1.385930712033 4.739846169647 -3.052703884091\nC -3.514731680985 1.323011934588 0.543251118384\nC -3.856870620994 0.279925405960 1.383243025462\nC -3.157129131068 -0.910471983928 1.312110896830\nC -2.126987792019 -1.046000118969 0.395732074933\nC -1.387867682432 -2.253279883275 0.299701429909\nC -0.778923424602 -3.290859322064 0.271263985581\nI 0.263201119528 -4.973055992029 0.214165994680\nC 0.978894228180 0.888086409499 0.157362005516\nC 2.233413709470 0.933379640125 0.744949265589\nH 4.561965510462 0.525886101649 2.031859281735\nH 5.231299184875 0.636344156706 0.407385895947\nH 5.018205291759 -0.940226915222 1.158814063788\nH 3.589980490492 -1.819550449973 -0.655377277125\nH 1.361401474070 -1.920941898703 -1.682928959747\nH -0.802544013346 0.584721114168 -2.147206642742\nH -0.840664923037 -1.158393211516 -1.881774643636\nH -4.030400838913 2.270777207051 0.571572596387\nH -4.666342178614 0.394691115217 2.091464914731\nH -3.386862484921 -1.748293490536 1.952551166355\nH 0.257697490701 1.664204011095 0.390171827348\nH 2.470756309215 1.735268681281 1.433617086887\n",
+    "calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz": "32\n\nC 4.575130549551 0.048951058961 1.052994878442\nC 3.197227565771 -0.030441356680 0.458010732872\nC 2.859903692917 -1.053157686639 -0.424312394964\nC 1.604031982201 -1.109801812995 -1.005705761062\nC 0.654644371896 -0.137159176252 -0.722907716788\nC -0.689933823672 -0.195119259949 -1.398968459533\nN -1.809074895904 -0.016224231995 -0.433819296626\nC -2.479640421839 1.164047382477 -0.365917721614\nC -2.106918689873 2.230772778806 -1.227844239596\nC -1.836929609207 3.183063770848 -1.913481609572\nI -1.385930712033 4.739846169647 -3.052703884091\nC -3.514731680985 1.323011934588 0.543251118384\nC -3.856870620994 0.279925405960 1.383243025462\nC -3.157129131068 -0.910471983928 1.312110896830\nC -2.126987792019 -1.046000118969 0.395732074933\nC -1.387867682432 -2.253279883275 0.299701429909\nC -0.778923424602 -3.290859322064 0.271263985581\nI 0.263201119528 -4.973055992029 0.214165994680\nC 0.978894228180 0.888086409499 0.157362005516\nC 2.233413709470 0.933379640125 0.744949265589\nH 4.561965510462 0.525886101649 2.031859281735\nH 5.231299184875 0.636344156706 0.407385895947\nH 5.018205291759 -0.940226915222 1.158814063788\nH 3.589980490492 -1.819550449973 -0.655377277125\nH 1.361401474070 -1.920941898703 -1.682928959747\nH -0.802544013346 0.584721114168 -2.147206642742\nH -0.840664923037 -1.158393211516 -1.881774643636\nH -4.030400838913 2.270777207051 0.571572596387\nH -4.666342178614 0.394691115217 2.091464914731\nH -3.386862484921 -1.748293490536 1.952551166355\nH 0.257697490701 1.664204011095 0.390171827348\nH 2.470756309215 1.735268681281 1.433617086887\n",
+    "calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/result.json": "{\n  \"optimizer_hessian\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/uma_bfgs_hessian.npy\",\n  \"energy_eV\": -35505.41559346349,\n  \"fmax_eV_A\": 0.017360281199216843,\n  \"converged\": true,\n  \"step_limit\": 600,\n  \"steps\": 40,\n  \"charge\": 1,\n  \"mult\": 1,\n  \"status\": \"complete\",\n  \"protocol_hash\": \"630399ebabedb4246b2220c4b0393a08b691695d3b9a11c2ddf5ededa3d92f51\",\n  \"method\": {\n    \"model\": \"uma-s-1p2\",\n    \"task\": \"omol\",\n    \"checkpoint_sha256\": \"ba5c0d912efa22dc238e5fb1b5b7f66ee2e68c48c1b95b7cfd7fe1da5938398b\",\n    \"inference\": {\n      \"compile\": false,\n      \"tf32\": false,\n      \"merge_mole\": false,\n      \"execution_mode\": \"general\"\n    },\n    \"versions\": {\n      \"rapforrtfb\": \"0.1.0\",\n      \"numpy\": \"2.2.6\",\n      \"ase\": \"3.30.0\",\n      \"pyscf\": \"2.15.1\",\n      \"pyscf-dispersion\": \"1.7.0\",\n      \"gpu4pyscf-cuda12x\": \"1.9.3\",\n      \"cupy-cuda12x\": \"13.4.1\",\n      \"fairchem-core\": \"2.21.0\",\n      \"torch\": \"2.8.0+cu128\"\n    },\n    \"fmax\": 0.02,\n    \"steps\": 300,\n    \"scan_spins\": false,\n    \"device\": \"cuda:0\"\n  },\n  \"sources\": {\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/library/pyridinium_97d384781ab8/conformers/conf_00.xyz\": \"b1e8b7110b228eca65f380798610abf794cb2c8952e7aea5593a427482b1eb96\",\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz\": \"a503215d15ba7a0076d1fc422cc9c11819a6f89af915f98736e367a0c9891513\",\n    \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/uma_bfgs_hessian.npy\": \"dba1e322d9a0d937238e6f43f38f8d68384a2b63248c01a4be01acbc60349e4e\"\n  },\n  \"geometry\": \"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz\",\n  \"input_conformer\": \"conf_00.xyz\",\n  \"record_hash\": \"6c8620591f90ac7924a41dee3dd95cf21be54dd73a1a9d1411a85f31fbe48283\"\n}\n",
+    "calcs/sp/uma_geometry/pyridinium_97d384781ab8/rest/status.json": "{\n  \"id\": \"pyridinium_97d384781ab8\",\n  \"state\": \"rest\",\n  \"status\": \"failed\",\n  \"error\": \"No UMA geometry gave a passing single point: [{'geometry': '/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz', 'error': 'SCF did not converge to a finite energy'}]\"\n}\n",
+    "calcs/sp/uma_geometry/pyridinium_97d384781ab8/rest/last_failure.json": "{\n  \"id\": \"pyridinium_97d384781ab8\",\n  \"state\": \"rest\",\n  \"status\": \"failed\",\n  \"error\": \"No UMA geometry gave a passing single point: [{'geometry': '/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz', 'error': 'SCF did not converge to a finite energy'}]\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/src/core/modeling/jobs.py\\\", line 40, in run_rows\\n    record = worker(row, directory, **kwargs)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/src/core/modeling/sp.py\\\", line 189, in worker\\n    raise RuntimeError(f\\\"No UMA geometry gave a passing single point: {failures}\\\")\\nRuntimeError: No UMA geometry gave a passing single point: [{'geometry': '/workspace/rap-screen-1bd5620219c44bb8a72828fea4431bc4/calcs/uma/pyridinium_97d384781ab8/rest/attempts/conf_00_m1_630399ebabedb424/opt.xyz', 'error': 'SCF did not converge to a finite energy'}]\\n\"\n}\n"
+  },
+  "worker_seconds": 379.5031577409827,
+  "host": "vast-64870479",
+  "gpu": "0"
+}
