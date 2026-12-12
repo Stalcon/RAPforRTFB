@@ -73,6 +73,34 @@ def compare(args, row, hashes):
     return report
 
 
+def evaluate_pair(args, xyz, mult, q_ox, directory, settings):
+    pair = calculate_pair(xyz[q_ox], xyz[q_ox-1], q_ox, mult[q_ox], mult[q_ox-1],
+                          directory=directory, settings=settings, **resources(args))
+    pair.pop("points")
+    return pair
+
+
+def recover_pair(args, smiles, original, xyz, mult, q_ox, directory, settings):
+    """Relax only states with negative distortion on this surface, then recheck both."""
+    geometries = xyz.copy()
+    relaxed = {}
+    for charge, component in ((q_ox, "oxidized_distortion_eV"),
+                              (q_ox - 1, "reduced_distortion_eV")):
+        if original[component] >= -1e-6:
+            continue
+        # On this charge surface the opposite state's geometry had lower energy.
+        other = q_ox - 1 if charge == q_ox else q_ox
+        record = optimize_state(xyz[other], charge, mult[charge], settings=settings,
+                                directory=directory / str(charge), retry_step_limit=True,
+                                **resources(args))
+        check_graph(smiles, record["geometry"])
+        geometries[charge] = record["geometry"]
+        relaxed[str(charge)] = {"method": record["method"], "hash": record["record_hash"]}
+    result = evaluate_pair(args, geometries, mult, q_ox, directory / "points", settings)
+    result["relaxed_states"] = relaxed
+    return result
+
+
 def screening_pairs(args, row, report, directory, q_ox):
     smiles = row["smiles"]
     seeds = screening_seeds(smiles, directory / "conformers")
@@ -83,6 +111,7 @@ def screening_pairs(args, row, report, directory, q_ox):
     report["scope"] = "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates."
     report["comparisons"] = {}
     report["failures"] = {}
+    report["before_recovery"] = {}
     for stage in ("initial", "refined"):
         if stage == "refined":
             try:
@@ -95,12 +124,16 @@ def screening_pairs(args, row, report, directory, q_ox):
         for surface, settings in (("gas", {"solvent": None}), ("solution", None)):
             key = f"{stage}_{surface}"
             try:
-                pair = calculate_pair(xyz[q_ox], xyz[q_ox-1], q_ox, mult[q_ox], mult[q_ox-1],
-                                      directory=directory / key, settings=settings, **resources(args))
-                pair.pop("points")
+                work = directory / key
+                pair = evaluate_pair(args, xyz, mult, q_ox, work, settings)
+                report["comparisons"][key] = pair
+                if args.recover_negative and not pair["minimum_consistent"]:
+                    report["before_recovery"][key] = pair
+                    pair = recover_pair(args, smiles, pair, xyz, mult, q_ox,
+                                        work / "dft_retry", settings)
+                    report["comparisons"][key] = pair
                 if not pair["minimum_consistent"]:
                     report["failures"][key] = "Negative distortion component"
-                report["comparisons"][key] = pair
             except Exception as exc:
                 report["failures"][key] = str(exc)
     if report["failures"]:
@@ -152,12 +185,64 @@ def audit_outer(root):
             "scope": "Born arithmetic from archived radii and configured dielectric constants"}
 
 
+def valid_totals(rows, key, *, before_retry=False):
+    totals = {}
+    for row in rows:
+        pair = row.get("comparisons", {}).get(key)
+        if before_retry:
+            pair = row.get("before_recovery", {}).get(key, pair)
+        if pair and pair["minimum_consistent"]:
+            totals[row["id"]] = pair["four_point_sum_eV"]
+    return totals
+
+
+def benchmark_changes(previous, reports):
+    """Measure coverage and compare errors on the same IDs for each surface."""
+    changes = {}
+    for key in ("initial_gas", "refined_gas", "initial_solution", "refined_solution"):
+        old = valid_totals(previous, key)
+        seeded = valid_totals(reports, key, before_retry=True)
+        new = valid_totals(reports, key)
+        common = sorted(old.keys() & new.keys())
+        retried = [r["id"] for r in reports if key in r.get("before_recovery", {})]
+        change = {"previous_valid": len(old), "before_retry_valid": len(seeded),
+                  "current_valid": len(new),
+                  "gained": sorted(new.keys() - old.keys()), "lost": sorted(old.keys() - new.keys()),
+                  "dft_retries": retried, "recovered": sorted(set(retried) & new.keys())}
+        if key.endswith("_gas"):
+            reference = {r["id"]: r["reference_eV"] for r in reports if r["id"] in new}
+            recovered = change["recovered"]
+            change["recovered_eV"] = error_metrics(
+                [new[i] for i in recovered], [reference[i] for i in recovered])
+            for name, values in (("previous", old), ("current", new)):
+                change[name + "_common_eV"] = error_metrics(
+                    [values[i] for i in common], [reference[i] for i in common])
+        changes[key] = change
+    return changes
+
+
 def run(args):
+    if (args.baseline or args.recover_negative) and args.mode != "screening":
+        raise ValueError("--baseline and --recover-negative require --mode screening")
     if args.mode == "outer":
         if args.out == OUTPUT / "reorganization.json":
             args.out = OUTPUT / "outer_audit.json"
         return audit_outer(args.refined)
-    ids = list(dict.fromkeys(args.ids or ["06ASFG"]))
+    previous = None
+    if args.baseline:
+        baseline = json.loads(args.baseline.read_text())
+        if baseline["mode"] != "screening" or baseline["channel"] != args.channel:
+            raise ValueError("Baseline must be a screening report for the same channel")
+        previous = baseline["results"]
+        if args.ids or not previous:
+            raise ValueError("Use a nonempty baseline without --id")
+        ids = [r["id"] for r in previous]
+        if args.out == OUTPUT / "reorganization.json":
+            args.out = OUTPUT / f"{args.baseline.stem}_retry.json"
+        if args.out.resolve() == args.baseline.resolve():
+            raise ValueError("Choose an output separate from the baseline")
+    else:
+        ids = list(dict.fromkeys(args.ids or ["06ASFG"]))
     wanted = set(ids)
     with args.dataset.open(newline="", encoding="utf-8-sig") as stream:
         rows = {}
@@ -168,8 +253,13 @@ def run(args):
                     raise ValueError(f"Duplicate D3TaLES ID {gid}")
                 rows[gid] = row
     hashes = input_hashes(args.dataset)
+    if previous:
+        for old in previous:
+            if old.get("input_hashes") and set(old["input_hashes"].values()) != set(hashes.values()):
+                raise ValueError("Baseline uses a different D3TaLES dataset")
     reports = []
-    for gid in ids:
+    for index, gid in enumerate(ids, 1):
+        print(f"{args.channel} {index}/{len(ids)} {gid}", flush=True)
         try:
             reports.append(compare(args, rows[gid], hashes))
         except Exception as exc:
@@ -187,7 +277,9 @@ def run(args):
                 [r["comparisons"][stage][component] for r in paired],
                 [r["reference_eV"] if component == "four_point_sum_eV" else r["reference_replay"][component]
                  for r in paired])
+    comparison = benchmark_changes(previous, reports) if previous else None
     return {"status": "complete" if all(r["status"] == "complete" for r in reports) else "incomplete",
+            "recover_negative": args.recover_negative, "baseline_comparison": comparison,
             "mode": args.mode, "channel": args.channel, "requested": len(ids), "matched_gas_eV": metrics,
             "results": reports}
 
@@ -196,6 +288,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refined", type=Path, default=ROOT / "calcs/shortlist-solvation")
     parser.add_argument("--dataset", type=Path, default=D3TALES)
+    parser.add_argument("--baseline", type=Path, help="Repeat the IDs in an earlier screening report")
+    parser.add_argument("--recover-negative", action="store_true",
+                        help="Retry inconsistent states once with DFT geometry optimization")
     parser.add_argument("--id", dest="ids", action="append", help="Exact D3TaLES ID (default: benzene).")
     parser.add_argument("--channel", choices=CHANNELS, default="hole")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening", "outer"), default="replay")

@@ -24,16 +24,23 @@ def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, setti
     from core.modeling.sp import single_point
     if read(ox_xyz).get_chemical_symbols() != read(red_xyz).get_chemical_symbols():
         raise ValueError("paired XYZ files must have identical atom order")
+    directory = Path(directory)
     points = {}
-    for label, xyz, charge, mult in (("oo", ox_xyz, q_ox, mult_ox),
-                                    ("or", red_xyz, q_ox, mult_ox),
-                                    ("rr", red_xyz, q_ox - 1, mult_red),
-                                    ("ro", ox_xyz, q_ox - 1, mult_red)):
-        points[label] = single_point(xyz, charge, mult, settings=settings,
-                                     out=Path(directory) / f"{label}.json", **resources)
+    for home, cross, xyz, other, charge, mult in (
+        ("oo", "or", ox_xyz, red_xyz, q_ox, mult_ox),
+        ("rr", "ro", red_xyz, ox_xyz, q_ox - 1, mult_red),
+    ):
+        points[home] = single_point(xyz, charge, mult, settings=settings,
+                                    out=directory / f"{home}.json", **resources)
+        # Start each vertical calculation from the same charge state's density.
+        checkpoint = directory / f"{home}.chk"
+        points[cross] = single_point(other, charge, mult, settings=settings,
+                                     checkpoint=checkpoint if checkpoint.is_file() else None,
+                                     out=directory / f"{cross}.json", **resources)
     require_compatible(list(points.values()))
     surface = "equilibrium_solution" if points["oo"]["method"].get("solvent") else "gas"
     return {**nelsen_4pt(*(points[k]["energy_eV"] for k in ("oo", "or", "rr", "ro")), surface=surface),
+            "initial_guesses": {k: v.get("initial_guess") for k, v in points.items()},
             "points": points}
 
 
