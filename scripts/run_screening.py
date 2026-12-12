@@ -174,7 +174,11 @@ def failed_first_waves(rows, evidence, window):
 
 def run_candidate(rows, args, fc, blocked, property_report=None):
     if getattr(args, "solvate", False):
-        return refine_candidate(rows, args, property_report)
+        start = perf_counter()
+        try:
+            return refine_candidate(rows, args, property_report)
+        finally:
+            print(f"{rows[0]['id']}: solvated refinement took {perf_counter() - start:.2f} s", flush=True)
     from core.modeling import uma, dft, sp
     from core.modeling.jobs import state_lock
     final = bool(args.finalists)
