@@ -53,7 +53,7 @@ def electronic_checks(mf):
             "spin_ordering_verified": False}
 
 
-def solve_checked(mf, checkpoint=None):
+def solve_checked(mf, checkpoint=None, *, retry_scf=False):
     from pyscf.scf import hf, uhf
     if checkpoint:
         try:
@@ -67,7 +67,23 @@ def solve_checked(mf, checkpoint=None):
         except (ValueError, RuntimeError, OSError, KeyError, np.linalg.LinAlgError):
             pass
     mf.kernel()
+    if retry_scf and not mf.converged:
+        return _retry_scf(mf), "level_shift_restart"
     return electronic_checks(mf), "default"
+
+
+def _retry_scf(mf):
+    """Stabilize a density briefly, then solve again with the original settings."""
+    shift, cycles = mf.level_shift, mf.max_cycle
+    try:
+        mf.level_shift = 0.3
+        mf.max_cycle = min(40, cycles)
+        mf.kernel(dm0=mf.make_rdm1())
+        density = mf.make_rdm1()
+    finally:
+        mf.level_shift, mf.max_cycle = shift, cycles
+    mf.kernel(dm0=density)
+    return electronic_checks(mf)
 
 
 def _release_gpu_memory():
@@ -83,7 +99,8 @@ def _release_gpu_memory():
         cupy.get_default_memory_pool().free_all_blocks()
 
 
-def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None, memory_mb=4000, threads=4):
+def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None, memory_mb=4000, threads=4,
+                 retry_scf=False):
     xyz = Path(xyz).resolve()
     settings = {**ACTIVE_SP, **(settings or {})}
     engine = backend.get_sp_backend_name()
@@ -97,7 +114,7 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None,
                         hip_runtime=cupy.cuda.runtime.runtimeGetVersion())
     method = {**settings, "engine": engine, "accelerator": "rocm" if dft_module else backend.resolve_dft_backend(),
               "implementation_versions": versions}
-    key = protocol_hash(file_hash(xyz), charge, mult, {**method, "initial_checkpoint": file_hash(checkpoint) if checkpoint else None})
+    key = protocol_hash(file_hash(xyz), charge, mult, {**method, "retry_scf": retry_scf, "initial_checkpoint": file_hash(checkpoint) if checkpoint else None})
     if out and Path(out).exists():
         try:
             old = load_record(out)
@@ -120,7 +137,11 @@ def single_point(xyz, charge, mult, *, settings=None, out=None, checkpoint=None,
         if out:
             Path(out).parent.mkdir(parents=True, exist_ok=True)
             mf.chkfile = str(Path(out).with_suffix(".chk"))
-        checks, guess = solve_checked(mf, checkpoint)
+        checks, guess = solve_checked(mf, checkpoint, retry_scf=retry_scf)
+        if charge < 0 and not settings.get("solvent"):
+            energies = np.asarray(backend.host_array(mf.mo_energy))
+            occupied = np.asarray(backend.host_array(mf.mo_occ)) > 0
+            checks["homo_eV"] = float(energies[occupied].max()) * HARTREE_EV
         return float(mf.e_tot) * HARTREE_EV, checks, guess, storage
 
     gpu = method["accelerator"] in ("cuda", "rocm")

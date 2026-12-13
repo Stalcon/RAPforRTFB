@@ -82,21 +82,19 @@ def evaluate_pair(args, xyz, mult, q_ox, directory, settings):
 
 
 def recover_pair(args, smiles, original, xyz, mult, q_ox, directory, settings):
-    """Relax only states with negative distortion on this surface, then recheck both."""
+    """Relax both states on the same surface when either distortion is negative."""
     geometries = xyz.copy()
     relaxed = {}
     for charge, component in ((q_ox, "oxidized_distortion_eV"),
                               (q_ox - 1, "reduced_distortion_eV")):
-        if original[component] >= -1e-6:
-            continue
-        # On this charge surface the opposite state's geometry had lower energy.
         other = q_ox - 1 if charge == q_ox else q_ox
-        record = optimize_state(xyz[other], charge, mult[charge], settings=settings,
+        seed = other if original[component] < -1e-6 else charge
+        record = optimize_state(xyz[seed], charge, mult[charge], settings=settings,
                                 directory=directory / str(charge), retry_step_limit=True,
                                 **resources(args))
         check_graph(smiles, record["geometry"])
         geometries[charge] = record["geometry"]
-        relaxed[str(charge)] = {"method": record["method"], "hash": record["record_hash"]}
+        relaxed[str(charge)] = {"seed_charge": seed, "method": record["method"], "hash": record["record_hash"]}
     result = evaluate_pair(args, geometries, mult, q_ox, directory / "points", settings)
     result["relaxed_states"] = relaxed
     return result
@@ -313,8 +311,13 @@ def run(args):
                 [r["comparisons"][stage][component] for r in paired],
                 [r["reference_eV"] if component == "four_point_sum_eV" else r["reference_replay"][component]
                  for r in paired])
+    # A nonnegative occupied orbital is a warning, not a reason to censor a result.
+    anion_review = {stage: [r["id"] for r in reports
+                            if r.get("comparisons", {}).get(stage, {}).get("nonnegative_anion_homo")]
+                    for stage in ("initial_gas", "refined_gas")}
     comparison = benchmark_changes(previous, reports) if previous else None
     return {"status": "complete" if all(r["status"] == "complete" for r in reports) else "incomplete",
+            "nonnegative_anion_homo_ids": anion_review,
             "recover_negative": args.recover_negative, "baseline_comparison": comparison,
             "check_scf": args.check_scf, "match_window_eV": args.match_window,
             "mode": args.mode, "channel": args.channel, "requested": len(ids), "matched_gas_eV": metrics,
@@ -331,7 +334,7 @@ if __name__ == "__main__":
     parser.add_argument("--match-window", type=float, metavar="EV",
                         help="Match ion geometry to neutral within EV of the lowest UMA ion energy")
     parser.add_argument("--recover-negative", action="store_true",
-                        help="Retry inconsistent states once with DFT geometry optimization")
+                        help="Relax both charge states with DFT once for inconsistent pairs")
     parser.add_argument("--id", dest="ids", action="append", help="Exact D3TaLES ID (default: benzene).")
     parser.add_argument("--channel", choices=CHANNELS, default="hole")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening", "outer"), default="replay")

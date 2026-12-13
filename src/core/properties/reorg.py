@@ -18,7 +18,7 @@ def nelsen_4pt(e_ox_at_ox, e_ox_at_red, e_red_at_red, e_red_at_ox, *, surface):
             "scope": "electronic distortion costs; not a measured transfer rate"}
 
 
-def _check_charged_points(points, home, cross, directory, settings, resources):
+def _check_state_points(points, home, cross, directory, settings, resources):
     """Compare two guesses at fixed geometry, charge and spin before taking differences."""
     from core.modeling.sp import single_point
 
@@ -65,6 +65,25 @@ def _check_charged_points(points, home, cross, directory, settings, resources):
     return audit
 
 
+def checked_distortions(ox, ox_at_red, red, red_at_ox, directory, **resources):
+    """Recheck inconsistent solution points without overwriting redox records."""
+    points = dict(ox=ox, ox_at_red=ox_at_red, red=red, red_at_ox=red_at_ox)
+    require_compatible(list(points.values()))
+    if ox["charge"] != red["charge"] + 1:
+        raise ValueError("expected adjacent charge states")
+    audit = {}
+    for home, cross in (("ox", "ox_at_red"), ("red", "red_at_ox")):
+        if points[cross]["energy_eV"] < points[home]["energy_eV"] - 1e-6:
+            audit[cross] = _check_state_points(points, home, cross, directory, None, resources)
+    result = nelsen_4pt(*(points[k]["energy_eV"] for k in ("ox", "ox_at_red", "red", "red_at_ox")),
+                        surface="equilibrium_solution")
+    result["scf_comparison"] = audit
+    result["home_energy_changed"] = any(points[k]["energy_eV"] < original["energy_eV"] - 1e-6
+                                        for k, original in (("ox", ox), ("red", red)))
+    result["needs_review"] = result["home_energy_changed"] or not result["minimum_consistent"]
+    return result
+
+
 def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, settings=None,
                    check_scf=False, **resources):
     from pathlib import Path
@@ -77,6 +96,7 @@ def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, setti
     heavy = ox_atoms.numbers > 1
     displacement = rmsd(ox_atoms.positions[heavy], red_atoms.positions[heavy]) if heavy.any() else None
     directory = Path(directory)
+    resources["retry_scf"] = True
     points = {}
     audit = {}
     for home, cross, xyz, other, charge, mult in (
@@ -90,11 +110,13 @@ def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, setti
         points[cross] = single_point(other, charge, mult, settings=settings,
                                      checkpoint=checkpoint if checkpoint.is_file() else None,
                                      out=directory / f"{cross}.json", **resources)
-        if check_scf and charge != 0:
-            audit[cross] = _check_charged_points(points, home, cross, directory, settings, resources)
+        if check_scf and (charge != 0 or points[cross]["energy_eV"] < points[home]["energy_eV"] - 1e-6):
+            audit[cross] = _check_state_points(points, home, cross, directory, settings, resources)
     require_compatible(list(points.values()))
     surface = "equilibrium_solution" if points["oo"]["method"].get("solvent") else "gas"
-    return {**nelsen_4pt(*(points[k]["energy_eV"] for k in ("oo", "or", "rr", "ro")), surface=surface),
+    homo = {k: v["qc"]["homo_eV"] for k, v in points.items() if "homo_eV" in v.get("qc", {})}
+    return {"anion_homo_eV": homo, "nonnegative_anion_homo": any(e >= 0 for e in homo.values()) if homo else None,
+            **nelsen_4pt(*(points[k]["energy_eV"] for k in ("oo", "or", "rr", "ro")), surface=surface),
             "initial_guesses": {k: v.get("initial_guess") for k, v in points.items()},
             "scf_comparison": audit, "heavy_atom_rmsd_A": displacement,
             "points": points}

@@ -131,7 +131,7 @@ def outer_sphere_report(waves, records, *, mediator_radius_A=None, distance_A=No
 
 
 def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT):
-    from core.properties.reorg import nelsen_4pt
+    from core.properties.reorg import checked_distortions
 
     report["redox_status"] = "complete"
     lower, upper = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
@@ -157,7 +157,6 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
             waves, records, mediator_radius_A=args.mediator_radius, distance_A=args.mediator_distance)
     if args.reorganization:
         from core.modeling.sp import single_point
-        from core.properties.context import require_compatible
 
         pairs = []
         for wave in waves:
@@ -170,14 +169,12 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
                 if read(ox["geometry"]).get_chemical_symbols() != read(red["geometry"]).get_chemical_symbols():
                     raise ValueError("paired geometries need matching atom order")
                 pair = directory / f"reorganization_{low}_{high}"
-                options = {"threads": args.threads, "memory_mb": args.memory_mb}
+                options = {"threads": args.threads, "memory_mb": args.memory_mb, "retry_scf": True}
                 ox_at_red = single_point(red["geometry"], ox["charge"], ox["mult"],
                                          out=pair / "ox_at_red.json", checkpoint=_state_checkpoint(directory, ox), **options)
                 red_at_ox = single_point(ox["geometry"], red["charge"], red["mult"],
                                          out=pair / "red_at_ox.json", checkpoint=_state_checkpoint(directory, red), **options)
-                require_compatible([ox, red, ox_at_red, red_at_ox])
-                result = nelsen_4pt(ox["energy_eV"], ox_at_red["energy_eV"], red["energy_eV"],
-                                    red_at_ox["energy_eV"], surface="equilibrium_solution")
+                result = checked_distortions(ox, ox_at_red, red, red_at_ox, pair, **options)
                 pairs.append({**label, "status": "complete", **result})
             except Exception as exc:
                 pairs.append({**label, "status": "failed", "error": str(exc)})
