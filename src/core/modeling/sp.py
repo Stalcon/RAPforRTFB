@@ -11,18 +11,44 @@ from core.protocol import ACTIVE_SP, file_hash, protocol_hash, load_record, writ
 from .jobs import run_rows
 
 
+def def2_cores(atoms, basis):
+    """Return the number of replaced core electrons per def2 atom type."""
+    cores = {}
+    for symbol, number in zip(atoms.get_chemical_symbols(), atoms.numbers):
+        name = basis.get(symbol, basis.get("default")) if isinstance(basis, dict) else basis
+        if number <= 36 or not isinstance(name, str) or not name.lower().startswith("def2"):
+            continue
+        if number <= 54:
+            cores[symbol] = 28
+        elif number <= 57:
+            cores[symbol] = 46
+        elif 72 <= number <= 86:
+            cores[symbol] = 60
+        else:
+            raise ValueError(f"No supported def2 basis and ECP combination for {symbol}")
+    return cores
+
+
 def make_mf(atoms, charge, mult, settings=None, *, memory_mb=4000, threads=4, dft_module=None):
     from pyscf import gto, lib
     settings = {**ACTIVE_SP, **(settings or {})}
-    electrons = int(sum(atoms.numbers)) - int(charge)
+    symbols = atoms.get_chemical_symbols()
+    basis = settings["basis"]
+    cores = def2_cores(atoms, basis)
+    ecp = {symbol: basis.get(symbol, basis.get("default")) if isinstance(basis, dict) else basis
+           for symbol in cores}
+    electrons = int(sum(atoms.numbers)) - sum(cores.get(s, 0) for s in symbols) - int(charge)
     if int(charge) != charge or int(mult) != mult or mult < 1 or mult - 1 > electrons or (electrons - mult + 1) % 2:
         raise ValueError("invalid charge/multiplicity for this geometry")
     if memory_mb < 256 or threads < 1:
         raise ValueError("positive threads and at least 256 MB required")
     lib.num_threads(threads)
-    mol = gto.M(atom=list(zip(atoms.get_chemical_symbols(), atoms.positions)),
-                unit="Angstrom", basis=settings["basis"], charge=int(charge), spin=int(mult) - 1,
+    mol = gto.M(atom=list(zip(symbols, atoms.positions)),
+                unit="Angstrom", basis=basis, ecp=ecp, charge=int(charge), spin=int(mult) - 1,
                 max_memory=memory_mb, verbose=0)
+    for index, symbol in enumerate(symbols):
+        if symbol in cores and mol.atom_nelec_core(index) != cores[symbol]:
+            raise ValueError(f"Missing or incorrect def2 ECP for {symbol}")
     module = dft_module if dft_module is not None else backend.get_dft_module()
     mf = module.RKS(mol) if mult == 1 else module.UKS(mol)
     mf.xc = settings["xc"]
@@ -49,8 +75,14 @@ def electronic_checks(mf):
     error = abs(actual - spin * (spin + 1))
     if not np.isfinite(actual) or error > 0.1:
         raise RuntimeError(f"spin contamination: |S^2-S(S+1)|={error}")
-    return {"scf_converged": True, "s2": actual, "spin_error": error,
-            "spin_ordering_verified": False}
+    checks = {"scf_converged": True, "s2": actual, "spin_error": error,
+              "spin_ordering_verified": False}
+    if isinstance(mf.mol.natm, int) and mf.mol.has_ecp():
+        checks["ecp_core_electrons"] = {
+            mf.mol.atom_pure_symbol(i): mf.mol.atom_nelec_core(i)
+            for i in range(mf.mol.natm) if mf.mol.atom_nelec_core(i)
+        }
+    return checks
 
 
 def solve_checked(mf, checkpoint=None, *, retry_scf=False):

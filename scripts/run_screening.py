@@ -29,6 +29,7 @@ SOLVATED_PROPERTIES = RESULTS / "solvated_properties"
 
 
 def refine_candidate(rows, args, property_report):
+    from ase.io import read
     from core.modeling import solvate, sp
     from core.modeling.jobs import state_lock
     from core.properties.calculate_properties import finish_report
@@ -51,6 +52,8 @@ def refine_candidate(rows, args, property_report):
     by_delta = {int(row["n_e"]): row for row in rows}
     deltas = sorted({wave[key] for wave in baseline["waves"] for key in ("from_delta", "to_delta")})
     records = {}
+    corrected = {}
+    baseline_states = {}
     with state_lock(directory):
         for delta in deltas:
             row = by_delta[delta]
@@ -81,6 +84,12 @@ def refine_candidate(rows, args, property_report):
                     or any(record["method"].get(key) != value for key, value in ACTIVE_SP.items())):
                 raise ValueError(f"{gid}/{state}: baseline differs from the active screening protocol")
             state_dir = directory / state
+            cores = sp.def2_cores(read(seed), ACTIVE_SP["basis"])
+            if cores and record.get("qc", {}).get("ecp_core_electrons") != cores:
+                corrected[delta] = sp.single_point(
+                    seed, record["charge"], record["mult"], threads=args.threads,
+                    memory_mb=args.memory_mb, out=state_dir / "baseline_ecp.json")
+            baseline_states[delta] = corrected.get(delta, record)
             geometry = solvate.optimize(seed, record["charge"], record["mult"], smiles=row["smiles"],
                                         directory=state_dir / "xtb", threads=args.threads)
             xyz = geometry["geometry"]
@@ -98,6 +107,9 @@ def refine_candidate(rows, args, property_report):
             low, high = sorted((wave["from_delta"], wave["to_delta"]))
             voltage = records[high]["e_smd_eV"] - records[low]["e_smd_eV"] - reference_eV
             previous = wave["potential_V_vs_Fc"]
+            if high in corrected or low in corrected:
+                require_compatible([baseline_states[high], baseline_states[low], records[high]])
+                previous = baseline_states[high]["e_smd_eV"] - baseline_states[low]["e_smd_eV"] - reference_eV
             waves.append({"from_delta": wave["from_delta"], "to_delta": wave["to_delta"],
                           "potential_V_vs_Fc": voltage, "baseline_potential_V_vs_Fc": previous,
                           "potential_shift_V": voltage - previous})
@@ -105,6 +117,7 @@ def refine_candidate(rows, args, property_report):
             "id": gid, "energy_basis": "electronic", "geometry_source": "xtb_alpb",
             "Fc_oxidized_minus_reduced_eV": reference_eV, "waves": waves,
             "deferred_states": baseline.get("deferred_states", []),
+            "baseline_ecp_recalculated": sorted(corrected),
         })
         if not finish_report(property_report, waves, records, args, directory, root=SOLVATED_PROPERTIES):
             raise RuntimeError("one or more reorganization estimates failed; see the property report")
