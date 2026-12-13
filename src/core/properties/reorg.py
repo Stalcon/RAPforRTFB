@@ -6,6 +6,13 @@ from .context import require_compatible
 
 COULOMB_EV_A = 14.3996454784255
 
+# Evidence and sensitivity checks are in the project README.
+ENERGY_TOLERANCE_EV = 1e-6
+SCF_SPREAD_EV = 0.01
+BOND_CHANGE_A = 0.30
+HEAVY_RMSD_A = 0.75
+ANION_HOMO_EV = 0.0
+
 
 def nelsen_4pt(e_ox_at_ox, e_ox_at_red, e_red_at_red, e_red_at_ox, *, surface):
     if surface not in ("gas", "equilibrium_solution"):
@@ -14,7 +21,7 @@ def nelsen_4pt(e_ox_at_ox, e_ox_at_red, e_red_at_red, e_red_at_ox, *, surface):
     ox, red = or_ - oo, ro - rr
     return {"oxidized_distortion_eV": ox, "reduced_distortion_eV": red,
             "four_point_sum_eV": ox + red, "surface": surface,
-            "minimum_consistent": min(ox, red) >= -1e-6,
+            "minimum_consistent": min(ox, red) >= -ENERGY_TOLERANCE_EV,
             "scope": "electronic distortion costs; not a measured transfer rate"}
 
 
@@ -42,8 +49,8 @@ def _check_state_points(points, home, cross, directory, settings, resources):
                 checkpoint = alternate.with_suffix(".chk")
 
     # Limit reverse projection to disagreement above 10 meV or negative distortion.
-    negative = points[cross]["energy_eV"] < audit["home_eV"] - 1e-6
-    audit["review"] = audit.get("spread_eV", 0) > 0.01 or "spread_eV" not in audit
+    negative = points[cross]["energy_eV"] < audit["home_eV"] - ENERGY_TOLERANCE_EV
+    audit["review"] = audit.get("spread_eV", 0) > SCF_SPREAD_EV or "spread_eV" not in audit
     if negative or audit["review"]:
         if not checkpoint.is_file():
             audit["reverse_error"] = "missing cross-point checkpoint"
@@ -65,7 +72,65 @@ def _check_state_points(points, home, cross, directory, settings, resources):
     return audit
 
 
-def checked_distortions(ox, ox_at_red, red, red_at_ox, directory, **resources):
+def pair_quality(result, points, *, smiles=None):
+    """Flag pairs for review using saved geometries and electronic diagnostics."""
+    flags = []
+    if not result["minimum_consistent"]:
+        flags.append("negative_distortion")
+    if result.get("home_energy_changed"):
+        flags.append("scf_home_energy_changed")
+    if any(item.get("spread_eV", 0) > SCF_SPREAD_EV for item in result["scf_comparison"].values()):
+        flags.append("scf_guess_disagreement")
+    if any(item.get("review") for item in result["scf_comparison"].values()):
+        flags.append("scf_cross_point_review")
+    homo = {key: point["qc"]["homo_eV"] for key, point in points.items()
+            if point["charge"] < 0 and not point["method"].get("solvent")
+            and "homo_eV" in point.get("qc", {})}
+    if any(value >= ANION_HOMO_EV for value in homo.values()):
+        flags.append("nonnegative_gas_anion_homo")
+    result["quality"] = {"flags": flags, "gas_anion_homo_eV": homo,
+                         "scf_checked_points": sorted(result["scf_comparison"]),
+                         "scf_spread_threshold_eV": SCF_SPREAD_EV,
+                         "anion_homo_threshold_eV": ANION_HOMO_EV,
+                         "energy_tolerance_eV": ENERGY_TOLERANCE_EV}
+    if smiles is not None:
+        from ase.io import read
+        from rdkit import Chem
+        from core.paths import canonical_smiles
+        from .descriptors import rmsd
+
+        ox, red = (read(points[key]["geometry"]) for key in ("oo", "rr"))
+        molecule = Chem.AddHs(Chem.MolFromSmiles(canonical_smiles(smiles)))
+        symbols = [atom.GetSymbol() for atom in molecule.GetAtoms()]
+        if ox.get_chemical_symbols() != symbols or red.get_chemical_symbols() != symbols:
+            flags.append("bond_mapping_unavailable")
+        else:
+            changes = []
+            for bond in molecule.GetBonds():
+                i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+                a, b = ox.get_distance(i, j), red.get_distance(i, j)
+                changes.append({"atoms": [i, j], "elements": [symbols[i], symbols[j]],
+                                "oxidized_A": float(a), "reduced_A": float(b),
+                                "absolute_change_A": float(abs(a - b))})
+            changes.sort(key=lambda item: item["absolute_change_A"], reverse=True)
+            heavy = ox.numbers > 1
+            displacement = float(rmsd(ox.positions[heavy], red.positions[heavy])) if heavy.any() else None
+            # Review thresholds are heuristics, not criteria for bond cleavage.
+            stretched = [item for item in changes if item["absolute_change_A"] >= BOND_CHANGE_A]
+            if stretched:
+                flags.append("large_bond_length_change")
+            if displacement is not None and displacement >= HEAVY_RMSD_A:
+                flags.append("large_heavy_atom_rmsd")
+            result["quality"].update(heavy_atom_rmsd_A=displacement,
+                                     bond_change_threshold_A=BOND_CHANGE_A, rmsd_threshold_A=HEAVY_RMSD_A,
+                                     largest_bond_change=changes[0] if changes else None,
+                                     flagged_bonds=stretched)
+    result["needs_review"] = bool(flags)
+    return result
+
+
+def checked_distortions(ox, ox_at_red, red, red_at_ox, directory, *, smiles=None,
+                        check_scf=False, **resources):
     """Recheck inconsistent solution points without overwriting redox records."""
     points = dict(ox=ox, ox_at_red=ox_at_red, red=red, red_at_ox=red_at_ox)
     require_compatible(list(points.values()))
@@ -73,19 +138,20 @@ def checked_distortions(ox, ox_at_red, red, red_at_ox, directory, **resources):
         raise ValueError("expected adjacent charge states")
     audit = {}
     for home, cross in (("ox", "ox_at_red"), ("red", "red_at_ox")):
-        if points[cross]["energy_eV"] < points[home]["energy_eV"] - 1e-6:
+        negative = points[cross]["energy_eV"] < points[home]["energy_eV"] - ENERGY_TOLERANCE_EV
+        if negative or (check_scf and points[home]["charge"] != 0):
             audit[cross] = _check_state_points(points, home, cross, directory, None, resources)
     result = nelsen_4pt(*(points[k]["energy_eV"] for k in ("ox", "ox_at_red", "red", "red_at_ox")),
                         surface="equilibrium_solution")
     result["scf_comparison"] = audit
-    result["home_energy_changed"] = any(points[k]["energy_eV"] < original["energy_eV"] - 1e-6
+    result["home_energy_changed"] = any(points[k]["energy_eV"] < original["energy_eV"] - ENERGY_TOLERANCE_EV
                                         for k, original in (("ox", ox), ("red", red)))
-    result["needs_review"] = result["home_energy_changed"] or not result["minimum_consistent"]
-    return result
+    return pair_quality(result, {"oo": points["ox"], "rr": points["red"],
+                                 "or": points["ox_at_red"], "ro": points["red_at_ox"]}, smiles=smiles)
 
 
 def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, settings=None,
-                   check_scf=False, **resources):
+                   check_scf=False, smiles=None, **resources):
     from pathlib import Path
     from ase.io import read
     from core.modeling.sp import single_point
@@ -110,16 +176,41 @@ def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, setti
         points[cross] = single_point(other, charge, mult, settings=settings,
                                      checkpoint=checkpoint if checkpoint.is_file() else None,
                                      out=directory / f"{cross}.json", **resources)
-        if check_scf and (charge != 0 or points[cross]["energy_eV"] < points[home]["energy_eV"] - 1e-6):
+        if check_scf and (charge != 0 or points[cross]["energy_eV"] < points[home]["energy_eV"] - ENERGY_TOLERANCE_EV):
             audit[cross] = _check_state_points(points, home, cross, directory, settings, resources)
     require_compatible(list(points.values()))
     surface = "equilibrium_solution" if points["oo"]["method"].get("solvent") else "gas"
     homo = {k: v["qc"]["homo_eV"] for k, v in points.items() if "homo_eV" in v.get("qc", {})}
-    return {"anion_homo_eV": homo, "nonnegative_anion_homo": any(e >= 0 for e in homo.values()) if homo else None,
+    changed = any(item.get("reverse_eV", item["home_eV"]) < item["home_eV"] - ENERGY_TOLERANCE_EV
+                  for item in audit.values())
+    result = {"home_energy_changed": changed, "anion_homo_eV": homo, "nonnegative_anion_homo": any(e >= ANION_HOMO_EV for e in homo.values()) if homo else None,
             **nelsen_4pt(*(points[k]["energy_eV"] for k in ("oo", "or", "rr", "ro")), surface=surface),
             "initial_guesses": {k: v.get("initial_guess") for k, v in points.items()},
             "scf_comparison": audit, "heavy_atom_rmsd_A": displacement,
             "points": points}
+    return pair_quality(result, points, smiles=smiles)
+
+
+def review_flagged_pair(result, xc, ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *,
+                        smiles, directory, settings=None, **resources):
+    """Compare all four energies at fixed geometries without replacing the primary result."""
+    if not xc or not result["needs_review"]:
+        return
+    if xc not in ("pbe0", "b3lyp"):
+        raise ValueError("Unsupported review functional")
+    review = {"xc": xc, "status": "failed"}
+    result["functional_review"] = review
+    try:
+        alternate = calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red,
+                                   directory=directory / "review" / xc,
+                                   settings={**(settings or {}), "xc": xc},
+                                   smiles=smiles, check_scf=True, **resources)
+        points = alternate.pop("points")
+        review.update(status="complete", result=alternate, method=points["oo"]["method"],
+                      record_hashes={k: v["record_hash"] for k, v in points.items()},
+                      change_eV=alternate["four_point_sum_eV"] - result["four_point_sum_eV"])
+    except Exception as exc:
+        review["error"] = str(exc)
 
 
 def directional_relaxation(initial_eq, final_at_initial_eq, final_nonequilibrium, final_eq):
