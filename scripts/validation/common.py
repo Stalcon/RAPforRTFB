@@ -132,7 +132,7 @@ def screening_seeds(smiles, directory):
     return paths
 
 
-def screening_geometry(smiles, seeds, charge, directory):
+def screening_conformers(smiles, seeds, charge, directory):
     from core.modeling.uma import preopt_state, select_conformers
 
     mult = 1 + (int(sum(read(seeds[0]).numbers)) - charge) % 2
@@ -141,8 +141,12 @@ def screening_geometry(smiles, seeds, charge, directory):
         canonical_smiles(smiles), read(item["geometry"]))["passed"]]
     if not good:
         raise ValueError("no graph-preserving UMA geometry")
-    best = select_conformers({"conformers": good}, mult, 1)[0]
-    return best["geometry"], mult, len(good) == len(seeds)
+    return select_conformers({"conformers": good}, mult, None), mult, len(good) == len(seeds)
+
+
+def screening_geometry(smiles, seeds, charge, directory):
+    conformers, mult, complete = screening_conformers(smiles, seeds, charge, directory)
+    return conformers[0]["geometry"], mult, complete
 
 
 def refine_geometry(smiles, geometry, charge, mult, directory, threads):

@@ -18,14 +18,67 @@ def nelsen_4pt(e_ox_at_ox, e_ox_at_red, e_red_at_red, e_red_at_ox, *, surface):
             "scope": "electronic distortion costs; not a measured transfer rate"}
 
 
-def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, settings=None, **resources):
+def _check_charged_points(points, home, cross, directory, settings, resources):
+    """Compare two guesses at fixed geometry, charge and spin before taking differences."""
+    from core.modeling.sp import single_point
+
+    original = points[cross]
+    audit = {"cross_guess": original["initial_guess"], "cross_eV": original["energy_eV"],
+             "home_eV": points[home]["energy_eV"]}
+    checkpoint = directory / f"{cross}.chk"
+    if original["initial_guess"] == "projected":
+        alternate = directory / f"{cross}_default.json"
+        try:
+            default = single_point(original["geometry"], original["charge"], original["mult"],
+                                   settings=settings, out=alternate, **resources)
+        except (RuntimeError, ValueError, OSError) as exc:
+            audit["default_error"] = str(exc)
+        else:
+            require_compatible([original, default])
+            audit["default_eV"] = default["energy_eV"]
+            audit["spread_eV"] = abs(default["energy_eV"] - original["energy_eV"])
+            if default["energy_eV"] < original["energy_eV"]:
+                points[cross] = default
+                checkpoint = alternate.with_suffix(".chk")
+
+    # Limit reverse projection to disagreement above 10 meV or negative distortion.
+    negative = points[cross]["energy_eV"] < audit["home_eV"] - 1e-6
+    audit["review"] = audit.get("spread_eV", 0) > 0.01 or "spread_eV" not in audit
+    if negative or audit["review"]:
+        if not checkpoint.is_file():
+            audit["reverse_error"] = "missing cross-point checkpoint"
+        else:
+            state = points[home]
+            try:
+                reverse = single_point(state["geometry"], state["charge"], state["mult"],
+                                       settings=settings, checkpoint=checkpoint,
+                                       out=directory / f"{home}_reverse.json", **resources)
+            except (RuntimeError, ValueError, OSError) as exc:
+                audit["reverse_error"] = str(exc)
+            else:
+                require_compatible([state, reverse])
+                audit["reverse_guess"] = reverse["initial_guess"]
+                audit["reverse_eV"] = reverse["energy_eV"]
+                if reverse["energy_eV"] < state["energy_eV"]:
+                    points[home] = reverse
+        audit["review"] = True
+    return audit
+
+
+def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, settings=None,
+                   check_scf=False, **resources):
     from pathlib import Path
     from ase.io import read
     from core.modeling.sp import single_point
-    if read(ox_xyz).get_chemical_symbols() != read(red_xyz).get_chemical_symbols():
+    from .descriptors import rmsd
+    ox_atoms, red_atoms = read(ox_xyz), read(red_xyz)
+    if ox_atoms.get_chemical_symbols() != red_atoms.get_chemical_symbols():
         raise ValueError("paired XYZ files must have identical atom order")
+    heavy = ox_atoms.numbers > 1
+    displacement = rmsd(ox_atoms.positions[heavy], red_atoms.positions[heavy]) if heavy.any() else None
     directory = Path(directory)
     points = {}
+    audit = {}
     for home, cross, xyz, other, charge, mult in (
         ("oo", "or", ox_xyz, red_xyz, q_ox, mult_ox),
         ("rr", "ro", red_xyz, ox_xyz, q_ox - 1, mult_red),
@@ -37,10 +90,13 @@ def calculate_pair(ox_xyz, red_xyz, q_ox, mult_ox, mult_red, *, directory, setti
         points[cross] = single_point(other, charge, mult, settings=settings,
                                      checkpoint=checkpoint if checkpoint.is_file() else None,
                                      out=directory / f"{cross}.json", **resources)
+        if check_scf and charge != 0:
+            audit[cross] = _check_charged_points(points, home, cross, directory, settings, resources)
     require_compatible(list(points.values()))
     surface = "equilibrium_solution" if points["oo"]["method"].get("solvent") else "gas"
     return {**nelsen_4pt(*(points[k]["energy_eV"] for k in ("oo", "or", "rr", "ro")), surface=surface),
             "initial_guesses": {k: v.get("initial_guess") for k, v in points.items()},
+            "scf_comparison": audit, "heavy_atom_rmsd_A": displacement,
             "points": points}
 
 

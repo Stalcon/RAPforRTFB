@@ -8,7 +8,8 @@ from pathlib import Path
 
 from ase.io import read
 
-from common import screening_seeds, screening_geometry, refine_geometry, error_metrics
+from common import screening_seeds, screening_conformers, refine_geometry, error_metrics
+from core.properties.descriptors import rmsd
 from common import OUTPUT, calculation_options, check_graph, input_hashes, resources, run_report, seed_xyz
 from core.modeling.dft import optimize_state
 from core.paths import ROOT, to_float
@@ -75,7 +76,7 @@ def compare(args, row, hashes):
 
 def evaluate_pair(args, xyz, mult, q_ox, directory, settings):
     pair = calculate_pair(xyz[q_ox], xyz[q_ox-1], q_ox, mult[q_ox], mult[q_ox-1],
-                          directory=directory, settings=settings, **resources(args))
+                          directory=directory, settings=settings, check_scf=args.check_scf, **resources(args))
     pair.pop("points")
     return pair
 
@@ -101,13 +102,35 @@ def recover_pair(args, smiles, original, xyz, mult, q_ox, directory, settings):
     return result
 
 
+def match_ion(neutral_xyz, conformers, energy_window):
+    """Choose the closest heavy-atom geometry among low-energy ion conformers."""
+    neutral = read(neutral_xyz)
+    heavy = neutral.numbers > 1
+    choices = []
+    for item in conformers:
+        penalty = item["energy_eV"] - conformers[0]["energy_eV"]
+        if penalty > energy_window:
+            continue
+        ion = read(item["geometry"])
+        if ion.get_chemical_symbols() != neutral.get_chemical_symbols():
+            raise ValueError("Conformer atom order mismatch")
+        distance = rmsd(neutral.positions[heavy], ion.positions[heavy])
+        choices.append((distance, penalty, item["geometry"]))
+    distance, penalty, geometry = min(choices)
+    return geometry, {"eligible": len(choices), "energy_penalty_eV": penalty,
+                      "lowest_energy_rmsd_A": choices[0][0], "selected_rmsd_A": distance}
+
+
 def screening_pairs(args, row, report, directory, q_ox):
     smiles = row["smiles"]
     seeds = screening_seeds(smiles, directory / "conformers")
     xyz, mult = {}, {}
-    for charge in (q_ox, q_ox-1):
+    for charge in (0, 2 * q_ox - 1):
         state = directory / str(charge)
-        xyz[charge], mult[charge], _ = screening_geometry(smiles, seeds, charge, state)
+        candidates, mult[charge], _ = screening_conformers(smiles, seeds, charge, state)
+        xyz[charge] = candidates[0]["geometry"]
+        if charge and args.match_window is not None:
+            xyz[charge], report["conformer_match"] = match_ion(xyz[0], candidates, args.match_window)
     report["scope"] = "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates."
     report["comparisons"] = {}
     report["failures"] = {}
@@ -205,7 +228,15 @@ def benchmark_changes(previous, reports):
         new = valid_totals(reports, key)
         common = sorted(old.keys() & new.keys())
         retried = [r["id"] for r in reports if key in r.get("before_recovery", {})]
+        flagged = []
+        for row in reports:
+            pair = row.get("comparisons", {}).get(key, {})
+            original = row.get("before_recovery", {}).get(key, {})
+            if any(item["review"] for result in (original, pair)
+                   for item in result.get("scf_comparison", {}).values()):
+                flagged.append(row["id"])
         change = {"previous_valid": len(old), "before_retry_valid": len(seeded),
+                  "scf_review": flagged,
                   "current_valid": len(new),
                   "gained": sorted(new.keys() - old.keys()), "lost": sorted(old.keys() - new.keys()),
                   "dft_retries": retried, "recovered": sorted(set(retried) & new.keys())}
@@ -222,8 +253,10 @@ def benchmark_changes(previous, reports):
 
 
 def run(args):
-    if (args.baseline or args.recover_negative) and args.mode != "screening":
-        raise ValueError("--baseline and --recover-negative require --mode screening")
+    if args.match_window is not None and (not math.isfinite(args.match_window) or args.match_window < 0):
+        raise ValueError("--match-window requires a finite nonnegative energy in eV")
+    if (args.baseline or args.recover_negative or args.check_scf or args.match_window is not None) and args.mode != "screening":
+        raise ValueError("Benchmark options require --mode screening")
     if args.mode == "outer":
         if args.out == OUTPUT / "reorganization.json":
             args.out = OUTPUT / "outer_audit.json"
@@ -234,9 +267,12 @@ def run(args):
         if baseline["mode"] != "screening" or baseline["channel"] != args.channel:
             raise ValueError("Baseline must be a screening report for the same channel")
         previous = baseline["results"]
-        if args.ids or not previous:
-            raise ValueError("Use a nonempty baseline without --id")
-        ids = [r["id"] for r in previous]
+        available = {r["id"]: r for r in previous}
+        ids = list(dict.fromkeys(args.ids or available))
+        missing = set(ids) - available.keys()
+        if not ids or missing:
+            raise ValueError(f"Expected a nonempty baseline containing all IDs. Missing: {sorted(missing)}")
+        previous = [available[gid] for gid in ids]
         if args.out == OUTPUT / "reorganization.json":
             args.out = OUTPUT / f"{args.baseline.stem}_retry.json"
         if args.out.resolve() == args.baseline.resolve():
@@ -280,6 +316,7 @@ def run(args):
     comparison = benchmark_changes(previous, reports) if previous else None
     return {"status": "complete" if all(r["status"] == "complete" for r in reports) else "incomplete",
             "recover_negative": args.recover_negative, "baseline_comparison": comparison,
+            "check_scf": args.check_scf, "match_window_eV": args.match_window,
             "mode": args.mode, "channel": args.channel, "requested": len(ids), "matched_gas_eV": metrics,
             "results": reports}
 
@@ -289,6 +326,10 @@ if __name__ == "__main__":
     parser.add_argument("--refined", type=Path, default=ROOT / "calcs/shortlist-solvation")
     parser.add_argument("--dataset", type=Path, default=D3TALES)
     parser.add_argument("--baseline", type=Path, help="Repeat the IDs in an earlier screening report")
+    parser.add_argument("--check-scf", action="store_true",
+                        help="Compare default and projected charged cross-point guesses")
+    parser.add_argument("--match-window", type=float, metavar="EV",
+                        help="Match ion geometry to neutral within EV of the lowest UMA ion energy")
     parser.add_argument("--recover-negative", action="store_true",
                         help="Retry inconsistent states once with DFT geometry optimization")
     parser.add_argument("--id", dest="ids", action="append", help="Exact D3TaLES ID (default: benzene).")
