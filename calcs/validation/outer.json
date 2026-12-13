@@ -1,0 +1,3162 @@
+{
+  "status": "complete",
+  "doi": "10.1063/5.0102238",
+  "source": "https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/62a06bf9f85b595ec4019378/original/electron-transfer-of-functionalised-quinones-in-acetonitrile.pdf",
+  "method": "MDFT, acetonitrile, neutral to radical anion",
+  "inputs": {
+    "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/data/validation/hsu.json": "c96f15eaf825b8a172e8f8ffe4e6ddf7fb55022280be0539668c9816d9321d63"
+  },
+  "geometry": "screening",
+  "figure_7_dielectrics": {
+    "eps_static": 31.6,
+    "eps_optical": 1.0
+  },
+  "scope": "Computational comparison only. AQ uses the mean of two MDFT values. Bias is prediction minus reference in eV. Small-panel ranks are descriptive.",
+  "requested": 53,
+  "completed": 53,
+  "metrics": {
+    "screening_eV": {
+      "n": 53,
+      "MAE": 0.15556388545209207,
+      "RMSE": 0.15698171045327663,
+      "bias": -0.15556388545209207,
+      "max_abs_error": 0.1901588424877284,
+      "pearson": 0.9795076367129358,
+      "spearman": 0.9675026239020287
+    },
+    "figure7_dielectrics_eV": {
+      "n": 53,
+      "MAE": 0.38947611163215295,
+      "RMSE": 0.3898625312732667,
+      "bias": 0.38947611163215295,
+      "max_abs_error": 0.43452480937097004,
+      "pearson": 0.9795076367129361,
+      "spearman": 0.9675026239020287
+    }
+  },
+  "metrics_by_origin": {
+    "figure_6": {
+      "screening_eV": {
+        "n": 50,
+        "MAE": 0.15625073302037662,
+        "RMSE": 0.15756571537982503,
+        "bias": -0.15625073302037662,
+        "max_abs_error": 0.1901588424877284,
+        "pearson": 0.9777831640242803,
+        "spearman": 0.9622532820641673
+      },
+      "figure7_dielectrics_eV": {
+        "n": 50,
+        "MAE": 0.3890112420253014,
+        "RMSE": 0.38939623415504726,
+        "bias": 0.3890112420253014,
+        "max_abs_error": 0.43452480937097004,
+        "pearson": 0.9777831640242812,
+        "spearman": 0.9622532820641673
+      }
+    },
+    "text": {
+      "screening_eV": {
+        "n": 3,
+        "MAE": 0.14411642598068242,
+        "RMSE": 0.14690689788039984,
+        "bias": -0.14411642598068242,
+        "max_abs_error": 0.18135763767339186,
+        "pearson": 0.9991466480274783,
+        "spearman": 1.0
+      },
+      "figure7_dielectrics_eV": {
+        "n": 3,
+        "MAE": 0.3972239384130125,
+        "RMSE": 0.39755363818639594,
+        "bias": 0.3972239384130125,
+        "max_abs_error": 0.4200667726369246,
+        "pearson": 0.9991466480274781,
+        "spearman": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "BQ",
+      "name": "1,4-benzoquinone",
+      "smiles": "O=C1C=CC(=O)C=C1",
+      "page": 7,
+      "mdft_kJ_mol": [
+        86.8
+      ],
+      "origin": "text",
+      "reference_eV": 0.8996186061636501,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/BQ/neutral/xtb/a474e8b86d37ec5a1d19117ad6693c88e91c3f18c5d063ad827f7110dd22da6d/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/BQ/anion/xtb/4e41257f82a2cf704e0e6912caa7274e9f6390104f9b30eaf05da54deb8efe47/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.7182609684902582,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.281342675975163,
+            "to_radius_A": 5.284782189031904,
+            "candidate_radius_A": 5.283062432503534
+          }
+        ]
+      },
+      "screening_eV": 0.7182609684902582,
+      "figure7_dielectrics_eV": 1.3196853788005747,
+      "screening_error_eV": -0.18135763767339186,
+      "figure7_dielectrics_error_eV": 0.4200667726369246,
+      "status": "complete"
+    },
+    {
+      "id": "DQ",
+      "name": "duroquinone",
+      "smiles": "O=C1C(C)=C(C)C(=O)C(C)=C1C",
+      "page": 7,
+      "mdft_kJ_mol": [
+        74.0
+      ],
+      "origin": "text",
+      "reference_eV": 0.7669559545634805,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/DQ/neutral/xtb/8993dd781e4c20e3742575763b4762ad6479436ba158de7637983e5b11a030ca/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/DQ/anion/xtb/3d44dd463f6a9d3bea1c2f2da6b442a654ed7518c0b328162730f3ad7f96fbc9/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6281200547877425,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.043478874014281,
+            "to_radius_A": 6.038980555327726,
+            "candidate_radius_A": 6.041229714671003
+          }
+        ]
+      },
+      "screening_eV": 0.6281200547877425,
+      "figure7_dielectrics_eV": 1.1540664031586483,
+      "screening_error_eV": -0.13883589977573807,
+      "figure7_dielectrics_error_eV": 0.38711044859516774,
+      "status": "complete"
+    },
+    {
+      "id": "AQ",
+      "name": "9,10-anthraquinone",
+      "smiles": "O=C1c2ccccc2C(=O)c2ccccc21",
+      "page": 6,
+      "mdft_kJ_mol": [
+        66.8,
+        69.3
+      ],
+      "origin": "text",
+      "reference_eV": 0.7052885501087142,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/AQ/neutral/xtb/436104d83006517c5a5de501972733ed44094fe7699e50896045267d1ac7cc57/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/AQ/anion/xtb/eb00a2fe93a5c306548d7e113ab51e8584dba20f7ae65671ef60aa5150f2e1bc/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5931328096157968,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.398081751300269,
+            "to_radius_A": 6.397088159541317,
+            "candidate_radius_A": 6.397584955420793
+          }
+        ]
+      },
+      "screening_eV": 0.5931328096157968,
+      "figure7_dielectrics_eV": 1.0897831441156594,
+      "screening_error_eV": -0.11215574049291732,
+      "figure7_dielectrics_error_eV": 0.3844945940069452,
+      "status": "complete"
+    },
+    {
+      "id": "A_ethyl",
+      "smiles": "CCC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        77.9
+      ],
+      "reference_eV": 0.8073766062229073,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_ethyl/neutral/xtb/e1ee80e969cc542ce98ceda0c801ddff7be68050b08fe4211b56fdb796f6e545/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_ethyl/anion/xtb/4072be39f48c44ac6fd57ee8a6be97182ab0bb11df6b8fd18e995c7f7562211f/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.649425598207536,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.824736237165187,
+            "to_radius_A": 5.8613369630225485,
+            "candidate_radius_A": 5.843036600093868
+          }
+        ]
+      },
+      "screening_eV": 0.649425598207536,
+      "figure7_dielectrics_eV": 1.193211804860765,
+      "screening_error_eV": -0.15795100801537132,
+      "figure7_dielectrics_error_eV": 0.38583519863785765,
+      "status": "complete"
+    },
+    {
+      "id": "B_ethyl",
+      "smiles": "CCC1=C(CC)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        72.6
+      ],
+      "reference_eV": 0.7524459770447119,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_ethyl/neutral/xtb/625c60ae6e3d7ae25361cd210524c42cf5fcd90de3b5c308817f2884fd92e071/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_ethyl/anion/xtb/587b130e8ed5b9d32a3ac3441e4633ecc4313f830ff5a097e78fdbf4b257873d/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6149071395740819,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.172979490528479,
+            "to_radius_A": 6.169103712450253,
+            "candidate_radius_A": 6.171041601489366
+          }
+        ]
+      },
+      "screening_eV": 0.6149071395740819,
+      "figure7_dielectrics_eV": 1.1297898633162415,
+      "screening_error_eV": -0.13753883747063,
+      "figure7_dielectrics_error_eV": 0.3773438862715296,
+      "status": "complete"
+    },
+    {
+      "id": "C_ethyl",
+      "smiles": "CCC1=CC(=O)C=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        71.8
+      ],
+      "reference_eV": 0.7441545613197014,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_ethyl/neutral/xtb/ac1d636973c0a95982bb469612db2731489fc7dcf677442982ae1cd8952c3246/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_ethyl/anion/xtb/5bf8f0ed54f09b8f5cc9cfe7ad3c51a80b9253904d8be28ad3cdf8abe7875bc1/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6075822537093307,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.23549796468697,
+            "to_radius_A": 6.2553788382416595,
+            "candidate_radius_A": 6.245438401464314
+          }
+        ]
+      },
+      "screening_eV": 0.6075822537093307,
+      "figure7_dielectrics_eV": 1.11633160064966,
+      "screening_error_eV": -0.13657230761037065,
+      "figure7_dielectrics_error_eV": 0.3721770393299586,
+      "status": "complete"
+    },
+    {
+      "id": "D_ethyl",
+      "smiles": "CCC1=CC(=O)C(CC)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        71.1
+      ],
+      "reference_eV": 0.736899572560317,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_ethyl/neutral/xtb/0f4e2c017feab9efe957f714cb3768f330aa075aa217a0073fa45f20bc93c6b1/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_ethyl/anion/xtb/36bfab90c58575ba5a927229d439984e6da13e0219574312870304b425863064/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6059092065534443,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.241048992352073,
+            "to_radius_A": 6.284317839253524,
+            "candidate_radius_A": 6.262683415802798
+          }
+        ]
+      },
+      "screening_eV": 0.6059092065534443,
+      "figure7_dielectrics_eV": 1.11325765403899,
+      "screening_error_eV": -0.13099036600687275,
+      "figure7_dielectrics_error_eV": 0.376358081478673,
+      "status": "complete"
+    },
+    {
+      "id": "E_ethyl",
+      "smiles": "CCC1=CC(=O)C(CC)=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.4
+      ],
+      "reference_eV": 0.6985517748321431,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_ethyl/neutral/xtb/da5f6f9cc0bc320847e708317c61ea5a87a810953983213664ff18895870efd5/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_ethyl/anion/xtb/1d13edb3bd0b4486a8ada2159aced9132a5e8bab3850f688fde88453b3e82ce3/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5798457520108826,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.544326873035831,
+            "to_radius_A": 6.544041977490021,
+            "candidate_radius_A": 6.544184425262927
+          }
+        ]
+      },
+      "screening_eV": 0.5798457520108826,
+      "figure7_dielectrics_eV": 1.065370379928649,
+      "screening_error_eV": -0.11870602282126053,
+      "figure7_dielectrics_error_eV": 0.36681860509650577,
+      "status": "complete"
+    },
+    {
+      "id": "F_ethyl",
+      "smiles": "CCC1=C(CC)C(=O)C(CC)=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        63.6
+      ],
+      "reference_eV": 0.6591675501383427,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_ethyl/neutral/xtb/e0b153559042e55f2049cbb40619e7adbfb8bbbfc45061d75aec26665c1b3c8c/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_ethyl/anion/xtb/9fc7a4758dbd3929ebae4e7ff05ed4f209075a7bdf7d55ee73f184b78325e1cb/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5525971250166894,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.871729179410231,
+            "to_radius_A": 6.86202862560869,
+            "candidate_radius_A": 6.866878902509461
+          }
+        ]
+      },
+      "screening_eV": 0.5525971250166894,
+      "figure7_dielectrics_eV": 1.0153055480441984,
+      "screening_error_eV": -0.10657042512165327,
+      "figure7_dielectrics_error_eV": 0.35613799790585565,
+      "status": "complete"
+    },
+    {
+      "id": "A_methoxy",
+      "smiles": "COC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.1
+      ],
+      "reference_eV": 0.819813729810423,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_methoxy/neutral/xtb/1323c27626b5b34f0484e0ad52111ad9f518a51d72984b2aec2a581130d5e969/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_methoxy/anion/xtb/1970d748a35d116e7b548ec713a46f1c7248d7fab6630f17bcf34f4c778335b9/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6619873293371182,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.699716306343608,
+            "to_radius_A": 5.764604447844338,
+            "candidate_radius_A": 5.732160377093972
+          }
+        ]
+      },
+      "screening_eV": 0.6619873293371182,
+      "figure7_dielectrics_eV": 1.216291901972235,
+      "screening_error_eV": -0.15782640047330476,
+      "figure7_dielectrics_error_eV": 0.3964781721618119,
+      "status": "complete"
+    },
+    {
+      "id": "B_methoxy",
+      "smiles": "COC1=C(OC)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.6
+      ],
+      "reference_eV": 0.7731745163572384,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_methoxy/neutral/xtb/c8f9c6d9240b5a731e19b4b740884222458f465cd3b3406e2fea15ea46fe9973/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_methoxy/anion/xtb/2ba69eb2c90a966efbc922671ea21b3daaadec41bb127f5b9e63bab25ea5e95c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6274404336484765,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.062522982014303,
+            "to_radius_A": 6.033023737215535,
+            "candidate_radius_A": 6.047773359614919
+          }
+        ]
+      },
+      "screening_eV": 0.6274404336484765,
+      "figure7_dielectrics_eV": 1.1528177120561676,
+      "screening_error_eV": -0.14573408270876198,
+      "figure7_dielectrics_error_eV": 0.3796431956989291,
+      "status": "complete"
+    },
+    {
+      "id": "C_methoxy",
+      "smiles": "COC1=CC(=O)C=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.1
+      ],
+      "reference_eV": 0.7679923815291068,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_methoxy/neutral/xtb/f18a1a5bd631f768b82a3444fe3057c07c7b26fea74d52b42be555b5d0f84542/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_methoxy/anion/xtb/cac052c2da324316c2bcca1bfeae82bddce90b297a01140400299428c11f3a86/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6269178313874376,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.041345691313935,
+            "to_radius_A": 6.064283944284671,
+            "candidate_radius_A": 6.0528148177993035
+          }
+        ]
+      },
+      "screening_eV": 0.6269178313874376,
+      "figure7_dielectrics_eV": 1.1518575170948977,
+      "screening_error_eV": -0.14107455014166914,
+      "figure7_dielectrics_error_eV": 0.38386513556579094,
+      "status": "complete"
+    },
+    {
+      "id": "D_methoxy",
+      "smiles": "COC1=CC(=O)C(OC)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.5
+      ],
+      "reference_eV": 0.7617738197353489,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_methoxy/neutral/xtb/2cb45f9463b8fd9b06dc456c8b8ef776d8e4f6a5b1146a69e854389762300c98/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_methoxy/anion/xtb/d503ac145cdf99571f37627bac2faeb5d81026dec5c0e802e665a7d6061bc5c3/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6232033898465291,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.080656408143617,
+            "to_radius_A": 6.097125680939546,
+            "candidate_radius_A": 6.088891044541581
+          }
+        ]
+      },
+      "screening_eV": 0.6232033898465291,
+      "figure7_dielectrics_eV": 1.1450328469443676,
+      "screening_error_eV": -0.13857042988881973,
+      "figure7_dielectrics_error_eV": 0.3832590272090187,
+      "status": "complete"
+    },
+    {
+      "id": "E_methoxy",
+      "smiles": "COC1=CC(=O)C(OC)=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        70.0
+      ],
+      "reference_eV": 0.7254988759384275,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_methoxy/neutral/xtb/baebe173bf63e45b0987ed6da004a85a538eba97344151d908be2bc8f676ff57/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_methoxy/anion/xtb/06f62aa83f46ff313c4039bc17f09fab0779d3ffed68f2633ffee881b87945a7/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5942340445311987,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.37997364871603,
+            "to_radius_A": 6.391484244976769,
+            "candidate_radius_A": 6.385728946846399
+          }
+        ]
+      },
+      "screening_eV": 0.5942340445311987,
+      "figure7_dielectrics_eV": 1.0918064805911678,
+      "screening_error_eV": -0.1312648314072289,
+      "figure7_dielectrics_error_eV": 0.36630760465274026,
+      "status": "complete"
+    },
+    {
+      "id": "F_methoxy",
+      "smiles": "COC1=C(OC)C(=O)C(OC)=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.6
+      ],
+      "reference_eV": 0.7006246287633957,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_methoxy/neutral/xtb/a16034c2a6508eaeacefef4b69f5adbd1aa4fd47c4eb0c0a00d0d4becce8a3c0/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_methoxy/anion/xtb/9fc49b1b8995b27fa77ff77482994106905a05f98a24d41cdd6eac5679078f7c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5689107472523642,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.669709389401814,
+            "to_radius_A": 6.670230338195654,
+            "candidate_radius_A": 6.669969863798734
+          }
+        ]
+      },
+      "screening_eV": 0.5689107472523642,
+      "figure7_dielectrics_eV": 1.0452791226697948,
+      "screening_error_eV": -0.13171388151103147,
+      "figure7_dielectrics_error_eV": 0.34465449390639913,
+      "status": "complete"
+    },
+    {
+      "id": "A_fluoro",
+      "smiles": "O=C1C=CC(=O)C(F)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        85.8
+      ],
+      "reference_eV": 0.8892543365073868,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_fluoro/neutral/xtb/ecf48dac96fc813918128cc346fdfba05b657279fad35a12e27790de5d61abdb/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_fluoro/anion/xtb/2ef9e3752137b2270e75f971cb77cf145963e5b6ae8ab0ab843987bafc8b3007/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.7049083798813968,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.38055160273443,
+            "to_radius_A": 5.385720008344856,
+            "candidate_radius_A": 5.383135805539643
+          }
+        ]
+      },
+      "screening_eV": 0.7049083798813968,
+      "figure7_dielectrics_eV": 1.2951522122646115,
+      "screening_error_eV": -0.18434595662599007,
+      "figure7_dielectrics_error_eV": 0.4058978757572247,
+      "status": "complete"
+    },
+    {
+      "id": "B_fluoro",
+      "smiles": "O=C1C=CC(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        85.0
+      ],
+      "reference_eV": 0.8809629207823763,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_fluoro/neutral/xtb/f90ba1eec56d752a8185532332ed52ab82b8653810fff6594a1624eaaf0dcf36/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_fluoro/anion/xtb/07eb0a567b3310d07837f67aba5a4debbea46d26bdd60197ff6fc2e619979474/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6985084069787657,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.431152917038759,
+            "to_radius_A": 5.433762956421423,
+            "candidate_radius_A": 5.43245793673009
+          }
+        ]
+      },
+      "screening_eV": 0.6985084069787657,
+      "figure7_dielectrics_eV": 1.2833933237340613,
+      "screening_error_eV": -0.18245451380361055,
+      "figure7_dielectrics_error_eV": 0.4024304029516851,
+      "status": "complete"
+    },
+    {
+      "id": "C_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C(F)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.9
+      ],
+      "reference_eV": 0.87992649381675,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_fluoro/neutral/xtb/3944cb4cdbe4010d885419ae481c7f6b530d753eb645d47b25831559e842cd85/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_fluoro/anion/xtb/fed67609d3441829401767ccd96e092fe3d93e805484a80abaf02a0f528a4828/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.697015875062948,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.441817613475753,
+            "to_radius_A": 5.4463634886312615,
+            "candidate_radius_A": 5.444090551053508
+          }
+        ]
+      },
+      "screening_eV": 0.697015875062948,
+      "figure7_dielectrics_eV": 1.2806510439317245,
+      "screening_error_eV": -0.182910618753802,
+      "figure7_dielectrics_error_eV": 0.40072455011497443,
+      "status": "complete"
+    },
+    {
+      "id": "D_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.4
+      ],
+      "reference_eV": 0.8747443589886184,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_fluoro/neutral/xtb/e51a82f059c26a583acddb462ba4bd71f1b6483597c014065c922e68b6b71ce6/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_fluoro/anion/xtb/b6e87fcdece76bce997ce7da9fa8b7e602a011890cf009848cdaf87ca4b23d4f/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6977238431470936,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.435314617738564,
+            "to_radius_A": 5.44181843894131,
+            "candidate_radius_A": 5.438566528339937
+          }
+        ]
+      },
+      "screening_eV": 0.6977238431470936,
+      "figure7_dielectrics_eV": 1.2819518178430065,
+      "screening_error_eV": -0.17702051584152478,
+      "figure7_dielectrics_error_eV": 0.40720745885438814,
+      "status": "complete"
+    },
+    {
+      "id": "E_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.0
+      ],
+      "reference_eV": 0.8602343814698498,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_fluoro/neutral/xtb/840ce676b3d0450ae47164f0c5844529ca0473537944ea3867c96381c08849bf/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_fluoro/anion/xtb/c90d046f16b5e07a21a414a756830e2c241793e65d6c6ff7d7626389fa5ba0bf/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.679316132401939,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.581190607245862,
+            "to_radius_A": 5.5906846313044305,
+            "candidate_radius_A": 5.585937619275146
+          }
+        ]
+      },
+      "screening_eV": 0.679316132401939,
+      "figure7_dielectrics_eV": 1.2481307029651763,
+      "screening_error_eV": -0.18091824906791076,
+      "figure7_dielectrics_error_eV": 0.3878963214953265,
+      "status": "complete"
+    },
+    {
+      "id": "F_fluoro",
+      "smiles": "O=C1C(F)=C(F)C(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.2
+      ],
+      "reference_eV": 0.8415786960885759,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_fluoro/neutral/xtb/62f021981414eca08db2b226fb2e5b413a2c02f492424a4218ca9a06071649d9/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_fluoro/anion/xtb/1aa3d5ec0fd73d54a3fb1de66c7ed89ab980defd067253afd291137352ab52fb/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6793363313153425,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.5822730190279275,
+            "to_radius_A": 5.58927004276382,
+            "candidate_radius_A": 5.585771530895874
+          }
+        ]
+      },
+      "screening_eV": 0.6793363313153425,
+      "figure7_dielectrics_eV": 1.2481678151178,
+      "screening_error_eV": -0.1622423647732334,
+      "figure7_dielectrics_error_eV": 0.406589119029224,
+      "status": "complete"
+    },
+    {
+      "id": "A_chloro",
+      "smiles": "O=C1C=CC(=O)C(Cl)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.6
+      ],
+      "reference_eV": 0.8664529432636077,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_chloro/neutral/xtb/1cb763de5b0f2b1fbf959e0766cb63b285d9325bbf60d13a5e74837c15a8a09a/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_chloro/anion/xtb/90e6fc51020e8b31d8f11221a70328697daf2f111632766ecdac3d32c34e8fed/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.692772380244238,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.475954801856867,
+            "to_radius_A": 5.478920558580248,
+            "candidate_radius_A": 5.477437680218557
+          }
+        ]
+      },
+      "screening_eV": 0.692772380244238,
+      "figure7_dielectrics_eV": 1.2728543261467686,
+      "screening_error_eV": -0.17368056301936963,
+      "figure7_dielectrics_error_eV": 0.40640138288316097,
+      "status": "complete"
+    },
+    {
+      "id": "B_chloro",
+      "smiles": "O=C1C=CC(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.4
+      ],
+      "reference_eV": 0.8436515500198286,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_chloro/neutral/xtb/008e875fd1ac659348d38c05b9dc298934dd90e9eddc1aa242ffe7602c4f4271/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_chloro/anion/xtb/9e95da6884488a3587d036c0956407fb2fa5f135b6fd712534d7b97e866afc79/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6745362876485268,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.6267183836374715,
+            "to_radius_A": 5.624322098091828,
+            "candidate_radius_A": 5.62552024086465
+          }
+        ]
+      },
+      "screening_eV": 0.6745362876485268,
+      "figure7_dielectrics_eV": 1.2393485311491668,
+      "screening_error_eV": -0.1691152623713018,
+      "figure7_dielectrics_error_eV": 0.39569698112933815,
+      "status": "complete"
+    },
+    {
+      "id": "C_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C(Cl)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.3
+      ],
+      "reference_eV": 0.8426151230542022,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_chloro/neutral/xtb/32c0b49fcabf7352e5c142811e0e9223279829f15e9cbd03674acdd09c6fcf8d/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_chloro/anion/xtb/ac968979e86f5c9d02fac53a165ea9c4abca8e3827cc30f9a4f3ab1858813139/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6714105189933546,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.652046216111089,
+            "to_radius_A": 5.65137376918719,
+            "candidate_radius_A": 5.65170999264914
+          }
+        ]
+      },
+      "screening_eV": 0.6714105189933546,
+      "figure7_dielectrics_eV": 1.2336054497724709,
+      "screening_error_eV": -0.1712046040608476,
+      "figure7_dielectrics_error_eV": 0.3909903267182687,
+      "status": "complete"
+    },
+    {
+      "id": "D_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.1
+      ],
+      "reference_eV": 0.8405422691229495,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_chloro/neutral/xtb/dd99dc5da819534bb3c973c1e7e4c98a2de3464f8309daf56f6c6b1dda2db986/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_chloro/anion/xtb/471a68b71659bc8d6e71bb2951af9be38e9ea7d24d4d86933d51c4971710dc72/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6707100055385832,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.656251923168108,
+            "to_radius_A": 5.658973757168632,
+            "candidate_radius_A": 5.657612840168371
+          }
+        ]
+      },
+      "screening_eV": 0.6707100055385832,
+      "figure7_dielectrics_eV": 1.2323183725060312,
+      "screening_error_eV": -0.16983226358436632,
+      "figure7_dielectrics_error_eV": 0.39177610338308166,
+      "status": "complete"
+    },
+    {
+      "id": "E_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.6
+      ],
+      "reference_eV": 0.8146315949822914,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_chloro/neutral/xtb/d574e444ac4598b6da9cc30911d6901e50d12002392c5cc13fce2855684e2965/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_chloro/anion/xtb/6efd4077547c31c15fe6410c668b7788e803b80c945402f469a59cdc7d36429e/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6544547321794456,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.798578263946118,
+            "to_radius_A": 5.7976937248827065,
+            "candidate_radius_A": 5.798135994414412
+          }
+        ]
+      },
+      "screening_eV": 0.6544547321794456,
+      "figure7_dielectrics_eV": 1.2024520042616995,
+      "screening_error_eV": -0.16017686280284582,
+      "figure7_dielectrics_error_eV": 0.3878204092794081,
+      "status": "complete"
+    },
+    {
+      "id": "F_chloro",
+      "smiles": "O=C1C(Cl)=C(Cl)C(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        76.8
+      ],
+      "reference_eV": 0.7959759096010176,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_chloro/neutral/xtb/c968bb51414d3cacbe4d6c427e5101f0fdc0f65d4d9897c47e0617395655b0a9/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_chloro/anion/xtb/c81615bbcfe3aaf63587492520487e578e25ec495321188776de1fd96d0407e5/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6386977429212436,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.9428218338494,
+            "to_radius_A": 5.939535921194033,
+            "candidate_radius_A": 5.9411788775217165
+          }
+        ]
+      },
+      "screening_eV": 0.6386977429212436,
+      "figure7_dielectrics_eV": 1.173501150393536,
+      "screening_error_eV": -0.157278166679774,
+      "figure7_dielectrics_error_eV": 0.37752524079251837,
+      "status": "complete"
+    },
+    {
+      "id": "A_hydroxy",
+      "smiles": "O=C1C=CC(=O)C(O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.7
+      ],
+      "reference_eV": 0.8778536398854974,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_hydroxy/neutral/xtb/db38d70547b3f1969ab4fc7538e71af3b8baf2fd3ae188759cc67468bc5f2fc3/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_hydroxy/anion/xtb/bf067e23e5050ccb0e540b144df74b5eaf21cec5058b0e6c3d07035d02d6885c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.7046947897160865,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.383879910250106,
+            "to_radius_A": 5.385654914587455,
+            "candidate_radius_A": 5.38476741241878
+          }
+        ]
+      },
+      "screening_eV": 0.7046947897160865,
+      "figure7_dielectrics_eV": 1.294759775767877,
+      "screening_error_eV": -0.1731588501694109,
+      "figure7_dielectrics_error_eV": 0.4169061358823797,
+      "status": "complete"
+    },
+    {
+      "id": "B_hydroxy",
+      "smiles": "O=C1C=CC(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.6
+      ],
+      "reference_eV": 0.8560886736073444,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_hydroxy/neutral/xtb/b8149111649823856e6ad56c1b24ae35698a0687480b0d5855cf53edf0b74b2a/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_hydroxy/anion/xtb/8d3691c13f85004199ca34756011f84baff7285c052f7e669581896621a45290/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6757261747649635,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.613686426262359,
+            "to_radius_A": 5.617542083375769,
+            "candidate_radius_A": 5.615614254819064
+          }
+        ]
+      },
+      "screening_eV": 0.6757261747649635,
+      "figure7_dielectrics_eV": 1.24153475133775,
+      "screening_error_eV": -0.18036249884238087,
+      "figure7_dielectrics_error_eV": 0.3854460777304055,
+      "status": "complete"
+    },
+    {
+      "id": "C_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C(O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.0
+      ],
+      "reference_eV": 0.8498701118135865,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_hydroxy/neutral/xtb/7a4f642dfc83f13f64d5d2902120ddf0a1dc3a82676ea56cc548d2a2c98fb2b3/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_hydroxy/anion/xtb/3b6ed75ca148193e603e884164d69a4c359af6992844683ef7303c9468ae738c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6806337254469437,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.575142205855235,
+            "to_radius_A": 5.5751061509176285,
+            "candidate_radius_A": 5.575124178386432
+          }
+        ]
+      },
+      "screening_eV": 0.6806337254469437,
+      "figure7_dielectrics_eV": 1.2505515616126353,
+      "screening_error_eV": -0.16923638636664284,
+      "figure7_dielectrics_error_eV": 0.40068144979904874,
+      "status": "complete"
+    },
+    {
+      "id": "D_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.6
+      ],
+      "reference_eV": 0.8353601342948179,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_hydroxy/neutral/xtb/ac433399c22ff8b37c25095e4e17e3a635484e93947853b067d2ca0fbeebb963/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_hydroxy/anion/xtb/7009e8ff16ca8d344729a2412b20b304931fc4a81e5e362eed9d92d299181d31/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6911562438750183,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.491014776989644,
+            "to_radius_A": 5.489476459231231,
+            "candidate_radius_A": 5.490245618110437
+          }
+        ]
+      },
+      "screening_eV": 0.6911562438750183,
+      "figure7_dielectrics_eV": 1.269884943665788,
+      "screening_error_eV": -0.14420389041979964,
+      "figure7_dielectrics_error_eV": 0.43452480937097004,
+      "status": "complete"
+    },
+    {
+      "id": "E_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.7
+      ],
+      "reference_eV": 0.8363965612604444,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_hydroxy/neutral/xtb/83b4130c2fec5f8bab6316ae3e0ef01cfffb70d869803db1f62273ec2b6f36e2/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_hydroxy/anion/xtb/21269f6ea4b11e78d0c9c2e69696911728ad220f260b8b8cd7c262fc0d6b36fa/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6654138896122126,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.702337309303623,
+            "to_radius_A": 5.70294772788098,
+            "candidate_radius_A": 5.7026425185923015
+          }
+        ]
+      },
+      "screening_eV": 0.6654138896122126,
+      "figure7_dielectrics_eV": 1.2225876380528489,
+      "screening_error_eV": -0.17098267164823178,
+      "figure7_dielectrics_error_eV": 0.3861910767924045,
+      "status": "complete"
+    },
+    {
+      "id": "F_hydroxy",
+      "smiles": "O=C1C(O)=C(O)C(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.2
+      ],
+      "reference_eV": 0.8208501567760494,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_hydroxy/neutral/xtb/f96420423116cddce068ab3a175fa5fd5f7bcf3582c78a08a201c25e815e4a21/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_hydroxy/anion/xtb/097e87811c2616c5266e46ab758599cf695af691a7709dab97436edd989330f9/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6643277748814697,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.715287433982859,
+            "to_radius_A": 5.708644193869156,
+            "candidate_radius_A": 5.711965813926008
+          }
+        ]
+      },
+      "screening_eV": 0.6643277748814697,
+      "figure7_dielectrics_eV": 1.2205920824083956,
+      "screening_error_eV": -0.1565223818945798,
+      "figure7_dielectrics_error_eV": 0.3997419256323461,
+      "status": "complete"
+    },
+    {
+      "id": "A_methyl",
+      "smiles": "CC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.2
+      ],
+      "reference_eV": 0.8519429657448392,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_methyl/neutral/xtb/df34ce1f0c8aebd769e3d3213d043e106c69dd2e58cb59b13ceea10065e69652/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_methyl/anion/xtb/c78f4e707ca0ef1a66d595217af63f88d144637bfd0de3c27968ad3e285ead00/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6882782862663455,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.511459244380302,
+            "to_radius_A": 5.514945670843394,
+            "candidate_radius_A": 5.513202457611849
+          }
+        ]
+      },
+      "screening_eV": 0.6882782862663455,
+      "figure7_dielectrics_eV": 1.264597173978182,
+      "screening_error_eV": -0.16366467947849372,
+      "figure7_dielectrics_error_eV": 0.41265420823334287,
+      "status": "complete"
+    },
+    {
+      "id": "B_methyl",
+      "smiles": "CC1=C(C)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.0
+      ],
+      "reference_eV": 0.8187773028447968,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_methyl/neutral/xtb/40e66af4136a709a01269f0372cd27c4c9c8d9982173e44776eaab45cd28fe7f/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_methyl/anion/xtb/f113d4bd280e5cae81bdf25f326632c9ce53bc2ce4049c0096a5bfdaed2a48e6/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6681029986305289,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.6793753838062715,
+            "to_radius_A": 5.680003475868533,
+            "candidate_radius_A": 5.679689429837403
+          }
+        ]
+      },
+      "screening_eV": 0.6681029986305289,
+      "figure7_dielectrics_eV": 1.2275284297833702,
+      "screening_error_eV": -0.15067430421426786,
+      "figure7_dielectrics_error_eV": 0.4087511269385734,
+      "status": "complete"
+    },
+    {
+      "id": "C_methyl",
+      "smiles": "CC1=CC(=O)C=C(C)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.4
+      ],
+      "reference_eV": 0.8125587410510389,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_methyl/neutral/xtb/daa6a323ae73d16d2070c01ca936f9f9066e2b910756f2e8ba0f24e28e709610/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_methyl/anion/xtb/ead7705b8335f7aaf5409fc5c94142b5f6e014c8049ad777cc8f61791515b6a2/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6607552017367575,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.7417642917630385,
+            "to_radius_A": 5.743934282809058,
+            "candidate_radius_A": 5.742849287286049
+          }
+        ]
+      },
+      "screening_eV": 0.6607552017367575,
+      "figure7_dielectrics_eV": 1.2140280719016263,
+      "screening_error_eV": -0.15180353931428137,
+      "figure7_dielectrics_error_eV": 0.40146933085058745,
+      "status": "complete"
+    },
+    {
+      "id": "D_methyl",
+      "smiles": "CC1=CC(=O)C(C)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.1
+      ],
+      "reference_eV": 0.8094494601541598,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_methyl/neutral/xtb/c3134ac372e30529b3b9def79c692e0949cf56d5aedf800a82d867339d9e8af1/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_methyl/anion/xtb/f4cecb7e37666f59a8929a7f012b15d2c7ce75218bd4dc657b9bde901e397b02/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6491885839720822,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.839963723845501,
+            "to_radius_A": 5.850375980364922,
+            "candidate_radius_A": 5.845169852105212
+          }
+        ]
+      },
+      "screening_eV": 0.6491885839720822,
+      "figure7_dielectrics_eV": 1.1927763305209111,
+      "screening_error_eV": -0.16026087618207752,
+      "figure7_dielectrics_error_eV": 0.3833268703667514,
+      "status": "complete"
+    },
+    {
+      "id": "E_methyl",
+      "smiles": "CC1=CC(=O)C(C)=C(C)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        76.0
+      ],
+      "reference_eV": 0.787684493876007,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_methyl/neutral/xtb/5ee83770c1c64c28c0cd797eeb43628fdf51eab3a251f609741f0eba7718a0ca/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_methyl/anion/xtb/ba42f1d986d8ad0018f84b314cc3d7f364e336671d0a7efb4bdbceca03635a6c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6401596846545585,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.925595372421953,
+            "to_radius_A": 5.929626474021345,
+            "candidate_radius_A": 5.927610923221649
+          }
+        ]
+      },
+      "screening_eV": 0.6401596846545585,
+      "figure7_dielectrics_eV": 1.1761872258100652,
+      "screening_error_eV": -0.1475248092214485,
+      "figure7_dielectrics_error_eV": 0.38850273193405815,
+      "status": "complete"
+    },
+    {
+      "id": "A_thiol",
+      "smiles": "O=C1C=CC(=O)C(S)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.2
+      ],
+      "reference_eV": 0.8623072354011024,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_thiol/neutral/xtb/d2aa8f2ead6fef53dec106e8a5a7f546fb20670bdff09a03a16bbbbfdcc9a2f4/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_thiol/anion/xtb/852bc38e45fea5170b0455d9cff525c330ec9ea7976ac55dcdc4f2e9d9d4cafc/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.672148392913374,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.643104268287221,
+            "to_radius_A": 5.647907000569699,
+            "candidate_radius_A": 5.64550563442846
+          }
+        ]
+      },
+      "screening_eV": 0.672148392913374,
+      "figure7_dielectrics_eV": 1.2349611706961552,
+      "screening_error_eV": -0.1901588424877284,
+      "figure7_dielectrics_error_eV": 0.37265393529505275,
+      "status": "complete"
+    },
+    {
+      "id": "B_thiol",
+      "smiles": "O=C1C=CC(=O)C(S)=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.3
+      ],
+      "reference_eV": 0.8322508533979389,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_thiol/neutral/xtb/58903c0b35111bf37f36081e6d7a024f0e1f4413da9b71b796352b3ceeaa93d1/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_thiol/anion/xtb/08414527b248714366094a96c683b9143729b1b67711f983e03e9297b9cdb68b/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6530219799485893,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.813780979835438,
+            "to_radius_A": 5.807933620531391,
+            "candidate_radius_A": 5.8108573001834145
+          }
+        ]
+      },
+      "screening_eV": 0.6530219799485893,
+      "figure7_dielectrics_eV": 1.1998195597137529,
+      "screening_error_eV": -0.17922887344934957,
+      "figure7_dielectrics_error_eV": 0.36756870631581395,
+      "status": "complete"
+    },
+    {
+      "id": "C_thiol",
+      "smiles": "O=C1C=C(S)C(=O)C(S)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.2
+      ],
+      "reference_eV": 0.8312144264323127,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_thiol/neutral/xtb/a032371f1804c1b80cf51b7957132b5c98ff61e8c51732faaef82f9d013782e4/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_thiol/anion/xtb/6e5a52f67da856ffdf2489d142a691cca1006a20b59eb1d2dab190b03c286f41/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.651323573166931,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.8278922475489905,
+            "to_radius_A": 5.824127411171225,
+            "candidate_radius_A": 5.826009829360108
+          }
+        ]
+      },
+      "screening_eV": 0.651323573166931,
+      "figure7_dielectrics_eV": 1.1966990189975821,
+      "screening_error_eV": -0.17989085326538168,
+      "figure7_dielectrics_error_eV": 0.36548459256526944,
+      "status": "complete"
+    },
+    {
+      "id": "D_thiol",
+      "smiles": "O=C1C=C(S)C(=O)C=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.4
+      ],
+      "reference_eV": 0.8229230107073021,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_thiol/neutral/xtb/cff1d695d683555c8807a9f15c4048b1d3fd08dd16bad32943c826cb66971527/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_thiol/anion/xtb/5207936f000f240dbb55f4576b1c05e28e4d2da96585f60342deb20fc2a2956c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6543240263150198,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.802618601294268,
+            "to_radius_A": 5.795969825099827,
+            "candidate_radius_A": 5.799294213197047
+          }
+        ]
+      },
+      "screening_eV": 0.6543240263150198,
+      "figure7_dielectrics_eV": 1.202211853918338,
+      "screening_error_eV": -0.16859898439228227,
+      "figure7_dielectrics_error_eV": 0.37928884321103584,
+      "status": "complete"
+    },
+    {
+      "id": "F_thiol",
+      "smiles": "O=C1C(S)=C(S)C(=O)C(S)=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.9
+      ],
+      "reference_eV": 0.7762837972541174,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_thiol/neutral/xtb/d561a494fd68894fc977b9a25ffc3df8ee9fabf5e5e2ba5d741e0455e4e9dcd2/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_thiol/anion/xtb/462f2e794af41abac3fff0dccdbb5aba7d85aead65146c200d9cd29ef5b29bb6/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6158632160840639,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.1634717261023715,
+            "to_radius_A": 6.159451417424131,
+            "candidate_radius_A": 6.161461571763251
+          }
+        ]
+      },
+      "screening_eV": 0.6158632160840639,
+      "figure7_dielectrics_eV": 1.1315464953018137,
+      "screening_error_eV": -0.16042058117005353,
+      "figure7_dielectrics_error_eV": 0.3552626980476963,
+      "status": "complete"
+    },
+    {
+      "id": "A_carboxylic",
+      "smiles": "O=C1C=CC(=O)C(C(=O)O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.2
+      ],
+      "reference_eV": 0.8312144264323127,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_carboxylic/neutral/xtb/21d31aaef1caa35c4c60166dedeefdb7a2f212f2f95e46403d8a1537b6a5452d/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_carboxylic/anion/xtb/74d33eb64c3b26518dd9973e2a6de6656c995cbb24a6a401609fe800f097bd70/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6615655057674188,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.740619203105943,
+            "to_radius_A": 5.731011364944049,
+            "candidate_radius_A": 5.735815284024996
+          }
+        ]
+      },
+      "screening_eV": 0.6615655057674188,
+      "figure7_dielectrics_eV": 1.2155168711383364,
+      "screening_error_eV": -0.1696489206648939,
+      "figure7_dielectrics_error_eV": 0.3843024447060237,
+      "status": "complete"
+    },
+    {
+      "id": "B_carboxylic",
+      "smiles": "O=C(O)C1=C(C(=O)O)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.5
+      ],
+      "reference_eV": 0.7617738197353489,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_carboxylic/neutral/xtb/8060386081bb9ae09fb513f1ed436d0a35f4696981e3400f026702e13d816246/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_carboxylic/anion/xtb/c5f05f08294d070c2424187b9f433cbac275e4d7ac6ffd42c25a86c3ff74391c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6239233965715687,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.106437439790396,
+            "to_radius_A": 6.057291505832551,
+            "candidate_radius_A": 6.081864472811473
+          }
+        ]
+      },
+      "screening_eV": 0.6239233965715687,
+      "figure7_dielectrics_eV": 1.1463557398612276,
+      "screening_error_eV": -0.13785042316378016,
+      "figure7_dielectrics_error_eV": 0.3845819201258788,
+      "status": "complete"
+    },
+    {
+      "id": "C_carboxylic",
+      "smiles": "O=C1C=C(C(=O)O)C(=O)C(C(=O)O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.2
+      ],
+      "reference_eV": 0.75866453883847,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_carboxylic/neutral/xtb/f4ec7cf72eeb14bccb0d9d00aa94776cded71bb4bb7ded7593115f3a19fd9a79/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_carboxylic/anion/xtb/bc0a131fc3ba772715e831bd19755285d08c783181005d633b6e24e54a1d74b4/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6206502051596138,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.118629434361174,
+            "to_radius_A": 6.109248709620484,
+            "candidate_radius_A": 6.1139390719908295
+          }
+        ]
+      },
+      "screening_eV": 0.6206502051596138,
+      "figure7_dielectrics_eV": 1.1403417936245943,
+      "screening_error_eV": -0.13801433367885618,
+      "figure7_dielectrics_error_eV": 0.38167725478612435,
+      "status": "complete"
+    },
+    {
+      "id": "D_carboxylic",
+      "smiles": "O=C(O)C1=CC(=O)C(C(=O)O)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.0
+      ],
+      "reference_eV": 0.7565916849072173,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_carboxylic/neutral/xtb/693a6a9e572f1f3be1f9169884ba5a07b81d2e25bd01a95720f7b79c9a6b2f33/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_carboxylic/anion/xtb/4f20dd8a113daf101f9f0a960765ed2bb7c14c82c9fc27458bb1e758114ae718/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6217330221352385,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.1075745677434385,
+            "to_radius_A": 6.099007371020262,
+            "candidate_radius_A": 6.103290969381851
+          }
+        ]
+      },
+      "screening_eV": 0.6217330221352385,
+      "figure7_dielectrics_eV": 1.1423312901910758,
+      "screening_error_eV": -0.13485866277197878,
+      "figure7_dielectrics_error_eV": 0.38573960528385853,
+      "status": "complete"
+    },
+    {
+      "id": "E_carboxylic",
+      "smiles": "O=C(O)C1=CC(=O)C(C(=O)O)=C(C(=O)O)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.0
+      ],
+      "reference_eV": 0.6944060669696378,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_carboxylic/neutral/xtb/68fc5b3dbc61707fcd1d03d77026aa5033f7770546b0458aa97fb31137e173f3/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/E_carboxylic/anion/xtb/8ceef4a1bdf4256b5da7f8e0e611acd35132be012e235928aeec9a8a2380e59b/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.5905505591603293,
+            "charge_transfer_e": 1,
+            "from_radius_A": 6.448232897066523,
+            "to_radius_A": 6.402885370469592,
+            "candidate_radius_A": 6.425559133768058
+          }
+        ]
+      },
+      "screening_eV": 0.5905505591603293,
+      "figure7_dielectrics_eV": 1.0850386872678306,
+      "screening_error_eV": -0.10385550780930852,
+      "figure7_dielectrics_error_eV": 0.3906326202981928,
+      "status": "complete"
+    },
+    {
+      "id": "A_amino",
+      "smiles": "NC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.4
+      ],
+      "reference_eV": 0.8540158196760919,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_amino/neutral/xtb/5216b0327f9219a4ae8549ca1afcb827e0529659eb58d4e28b5291bd09510142/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/A_amino/anion/xtb/da8e1cb7dfa4899c98c3ef0aaf99e211a32567d9dcc05131f1c00b1ce72a47a5/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6814554874249513,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.562433691569295,
+            "to_radius_A": 5.574368665700999,
+            "candidate_radius_A": 5.568401178635147
+          }
+        ]
+      },
+      "screening_eV": 0.6814554874249513,
+      "figure7_dielectrics_eV": 1.2520614129268592,
+      "screening_error_eV": -0.17256033225114054,
+      "figure7_dielectrics_error_eV": 0.3980455932507674,
+      "status": "complete"
+    },
+    {
+      "id": "B_amino",
+      "smiles": "NC1=C(N)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.6
+      ],
+      "reference_eV": 0.8353601342948179,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_amino/neutral/xtb/6c199b8fd24a44ff6d2838d114a595c9934b8ac132fceeabfcd4e1d5aac52a75/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/B_amino/anion/xtb/e940d120a4a11e1fa64392693c4fb672af05f00d1abea205c1db9340bf285f88/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6669525463052159,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.680062868747443,
+            "to_radius_A": 5.6989102242736775,
+            "candidate_radius_A": 5.68948654651056
+          }
+        ]
+      },
+      "screening_eV": 0.6669525463052159,
+      "figure7_dielectrics_eV": 1.2254146644817223,
+      "screening_error_eV": -0.16840758798960198,
+      "figure7_dielectrics_error_eV": 0.3900545301869044,
+      "status": "complete"
+    },
+    {
+      "id": "C_amino",
+      "smiles": "NC1=CC(=O)C=C(N)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.5
+      ],
+      "reference_eV": 0.8239594376729283,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_amino/neutral/xtb/371df92fa532fc87e0495af1c86edc3a341c80f0a506068e620c86502b1ea752/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/C_amino/anion/xtb/f090fb900e2fdb7bc2af2eccb4ef7f9074d1e40c06eae09cb3276ca98e630507/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6649145114310964,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.705357627089207,
+            "to_radius_A": 5.708493248859725,
+            "candidate_radius_A": 5.706925437974466
+          }
+        ]
+      },
+      "screening_eV": 0.6649145114310964,
+      "figure7_dielectrics_eV": 1.2216701134858432,
+      "screening_error_eV": -0.15904492624183197,
+      "figure7_dielectrics_error_eV": 0.39771067581291486,
+      "status": "complete"
+    },
+    {
+      "id": "D_amino",
+      "smiles": "NC1=CC(=O)C(N)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.6
+      ],
+      "reference_eV": 0.8146315949822914,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_amino/neutral/xtb/5170291d3e43a2fe981eb38ab0a2b97c86bc1249b41d52c48029c7830898098e/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/D_amino/anion/xtb/3400e4a4fbb8d55acfcc4cdffcf6ce3e0a0760e1b830770b596c792b13195435/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6669012780369156,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.684702841411225,
+            "to_radius_A": 5.695145014134318,
+            "candidate_radius_A": 5.689923927772771
+          }
+        ]
+      },
+      "screening_eV": 0.6669012780369156,
+      "figure7_dielectrics_eV": 1.2253204675435057,
+      "screening_error_eV": -0.14773031694537586,
+      "figure7_dielectrics_error_eV": 0.4106888725612142,
+      "status": "complete"
+    },
+    {
+      "id": "F_amino",
+      "smiles": "NC1=C(N)C(=O)C(N)=C(N)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        75.4
+      ],
+      "reference_eV": 0.7814659320822491,
+      "neutral_all_uma_seeds_passed": true,
+      "anion_all_uma_seeds_passed": true,
+      "states": {
+        "0": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_amino/neutral/xtb/7c79722b5ae4f73edb9e7a43486ffa6a4a45b653144504969313737a358416da/opt.xyz",
+          "charge": 0,
+          "mult": 1,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        },
+        "-1": {
+          "geometry": "/mnt/c/Users/samee/Documents/ScifairPC/RAPforRTFB/calcs/validation/outer/screening/F_amino/anion/xtb/df756a26668c6356dd1d7a117264778c8f3786490a23b7b51b7e53a36dc6a48c/opt.xyz",
+          "charge": -1,
+          "mult": 2,
+          "geometry_source": "xtb_alpb",
+          "method": {
+            "solvent": "acetonitrile"
+          }
+        }
+      },
+      "outer_sphere": {
+        "status": "complete",
+        "model": "born_single_cavity",
+        "solvent": "acetonitrile",
+        "eps_static": 37.5,
+        "eps_optical": 1.806,
+        "radius_method": "equivalent sphere from RDKit FreeSASA using van der Waals radii",
+        "probe_radius_A": 2.2,
+        "geometry_source": "xtb_alpb",
+        "pairs": [
+          {
+            "from_delta": 0,
+            "to_delta": -1,
+            "status": "complete",
+            "lambda_outer_eV": 0.6532863996581468,
+            "charge_transfer_e": 1,
+            "from_radius_A": 5.801016325341119,
+            "to_radius_A": 5.815994349762917,
+            "candidate_radius_A": 5.808505337552019
+          }
+        ]
+      },
+      "screening_eV": 0.6532863996581468,
+      "figure7_dielectrics_eV": 1.2003053870660358,
+      "screening_error_eV": -0.1281795324241023,
+      "figure7_dielectrics_error_eV": 0.4188394549837867,
+      "status": "complete"
+    }
+  ]
+}
