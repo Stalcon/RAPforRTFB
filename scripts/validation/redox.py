@@ -6,15 +6,12 @@ import json
 from pathlib import Path
 import sys
 
-from ase.io import read
-
 from common import (screening_seeds, screening_geometry, refine_geometry, error_metrics,
                     OUTPUT, REFERENCE_DATA, calculation_options, input_hashes, resources,
-                     run_report, seed_xyz, state_free_energy)
-from core.paths import safe_name, to_float
-from core.properties.potentials import disproportionation, redox_potential
+                    run_report)
+from core.paths import safe_name
+from core.properties.potentials import disproportionation
 
-PANEL = REFERENCE_DATA / "redox.json"
 FC_SEEDS = REFERENCE_DATA / "ferrocene"
 
 
@@ -67,47 +64,21 @@ def summarize(rows):
             "wave1_minus_wave2": spacings, "spacing_metrics": scores(spacings)}
 
 
-def inputs(panel):
-    data = json.loads(PANEL.read_text())[panel]
-    rows = data["endpoints"]
-    if panel == "primary":
-        coverage = (len(rows), len({r["id"] for r in rows}), len({r["study_id"] for r in rows}))
-        if coverage != (39, 30, 7) or any(row["tier"] != "A" for row in rows):
-            raise ValueError("expected the frozen tier-A panel of 39 endpoints, 30 molecules, and 7 studies")
-    states = {tuple(key.split(":")): to_float(value) for key, value in data["state_G_eV"].items()}
-    return rows, states, data["protocol"]
-
-
-def archived_record(total, identity, charge, label):
-    # Replay has only the total free energy. Carry it through the usual potential formula.
-    return {"status": "complete", "thermal_status": "passed", "identity": identity,
-            "charge": charge, "method": {"snapshot": label, "solvent": "acetonitrile"},
-            "thermal_protocol": {"snapshot": label}, "e_smd_eV": total, "g_thermal_eV": 0.0}
-
-
 def run(args):
-    if getattr(args, "compare_functional", None) and args.mode != "screening":
-        raise ValueError("--compare-functional requires --mode screening")
-    if args.dft_geometry and args.mode != "screening":
-        raise ValueError("--dft-geometry requires --mode screening")
-    if args.benchmark is None:
-        rows, archived, label = inputs(args.panel)
-        hashes = input_hashes(PANEL)
-    else:
-        if args.mode != "screening":
-            raise ValueError("External benchmarks require --mode screening")
-        benchmark = json.loads(args.benchmark.read_text(encoding="utf-8"))
-        if benchmark["solvent"] != "acetonitrile" or benchmark["reference"] != "Fc+/Fc":
-            raise ValueError("Expected experimental measurements in MeCN vs Fc+/Fc")
-        rows = benchmark["endpoints"]
-        if not rows:
-            raise ValueError("Empty experimental benchmark")
-        args.panel = safe_name(benchmark.get("name", args.benchmark.stem))
-        hashes = {**benchmark.get("input_hashes", {}), **input_hashes(args.benchmark)}
+    benchmark = json.loads(args.benchmark.read_text(encoding="utf-8"))
+    if benchmark["solvent"] != "acetonitrile" or benchmark["reference"] != "Fc+/Fc":
+        raise ValueError("Expected experimental measurements in MeCN vs Fc+/Fc")
+    rows = benchmark["endpoints"]
+    if not rows:
+        raise ValueError("Empty experimental benchmark")
+    args.panel = safe_name(benchmark.get("name", args.benchmark.stem))
+    if args.out is None:
+        args.out = OUTPUT / f"screening_{args.panel}.json"
+    hashes = {**benchmark.get("input_hashes", {}), **input_hashes(args.benchmark)}
     if args.ids:
         unknown = set(args.ids) - {row["id"] for row in rows}
         if unknown:
-            raise ValueError(f"unknown panel IDs: {', '.join(sorted(unknown))}")
+            raise ValueError(f"unknown benchmark IDs: {', '.join(sorted(unknown))}")
         rows = [r for r in rows if r["id"] in args.ids]
     requirements = {("ferrocene", "ox"): (None, 1), ("ferrocene", "neu"): (None, 0)}
     for row in rows:
@@ -120,51 +91,7 @@ def run(args):
                 raise ValueError(f"inconsistent identity or charge for {gid}:{state}")
             requirements[key] = current
 
-    if args.mode == "screening":
-        return paired_screening(args, rows, requirements, hashes)
-    records, failures = {}, {}
-    for (gid, state), (smiles, charge) in requirements.items():
-        key = gid, state
-        if args.mode == "replay":
-            records[key] = archived_record(archived[key], smiles or gid, charge, label)
-            continue
-        directory = args.work_dir / gid
-        try:
-            if gid == "ferrocene":
-                seed = FC_SEEDS / ("oxidized.xyz" if charge else "neutral.xyz")
-                hashes.update(input_hashes(seed))
-            else:
-                seed = seed_xyz(smiles, directory / "seed.xyz")
-            mult = 1 + (sum(read(seed).numbers) - charge) % 2
-            records[key] = state_free_energy(seed, charge, int(mult), directory / state,
-                                             smiles=smiles, thermal_model=args.thermal_model,
-                                             **resources(args))
-        except (OSError, RuntimeError, ValueError, NotImplementedError) as exc:
-            failures[f"{gid}:{state}"] = str(exc)
-
-    results = []
-    fc = [("ferrocene", state) for state in ("ox", "neu")]
-    for row in rows:
-        gid, oxidized, reduced = endpoints(row)
-        keys = [(gid, oxidized), (gid, reduced), *fc]
-        if any(key not in records for key in keys):
-            continue
-        calc = redox_potential(*(records[key] for key in keys))["E_vs_Fc_V"]
-        if args.mode == "replay" and abs(calc - row["calc_V"]) > 1e-8:
-            raise ValueError(f"archived state totals disagree with benchmark {gid}:{row['event']}")
-        results.append({**row, "archived_calc_V": row["calc_V"], "calc_V": calc,
-                        "error_V": calc - row["exp_V"]})
-    return {"status": "complete" if len(results) == len(rows) else "incomplete",
-            "mode": args.mode, "panel": args.panel,
-            "protocol": label if args.mode == "replay" else "RAPforRTFB portable DFT + " + args.thermal_model,
-            "fresh_spin_policy": "lowest multiplicity of correct electron parity; spin ordering unchecked"
-            if args.mode == "fresh" else None,
-            "scope": "Retrospective measured parent comparison in MeCN on the Fc/Fc+ scale. No fitting.",
-            "input_hashes": hashes,
-            "requested_endpoints": len(rows), "state_failures": failures,
-            "state_record_hashes": {":".join(k): r["record_hash"] for k, r in records.items()
-                                    if "record_hash" in r},
-            "results": results, "summary": summarize(results)}
+    return paired_screening(args, rows, requirements, hashes)
 
 
 def paired_screening(args, rows, requirements, hashes):
@@ -175,8 +102,6 @@ def paired_screening(args, rows, requirements, hashes):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from run_screening import reference
 
-    if args.out == OUTPUT / "redox.json":
-        args.out = OUTPUT / f"screening_{args.panel}.json"
     root = args.work_dir / "screening" / args.panel
     from core.modeling.solvate import xtb_binary
     xtb_binary()
@@ -370,12 +295,11 @@ if __name__ == "__main__":
                              "if requested, otherwise refined geometries. Repeatable.")
     parser.add_argument("--dft-geometry", action="store_true",
                         help="Also optimize the refined geometries with DFT/SMD for comparison")
-    parser.add_argument("--benchmark", type=Path, help="External MeCN benchmark JSON for screening mode.")
-    parser.add_argument("--panel", choices=("primary", "bmepz"), default="primary")
-    parser.add_argument("--mode", choices=("replay", "fresh", "screening"), default="replay")
-    parser.add_argument("--id", dest="ids", action="append", help="Select an exact panel ID, repeatable.")
-    parser.add_argument("--thermal-model", choices=("qrrho", "rrho"), default="qrrho")
+    parser.add_argument("--benchmark", type=Path, required=True,
+                        help="Experimental benchmark JSON in acetonitrile vs Fc+/Fc.")
+    parser.add_argument("--mode", choices=("screening",), default="screening", help=argparse.SUPPRESS)
+    parser.add_argument("--id", dest="ids", action="append", help="Select an exact benchmark ID, repeatable.")
     parser.add_argument("--work-dir", type=Path, default=OUTPUT / "redox_states")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "redox.json")
+    parser.add_argument("--out", type=Path)
     calculation_options(parser)
     raise SystemExit(run_report(parser, run))

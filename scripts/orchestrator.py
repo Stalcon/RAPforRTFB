@@ -113,7 +113,9 @@ def prepare(args):
     plan = dict(version=2, remote="/workspace/rap-screen-" + uuid.uuid4().hex,
                 hosts=hosts, basis_sizes=basis_sizes, candidates=sorted(groups, key=lambda g: (-weights[g], g)),
                 python=args.python, reorganization=args.reorganization, stop=not args.keep_running,
-                prune_intermediates=not args.keep_intermediates)
+                prune_intermediates=not args.keep_intermediates,
+                check_scf=getattr(args, "check_scf", False),
+                review_functional=getattr(args, "review_functional", None))
     with tarfile.open(args.run / "input.tar.gz", "w:gz", compresslevel=1) as tar:
         tar.add(args.manifest, "library/screening/manifest.csv")
         if preparation.is_file():
@@ -150,6 +152,10 @@ def prepare_refinement(args):
         command.append("--outer-sphere")
     if args.reorganization:
         command.append("--reorganization")
+        if getattr(args, "check_scf", False):
+            command.append("--check-scf")
+        if getattr(args, "review_functional", None):
+            command.extend(["--review-functional", args.review_functional])
     command.extend(["--ids", *candidates])
     plan = dict(version=3, remote="/workspace/rap-refine-" + uuid.uuid4().hex,
                 hosts={host: devices}, python=args.python, candidates=candidates, command=command)
@@ -275,7 +281,7 @@ def prune_intermediates(gid):
                 path.unlink(missing_ok=True)
 
 
-def worker(gpu, reorganization):
+def worker(gpu, reorganization, check_scf=False, review_functional=None):
     """Serve one candidate at a time while keeping the GPU model warm."""
     import fcntl
     # Reserve SSH stdout for replies, including when native libraries print to fd 1.
@@ -296,7 +302,7 @@ def worker(gpu, reorganization):
     thresholds = load_config("scorecard_config")["THRESHOLDS"]
     args = SimpleNamespace(finalists=None, uma_only=False, first_wave_only=False,
                            uma_geometry=True, uma_conformers=1, threads=8, memory_mb=4000,
-                           reorganization=reorganization)
+                           reorganization=reorganization, check_scf=check_scf, review_functional=review_functional)
     fc = None
     for line in sys.stdin:
         command = line.strip()
@@ -418,11 +424,17 @@ def dispatch_refinement(root, plan):
 def connection(host, gpu, plan):
     python = shlex.quote(plan["python"])
     reorganization = int(plan["reorganization"])
+    options = []
+    if plan.get("check_scf"):
+        options.append("--check-scf")
+    if plan.get("review_functional"):
+        options.extend(["--review-functional", plan["review_functional"]])
+    worker_args = shlex.join([str(gpu), str(reorganization), *options])
     cmd = "\n".join((
         "set -e",
         f"cd {shlex.quote(plan['remote'])}",
         *cuda_setup(python),
-        f"exec flock -w 30 gpu-{gpu}.lock {python} -u scripts/orchestrator.py worker {gpu} {reorganization}",
+        f"exec flock -w 30 gpu-{gpu}.lock {python} -u scripts/orchestrator.py worker {worker_args}",
     ))
     with subprocess.Popen(["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
                            "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3", host, cmd],
@@ -863,6 +875,11 @@ def dispatch_locked(root, plan):
     return outcome
 
 
+def review_options(parser):
+    parser.add_argument("--check-scf", action="store_true")
+    parser.add_argument("--review-functional", choices=("pbe0", "b3lyp"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -883,11 +900,15 @@ def main():
     refine.add_argument("--outer-sphere", action="store_true")
     refine.add_argument("--reorganization", action="store_true")
     refine.add_argument("--python", default="/venv/rap-cuda/bin/python")
+    review_options(start)
+    review_options(refine)
     for cmd in (start, refine, commands.add_parser("launch", help="Resume an existing run"),
                 commands.add_parser("collect", help="Show collection progress"),
                 commands.add_parser("retire-idle", help="Stop instances with no remaining eligible work")):
         cmd.add_argument("--run", type=Path, required=True, help="Local run directory")
     args = parser.parse_args()
+    if args.action in ("start", "refine") and (args.check_scf or args.review_functional) and not args.reorganization:
+        parser.error("Review options require --reorganization")
     if args.action == "refine":
         return dispatch_refinement(args.run, prepare_refinement(args))
     plan = prepare(args) if args.action == "start" else json.loads((args.run / "plan.json").read_text())
@@ -926,6 +947,9 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["worker"]:
-        worker(sys.argv[2], sys.argv[3] == "1")
+        parser = argparse.ArgumentParser()
+        review_options(parser)
+        options = parser.parse_args(sys.argv[4:])
+        worker(sys.argv[2], sys.argv[3] == "1", options.check_scf, options.review_functional)
     else:
         raise SystemExit(main())

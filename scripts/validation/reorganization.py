@@ -13,7 +13,7 @@ from core.properties.descriptors import rmsd
 from common import OUTPUT, calculation_options, check_graph, input_hashes, resources, run_report, seed_xyz
 from core.modeling.dft import optimize_state
 from core.paths import ROOT, to_float
-from core.properties.reorg import calculate_pair, nelsen_4pt
+from core.properties.reorg import calculate_pair, nelsen_4pt, review_flagged_pair
 
 D3TALES = ROOT / "data" / "D3TaLES" / "d3tales_public.csv"
 CHANNELS = {"hole": (1, "cation1"), "electron": (0, "anion1")}
@@ -72,7 +72,7 @@ def compare(args, row, hashes):
     comparison = calculate_pair(
         minima["oxidized"]["geometry"], minima["reduced"]["geometry"], q_ox,
         mults["oxidized"], mults["reduced"], directory=directory / "cross_points",
-        settings={"solvent": None}, **limits,
+        settings={"solvent": None}, smiles=row["smiles"], **limits,
     )
     report.update({
         "status": "complete" if comparison["minimum_consistent"] else "invalid_minimum_ordering",
@@ -84,10 +84,13 @@ def compare(args, row, hashes):
     return report
 
 
-def evaluate_pair(args, xyz, mult, q_ox, directory, settings):
+def evaluate_pair(args, xyz, mult, q_ox, directory, settings, *, smiles=None):
     pair = calculate_pair(xyz[q_ox], xyz[q_ox-1], q_ox, mult[q_ox], mult[q_ox-1],
-                          directory=directory, settings=settings, check_scf=args.check_scf, **resources(args))
+                          directory=directory, settings=settings, check_scf=args.check_scf, smiles=smiles, **resources(args))
     pair.pop("points")
+    review_flagged_pair(pair, getattr(args, "review_functional", None), xyz[q_ox], xyz[q_ox-1],
+                        q_ox, mult[q_ox], mult[q_ox-1], directory=directory,
+                        settings=settings, smiles=smiles, **resources(args))
     return pair
 
 
@@ -105,7 +108,7 @@ def recover_pair(args, smiles, original, xyz, mult, q_ox, directory, settings):
         check_graph(smiles, record["geometry"])
         geometries[charge] = record["geometry"]
         relaxed[str(charge)] = {"seed_charge": seed, "method": record["method"], "hash": record["record_hash"]}
-    result = evaluate_pair(args, geometries, mult, q_ox, directory / "points", settings)
+    result = evaluate_pair(args, geometries, mult, q_ox, directory / "points", settings, smiles=smiles)
     result["relaxed_states"] = relaxed
     return result
 
@@ -157,13 +160,16 @@ def screening_pairs(args, row, report, directory, q_ox):
             key = f"{stage}_{surface}"
             try:
                 work = directory / key
-                pair = evaluate_pair(args, xyz, mult, q_ox, work, settings)
+                pair = evaluate_pair(args, xyz, mult, q_ox, work, settings, smiles=smiles)
                 report["comparisons"][key] = pair
                 if args.recover_negative and not pair["minimum_consistent"]:
                     report["before_recovery"][key] = pair
                     pair = recover_pair(args, smiles, pair, xyz, mult, q_ox,
                                         work / "dft_retry", settings)
                     report["comparisons"][key] = pair
+                review = pair.get("functional_review", {})
+                if review.get("status") == "failed":
+                    report["failures"][key + "_review"] = review["error"]
                 if not pair["minimum_consistent"]:
                     report["failures"][key] = "Negative distortion component"
             except Exception as exc:
@@ -262,6 +268,10 @@ def benchmark_changes(previous, reports):
 
 
 def run(args):
+    if getattr(args, "review_functional", None):
+        if args.mode != "screening":
+            raise ValueError("--review-functional requires --mode screening")
+        args.check_scf = True
     if args.dataset_format == "zollner" and (
             args.mode != "screening" or not args.ids or args.dataset == D3TALES):
         raise ValueError("Zollner requires --mode screening, --dataset and explicit --id values")
@@ -347,6 +357,8 @@ if __name__ == "__main__":
     parser.add_argument("--dataset-format", choices=("d3tales", "zollner"), default="d3tales")
     parser.add_argument("--dataset", type=Path, default=D3TALES)
     parser.add_argument("--baseline", type=Path, help="Repeat the IDs in an earlier screening report")
+    parser.add_argument("--review-functional", choices=("pbe0", "b3lyp"),
+                        help="Check SCF guesses and compare flagged pairs with another functional")
     parser.add_argument("--check-scf", action="store_true",
                         help="Compare default and projected charged cross-point guesses")
     parser.add_argument("--match-window", type=float, metavar="EV",

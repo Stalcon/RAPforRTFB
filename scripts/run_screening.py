@@ -28,6 +28,13 @@ from core.protocol import load_record
 SOLVATED_PROPERTIES = RESULTS / "solvated_properties"
 
 
+def review_options(parser):
+    parser.add_argument("--check-scf", action="store_true",
+                        help="Check charged cross-point SCF guesses (automatic for finalists with reorganization)")
+    parser.add_argument("--review-functional", choices=("pbe0", "b3lyp"),
+                        help="Check SCF guesses and recalculate flagged pairs at fixed geometries")
+
+
 def refine_candidate(rows, args, property_report):
     from ase.io import read
     from core.modeling import solvate, sp
@@ -469,7 +476,10 @@ def run_pilot(argv):
     parser.add_argument("--reorganization", action="store_true",
                         help="Include property reporting and reorganization single points in the timing.")
     parser.add_argument("--dry-run", action="store_true", help="Save the panel without starting GPU work")
+    review_options(parser)
     args = parser.parse_args(argv)
+    if (args.check_scf or args.review_functional) and not args.reorganization:
+        parser.error("Review options require --reorganization")
     if args.small_atom_limit < 1:
         parser.error("--small-atom-limit must be positive")
     if args.atom_range and not 1 <= args.atom_range[0] <= args.atom_range[1]:
@@ -524,6 +534,10 @@ def run_pilot(argv):
         command.append("--uma-force-hessian")
     if args.reorganization:
         command.append("--reorganization")
+        if args.check_scf:
+            command.append("--check-scf")
+        if args.review_functional:
+            command.extend(["--review-functional", args.review_functional])
     log = workspace / "screening.log"
     print(f"Running production screening. Log: {log}", flush=True)
     started = perf_counter()
@@ -618,8 +632,11 @@ if __name__ == "__main__":
     parser.add_argument("--properties", action="store_true", help="write property reports and scorecards")
     parser.add_argument("--reorganization", action="store_true",
                         help="add two cross-geometry single points per reported redox wave")
+    review_options(parser)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if (args.check_scf or args.review_functional) and not args.reorganization:
+        parser.error("--check-scf and --review-functional require --reorganization")
     args.properties = args.properties or args.reorganization or args.solvate
     if args.solvate and (not args.ids or args.uma_only or args.uma_force_hessian
                          or args.first_wave_only or args.first_wave_evidence):
