@@ -1,41 +1,7 @@
 """Summarize the funnel and compare paired geometry protocols."""
 import numpy as np
 import pandas as pd
-from rdkit import Chem
 from common import BLUE, ORANGE, GREEN, collect, options, panels, save, summary, table, read_json
-
-
-def canonical(smiles):
-    mol = Chem.MolFromSmiles(smiles)
-    return Chem.MolToSmiles(mol) if mol else None
-
-
-def compare_reference(data, path, folder):
-    if not path.is_file():
-        print(f"Reference comparison skipped. Missing {path}")
-        return
-    ref = pd.read_csv(path).rename(columns={"id": "reference_id"})
-    ref["structure"] = ref.smiles.map(canonical)
-    rows, stats = [], []
-    fig, axes = panels(2)
-    for ax, frame, label in zip(axes, [data.initial, data.refined], ["Initial", "Refined"]):
-        current = frame[frame.electrons > 0].copy()
-        current["structure"] = current.smiles.map(canonical)
-        matches = current.dropna(subset=["structure"]).merge(
-            ref[["structure", "pool", "n", "E_mean_V", "reference_id"]],
-            left_on=["structure", "pool", "electrons"], right_on=["structure", "pool", "n"])
-        matches["difference_V"] = matches.mean_V - matches.E_mean_V
-        rows.append(matches)
-        x, y, diff = matches.E_mean_V, matches.mean_V, matches.difference_V
-        stats.append(dict(stage=label, matches=len(matches), mean_difference_V=diff.mean(),
-                          mean_absolute_difference_V=diff.abs().mean(), rms_difference_V=np.sqrt((diff**2).mean()),
-                          pearson=x.corr(y) if len(x)>1 else None,
-                          spearman=x.corr(y, method="spearman") if len(x)>1 else None))
-        parity(ax, x, y, label, "Reference mean (V vs Fc)")
-    table(folder, "reference_matches", pd.concat(rows))
-    table(folder, "reference_agreement", pd.DataFrame(stats))
-    fig.suptitle("Agreement with computed potentials from Table S7")
-    save(fig, folder, "reference_agreement")
 
 
 def parity(ax, x, y, label, xlabel):
@@ -89,7 +55,6 @@ def run(data, args):
     hist.axvline(0, color="black", lw=.9)
     hist.set(title="Change after geometry refinement", xlabel="Refined minus initial (V)", ylabel="Transitions")
     save(fig, folder, "geometry_comparison")
-    compare_reference(data, args.reference, folder)
     completion = args.refined / "completion.json"
     timing = read_json(completion) if completion.exists() else {}
     hours = ((timing["finished_at"] - timing["started_at"]) / 3600

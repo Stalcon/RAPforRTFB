@@ -1,0 +1,20 @@
+{
+  "counts":{
+    "Screened":11307,
+    "Initial redox":10913,
+    "Shortlisted":800,
+    "Refined redox":757,
+    "Fully complete":724
+  },
+  "refinement_wall_hours":11.267377419935,
+  "fraction_avoiding_refinement":0.929247368887,
+  "matched_waves":889,
+  "median_absolute_shift_V":0.056919224258,
+  "over_0_1_V":311,
+  "over_1_V":27,
+  "entered":29,
+  "exited":19,
+  "matched_four_points":64,
+  "decreased":56,
+  "median_four_shift_eV":-0.140717407579
+}

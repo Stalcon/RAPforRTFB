@@ -33,8 +33,6 @@ def options(all_sections=False):
     parser.add_argument("--baseline", type=Path, default=ROOT / "calcs/full-manifest")
     parser.add_argument("--refined", type=Path, default=ROOT / "calcs/shortlist-solvation")
     parser.add_argument("--output", type=Path, default=ROOT / "results/analysis")
-    parser.add_argument("--reference", type=Path, default=ROOT.parent /
-                        "RTFB-materials-research/manuscript/si_tables/S7_scored_candidates.csv")
     parser.add_argument("--redox-report", type=Path, help="Paired screening benchmark for sensitivity analysis")
     if all_sections:
         parser.add_argument("--all", action="store_true", help="Also run properties, selection and cells")
@@ -64,6 +62,7 @@ def panels(n=1, height=4.6):
 
 
 def save(fig, folder, name):
+    folder = folder / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(folder / f"{name}.{ext}", dpi=300, bbox_inches="tight")

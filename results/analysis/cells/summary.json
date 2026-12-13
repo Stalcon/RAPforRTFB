@@ -1,0 +1,8 @@
+{
+  "combinations":71755,
+  "positive_voltage":71639,
+  "positive_unflagged":61380,
+  "ambipolar":13,
+  "ambipolar_min_V":2.942657746815,
+  "ambipolar_max_V":3.348481956669
+}

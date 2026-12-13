@@ -97,6 +97,8 @@ def individual_offsets(data, report_path, trials=500, seed=2026):
 
 
 def structures(frame, folder):
+    folder = folder / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
     for page, start in enumerate(range(0, len(frame), 12), 1):
         chunk = frame.iloc[start:start+12]
         mols = [Chem.MolFromSmiles(s) for s in chunk.smiles]

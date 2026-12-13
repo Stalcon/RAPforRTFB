@@ -1,0 +1,11 @@
+{
+  "valid_four":817,
+  "completed_four":856,
+  "inconsistent":39,
+  "median_four_eV":0.680899605853,
+  "outer_count":889,
+  "median_outer_eV":0.503943023673,
+  "two_step_branches":119,
+  "two_usable":119,
+  "structural_review":363
+}
