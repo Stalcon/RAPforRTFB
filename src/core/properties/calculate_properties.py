@@ -131,7 +131,7 @@ def outer_sphere_report(waves, records, *, mediator_radius_A=None, distance_A=No
 
 
 def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT):
-    from core.properties.reorg import checked_distortions
+    from core.properties.reorg import checked_distortions, review_flagged_pair
 
     report["redox_status"] = "complete"
     lower, upper = load_config("scorecard_config")["THRESHOLDS"]["redox_window"]
@@ -174,7 +174,13 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
                                          out=pair / "ox_at_red.json", checkpoint=_state_checkpoint(directory, ox), **options)
                 red_at_ox = single_point(ox["geometry"], red["charge"], red["mult"],
                                          out=pair / "red_at_ox.json", checkpoint=_state_checkpoint(directory, red), **options)
-                result = checked_distortions(ox, ox_at_red, red, red_at_ox, pair, **options)
+                xc = getattr(args, "review_functional", None)
+                check = bool(xc or getattr(args, "check_scf", False) or getattr(args, "finalists", None))
+                result = checked_distortions(ox, ox_at_red, red, red_at_ox, pair, smiles=report["smiles"],
+                                             check_scf=check, **options)
+                review_flagged_pair(result, xc, ox["geometry"], red["geometry"], ox["charge"],
+                                    ox["mult"], red["mult"], smiles=report["smiles"], directory=pair,
+                                    threads=args.threads, memory_mb=args.memory_mb)
                 pairs.append({**label, "status": "complete", **result})
             except Exception as exc:
                 pairs.append({**label, "status": "failed", "error": str(exc)})
@@ -183,4 +189,6 @@ def finish_report(report, waves, records, args, directory, *, root=PROPERTY_ROOT
                                         "geometry_source", "uma" if args.uma_geometry else "dft"),
                                     "pairs": pairs}
     atomic_write_json(report_path(report["id"], root=root), report)
+    if args.reorganization and any(p.get("functional_review", {}).get("status") == "failed" for p in pairs):
+        return False
     return all(report[name]["status"] != "partial" for name in ("reorganization", "outer_sphere") if name in report)

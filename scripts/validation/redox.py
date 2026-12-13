@@ -198,7 +198,7 @@ def paired_screening(args, rows, requirements, hashes):
                                      - report["matched"]["initial"]["overall"]["MAE_V"])
         from core.paths import atomic_write_json
         atomic_write_json(args.out, report)
-        plot_errors(paired, args.out)
+        plot_errors(paired, args.out, rows)
     return report
 
 
@@ -259,33 +259,67 @@ def compare_functionals(functionals, rows, stage, states, neutral, oxidized, roo
             "results": results, "state_hashes": hashes, "failures": failures}
 
 
-def plot_errors(rows, path):
+def plot_errors(rows, path, endpoints):
     from statistics import mean
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(2, 2, figsize=(11, 9), layout="constrained")
+    from rdkit import Chem
+
+    iodine = set()
+    for endpoint in endpoints:
+        smiles = endpoint["parent_smiles"]
+        if "I" in smiles:
+            molecule = Chem.MolFromSmiles(smiles)
+            if molecule is not None and any(atom.GetAtomicNum() == 53 for atom in molecule.GetAtoms()):
+                iodine.add(endpoint["id"])
+
+    directory = path.parent / (path.stem + "_figures")
+    directory.mkdir(parents=True, exist_ok=True)
+
+    def save(fig, name):
+        for extension in ("png", "pdf"):
+            fig.savefig(directory / f"{name}.{extension}", dpi=300, bbox_inches="tight")
+        plt.close(fig)
+
+    stages = [("initial", "UMA", "#225c91"), ("refined", "GFN2-xTB/ALPB", "#008074")]
     limits = [r[k] for r in rows for k in ("exp_V", "initial_V", "refined_V")]
+    padding = max(0.05, (max(limits) - min(limits)) * 0.06)
+    bounds = (min(limits) - padding, max(limits) + padding)
     families = sorted({r["family"] for r in rows})
-    for index, (stage, color) in enumerate([("initial", "#295789"), ("refined", "#c65129")]):
-        ax = axes[0, index]
-        ax.scatter([r["exp_V"] for r in rows], [r[stage+"_V"] for r in rows], color=color)
-        ax.plot([min(limits), max(limits)], [min(limits), max(limits)], "--", color="gray")
-        ax.set(title=stage.capitalize(), xlabel="Measured (V vs Fc)", ylabel="Predicted (V vs Fc)", aspect="equal")
-        errors = [r[stage+"_error_V"] for r in rows]
-        axes[1, 0].scatter(errors, range(len(rows)), label=stage, color=color, s=14)
-        means = [mean(abs(r[stage+"_error_V"]) for r in rows if r["family"] == f)
-                 for f in families]
-        axes[1, 1].barh([i + .36*index for i in range(len(families))], means, height=.35, color=color)
-    axes[1, 0].axvline(0, color="gray", ls="--")
-    axes[1, 0].set(xlabel="Predicted minus measured (V)", ylabel="Matched endpoint index")
-    axes[1, 0].legend()
-    axes[1, 1].set_yticks([i+.18 for i in range(len(families))], families)
-    axes[1, 1].set_xlabel("Mean absolute error (V)")
-    fig.suptitle(f"Measured parent potentials in acetonitrile ({len(rows)} paired steps)")
-    for extension in (".png", ".pdf"):
-        fig.savefig(path.with_suffix(extension), dpi=300)
-    plt.close(fig)
+    errors_fig, errors = plt.subplots(figsize=(6, 4), layout="constrained")
+    means_fig, means = plt.subplots(figsize=(6, max(2.6, len(families) * 0.65 + 1.5)), layout="constrained")
+    for index, (stage, label, color) in enumerate(stages):
+        fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+        ax.plot(bounds, bounds, "--", color="#747b85", lw=1, zorder=0)
+        for highlighted in (False, True):
+            group = [r for r in rows if (r["id"] in iodine) == highlighted]
+            if group:
+                ax.scatter([r["exp_V"] for r in group], [r[stage + "_V"] for r in group],
+                           color="#d6451b" if highlighted else color,
+                           marker="D" if highlighted else "o", s=55 if highlighted else 26,
+                           edgecolors="white", linewidths=0.45,
+                           label="Contains iodine" if highlighted else "Other compounds")
+        if any(r["id"] in iodine for r in rows):
+            ax.legend(loc="upper left", frameon=False)
+        ax.set(title=f"{label} geometries (n = {len(rows)})", aspect="equal",
+               xlabel="Measured potential (V vs Fc⁺/Fc)", ylabel="Predicted potential (V vs Fc⁺/Fc)",
+               xlim=bounds, ylim=bounds)
+        save(fig, stage)
+        errors.scatter([r[stage + "_error_V"] for r in rows], range(1, len(rows) + 1),
+                       label=label, color=color, s=16, marker=("o", "x")[index])
+        values = [mean(abs(r[stage + "_error_V"]) for r in rows if r["family"] == family)
+                  for family in families]
+        means.barh([i + .36 * index for i in range(len(families))], values,
+                   height=.34, color=color, label=label)
+    errors.axvline(0, color="gray", ls="--", lw=1, zorder=0)
+    errors.set(xlabel="Predicted minus measured potential (V)", ylabel="Matched redox step index")
+    errors.legend(frameon=False)
+    save(errors_fig, "errors")
+    means.set_yticks([i + .18 for i in range(len(families))], families)
+    means.set_xlabel("Mean absolute error (V)")
+    means.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2, frameon=False)
+    save(means_fig, "mae")
 
 
 if __name__ == "__main__":

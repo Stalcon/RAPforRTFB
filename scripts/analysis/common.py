@@ -124,6 +124,10 @@ def extract(report, gid, stage, status, seconds, error):
                          pool=POOLS[int(b > 0)], step=abs(b), potential_V=v, inside=inside,
                          recorded_initial_V=w.get("baseline_potential_V_vs_Fc"),
                          four_status=p.get("status"), minimum_consistent=p.get("minimum_consistent"),
+                         four_needs_review=p.get("needs_review"),
+                         four_quality_flags=",".join(p.get("quality", {}).get("flags", [])),
+                         four_review_status=p.get("functional_review", {}).get("status"),
+                         four_review_change_eV=p.get("functional_review", {}).get("change_eV"),
                          raw_four_eV=p.get("four_point_sum_eV"),
                          four_eV=to_float(p["four_point_sum_eV"]) if valid else np.nan,
                          ox_eV=p.get("oxidized_distortion_eV"), red_eV=p.get("reduced_distortion_eV"),
@@ -147,6 +151,9 @@ def branches(waves, candidates, window=WINDOW):
         rows.append(dict(id=gid, pool=pool, electrons=n,
                          mean_V=np.mean([w.potential_V for w in used]) if n else np.nan,
                          capacity_mAh_g=capacity(mass[gid], n) if pd.notna(mass[gid]) else np.nan,
+                         review_reorganization=any(w.four_needs_review is True for w in used),
+                         reorganization_flags=",".join(sorted({flag for w in used
+                                                              for flag in w.four_quality_flags.split(",") if flag})),
                          max_four_eV=np.max([w.four_eV for w in used]) if n else np.nan,
                          max_outer_eV=np.max([w.outer_eV for w in used]) if n else np.nan))
     return pd.DataFrame(rows).merge(candidates, on="id", validate="many_to_one")
