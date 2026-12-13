@@ -1,5 +1,8 @@
 """DFT single points and matched-reference bookkeeping."""
+from copy import copy
+from functools import wraps
 import gc
+import importlib
 from pathlib import Path
 import sys
 
@@ -27,6 +30,32 @@ def def2_cores(atoms, basis):
         else:
             raise ValueError(f"No supported def2 basis and ECP combination for {symbol}")
     return cores
+
+
+def configure_smd_cds(solvent):
+    """Use proton numbers for the SMD cavity, dispersion and solvent structure term."""
+    if not solvent.mol.has_ecp():
+        return
+    module = importlib.import_module(type(solvent).__module__)
+    original = module.get_cds_legacy
+    solvent._rap_cds = True
+    if getattr(original, "_rap_cds", False):
+        return
+
+    # Both the energy and gradient drivers call this module function.
+    @wraps(original)
+    def cds(smdobj):
+        if not getattr(smdobj, "_rap_cds", False):
+            return original(smdobj)
+        from pyscf.data.elements import charge
+        local = copy(smdobj)
+        local.mol = copy(smdobj.mol)
+        numbers = np.array([charge(symbol) for symbol in smdobj.mol.elements], dtype=np.int32)
+        local.mol.atom_charges = lambda: numbers
+        return original(local)
+
+    cds._rap_cds = True
+    module.get_cds_legacy = cds
 
 
 def make_mf(atoms, charge, mult, settings=None, *, memory_mb=4000, threads=4, dft_module=None):
@@ -60,6 +89,8 @@ def make_mf(atoms, charge, mult, settings=None, *, memory_mb=4000, threads=4, df
     if settings.get("solvent"):
         mf = mf.SMD()
         mf.with_solvent.solvent = settings["solvent"]
+        if cores:
+            configure_smd_cds(mf.with_solvent)
         if "solvent_grid_order" in settings:
             mf.with_solvent.lebedev_order = settings["solvent_grid_order"]
     mf.conv_tol = settings["conv_tol"]
@@ -78,6 +109,8 @@ def electronic_checks(mf):
     checks = {"scf_converged": True, "s2": actual, "spin_error": error,
               "spin_ordering_verified": False}
     if isinstance(mf.mol.natm, int) and mf.mol.has_ecp():
+        if getattr(getattr(mf, "with_solvent", None), "_rap_cds", False):
+            checks["smd_cds_atomic_numbers"] = True
         checks["ecp_core_electrons"] = {
             mf.mol.atom_pure_symbol(i): mf.mol.atom_nelec_core(i)
             for i in range(mf.mol.natm) if mf.mol.atom_nelec_core(i)

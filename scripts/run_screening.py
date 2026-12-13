@@ -85,7 +85,8 @@ def refine_candidate(rows, args, property_report):
                 raise ValueError(f"{gid}/{state}: baseline differs from the active screening protocol")
             state_dir = directory / state
             cores = sp.def2_cores(read(seed), ACTIVE_SP["basis"])
-            if cores and record.get("qc", {}).get("ecp_core_electrons") != cores:
+            qc = record.get("qc", {})
+            if cores and (qc.get("ecp_core_electrons") != cores or not qc.get("smd_cds_atomic_numbers")):
                 corrected[delta] = sp.single_point(
                     seed, record["charge"], record["mult"], threads=args.threads,
                     memory_mb=args.memory_mb, out=state_dir / "baseline_ecp.json")

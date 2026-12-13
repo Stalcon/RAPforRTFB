@@ -62,6 +62,8 @@ def attach_frozen_slow(mf, reference_density, *, solvent='acetonitrile', order=4
                 matrix + slow_matrix)
 
     optical._get_vind = types.MethodType(potential, optical)
+    from .sp import configure_smd_cds
+    configure_smd_cds(optical)
     result = mf.SMD(optical)
     host_density = xp.asnumpy(reference_density) if on_gpu else reference_density
     result.frozen_slow_context = {

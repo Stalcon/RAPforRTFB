@@ -86,6 +86,8 @@ def archived_record(total, identity, charge, label):
 
 
 def run(args):
+    if args.dft_geometry and args.mode != "screening":
+        raise ValueError("--dft-geometry requires --mode screening")
     if args.benchmark is None:
         rows, archived, label = inputs(args.panel)
         hashes = input_hashes(PANEL)
@@ -181,6 +183,10 @@ def paired_screening(args, rows, requirements, hashes):
     fc = oxidized["e_smd_eV"] - neutral["e_smd_eV"]
     hashes.update(input_hashes(FC_SEEDS / "neutral.xyz", FC_SEEDS / "oxidized.xyz"))
     states = {"initial": {}, "refined": {}}
+    if args.dft_geometry:
+        from core.modeling.dft import optimize_state
+        from common import check_graph
+        states["dft"] = {}
     seeds, failures, limited = {}, {}, []
     for (gid, state), (smiles, charge) in requirements.items():
         if gid == "ferrocene":
@@ -197,6 +203,11 @@ def paired_screening(args, rows, requirements, hashes):
             for stage, records in states.items():
                 if stage == "refined":
                     xyz = refine_geometry(smiles, xyz, charge, mult, directory, args.threads)
+                elif stage == "dft":
+                    geometry = optimize_state(xyz, charge, mult, directory=directory / "dft_opt",
+                                              retry_step_limit=True, **limits)
+                    xyz = geometry["geometry"]
+                    check_graph(smiles, xyz)
                 record = single_point(xyz, charge, mult, out=directory / stage / "electronic.json", **limits)
                 require_compatible([record, neutral, oxidized])
                 records[gid, state] = record
@@ -217,6 +228,9 @@ def paired_screening(args, rows, requirements, hashes):
         results.append(result)
     paired = [r for r in results if r["initial_V"] is not None and r["refined_V"] is not None]
 
+    if args.dft_geometry:
+        paired = [r for r in paired if r["dft_V"] is not None]
+
     def statistics(stage, cohort):
         return summarize([dict(r, calc_V=r[stage + "_V"], error_V=r[stage + "_error_V"])
                           for r in cohort if r[stage + "_V"] is not None])
@@ -231,6 +245,19 @@ def paired_screening(args, rows, requirements, hashes):
                                       for (gid, state), rec in records.items()} for stage, records in states.items()},
               "results": results, "summary": {stage: statistics(stage, results) for stage in states},
               "matched": {stage: statistics(stage, paired) for stage in states}}
+    shifts = {r["id"]: r["local_exp_V"] - r["exp_V"] for r in rows if "local_exp_V" in r}
+    report["reference_audit"] = {
+        "fc_neutral_eV": neutral["e_smd_eV"],
+        "fc_oxidized_eV": oxidized["e_smd_eV"],
+        "local_minus_panel_V": shifts,
+        "by_event": {
+            event: {stage: statistics(stage, [r for r in results if r["event"] == event])["overall"]
+                    for stage in states}
+            for event in sorted({r["event"] for r in rows})
+        },
+        "state_qc": {stage: {f"{gid}:{state}": rec["qc"] for (gid, state), rec in records.items()}
+                     for stage, records in states.items()},
+    }
     if paired:
         report["absolute_error_improved"] = sum(abs(r["refined_error_V"]) < abs(r["initial_error_V"]) for r in paired)
         report["change_in_MAE_V"] = (report["matched"]["refined"]["overall"]["MAE_V"]
@@ -272,6 +299,8 @@ def plot_errors(rows, path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dft-geometry", action="store_true",
+                        help="Also optimize the refined geometries with DFT/SMD for comparison")
     parser.add_argument("--benchmark", type=Path, help="External MeCN benchmark JSON for screening mode.")
     parser.add_argument("--panel", choices=("primary", "bmepz"), default="primary")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening"), default="replay")
