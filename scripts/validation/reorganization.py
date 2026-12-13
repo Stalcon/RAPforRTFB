@@ -23,7 +23,17 @@ ROUNDING_TOLERANCE_EV = 0.00015
 
 def compare(args, row, hashes):
     from core.paths import safe_name
-    gid = safe_name(row["_id"])
+    gid = safe_name(row["ID_No"] if args.dataset_format == "zollner" else row["_id"])
+    if args.dataset_format == "zollner":
+        q_ox, _ = CHANNELS[args.channel]
+        reference = to_float(row[f"{args.channel.title()} Reorganisation Energy (eV)"])
+        if reference < 0:
+            raise ValueError("Negative reference reorganization energy")
+        report = {"status": "complete", "id": gid, "smiles": row["SMILES"],
+                  "mode": args.mode, "channel": args.channel, "reference_eV": reference,
+                  "input_hashes": hashes}
+        return screening_pairs(args, {"smiles": row["SMILES"]}, report,
+                               args.work_dir / gid / args.channel / "screening", q_ox)
     if to_float(row["groundState_charge"]) != 0:
         raise ValueError("this comparator requires a neutral D3TaLES ground state")
     q_ox, ion = CHANNELS[args.channel]
@@ -129,7 +139,8 @@ def screening_pairs(args, row, report, directory, q_ox):
         xyz[charge] = candidates[0]["geometry"]
         if charge and args.match_window is not None:
             xyz[charge], report["conformer_match"] = match_ion(xyz[0], candidates, args.match_window)
-    report["scope"] = "D3TaLES gas reference. Matched gas single points and separate equilibrium solution estimates."
+    source = "Zollner DS1" if args.dataset_format == "zollner" else "D3TaLES"
+    report["scope"] = f"{source} gas reference. Gas single points and separate equilibrium solution estimates."
     report["comparisons"] = {}
     report["failures"] = {}
     report["before_recovery"] = {}
@@ -251,6 +262,9 @@ def benchmark_changes(previous, reports):
 
 
 def run(args):
+    if args.dataset_format == "zollner" and (
+            args.mode != "screening" or not args.ids or args.dataset == D3TALES):
+        raise ValueError("Zollner requires --mode screening, --dataset and explicit --id values")
     if args.match_window is not None and (not math.isfinite(args.match_window) or args.match_window < 0):
         raise ValueError("--match-window requires a finite nonnegative energy in eV")
     if (args.baseline or args.recover_negative or args.check_scf or args.match_window is not None) and args.mode != "screening":
@@ -281,16 +295,16 @@ def run(args):
     with args.dataset.open(newline="", encoding="utf-8-sig") as stream:
         rows = {}
         for row in csv.DictReader(stream):
-            gid = row["_id"]
+            gid = row["ID_No"] if args.dataset_format == "zollner" else row["_id"]
             if gid in wanted:
                 if gid in rows:
-                    raise ValueError(f"Duplicate D3TaLES ID {gid}")
+                    raise ValueError(f"Duplicate dataset ID {gid}")
                 rows[gid] = row
     hashes = input_hashes(args.dataset)
     if previous:
         for old in previous:
             if old.get("input_hashes") and set(old["input_hashes"].values()) != set(hashes.values()):
-                raise ValueError("Baseline uses a different D3TaLES dataset")
+                raise ValueError("Baseline uses a different dataset")
     reports = []
     for index, gid in enumerate(ids, 1):
         print(f"{args.channel} {index}/{len(ids)} {gid}", flush=True)
@@ -306,7 +320,10 @@ def run(args):
                                         for stage in ("initial_gas", "refined_gas"))]
     metrics = {}
     for stage in ("initial_gas", "refined_gas"):
-        for component in ("four_point_sum_eV", "oxidized_distortion_eV", "reduced_distortion_eV"):
+        components = ["four_point_sum_eV"]
+        if args.dataset_format == "d3tales":
+            components.extend(("oxidized_distortion_eV", "reduced_distortion_eV"))
+        for component in components:
             metrics[f"{stage}_{component}"] = error_metrics(
                 [r["comparisons"][stage][component] for r in paired],
                 [r["reference_eV"] if component == "four_point_sum_eV" else r["reference_replay"][component]
@@ -327,6 +344,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refined", type=Path, default=ROOT / "calcs/shortlist-solvation")
+    parser.add_argument("--dataset-format", choices=("d3tales", "zollner"), default="d3tales")
     parser.add_argument("--dataset", type=Path, default=D3TALES)
     parser.add_argument("--baseline", type=Path, help="Repeat the IDs in an earlier screening report")
     parser.add_argument("--check-scf", action="store_true",
@@ -335,7 +353,7 @@ if __name__ == "__main__":
                         help="Match ion geometry to neutral within EV of the lowest UMA ion energy")
     parser.add_argument("--recover-negative", action="store_true",
                         help="Relax both charge states with DFT once for inconsistent pairs")
-    parser.add_argument("--id", dest="ids", action="append", help="Exact D3TaLES ID (default: benzene).")
+    parser.add_argument("--id", dest="ids", action="append", help="Exact dataset ID, repeatable.")
     parser.add_argument("--channel", choices=CHANNELS, default="hole")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening", "outer"), default="replay")
     parser.add_argument("--work-dir", type=Path, default=OUTPUT / "reorganization_states")
