@@ -85,5 +85,5 @@ if __name__ == "__main__":
     parser.add_argument("--benchmark", type=Path, default=REFERENCE_DATA / "hsu.json")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--work-dir", type=Path, default=OUTPUT / "outer")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "outer.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "outer/outer.json")
     raise SystemExit(run_report(parser, run))

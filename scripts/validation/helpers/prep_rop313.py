@@ -105,5 +105,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--csv", type=Path, default=ROOT / "data/redox_expr.csv")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "rop313_panel.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "redox/rop313/rop313_panel.json")
     raise SystemExit(run_report(parser, run))

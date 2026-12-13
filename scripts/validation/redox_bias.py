@@ -86,7 +86,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=OUTPUT / "functionals/pbe0_full.json")
-    parser.add_argument("--panel", type=Path, default=OUTPUT / "rop313_panel.json")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "redox_bias_cv.json")
+    parser.add_argument("--report", type=Path, default=OUTPUT / "redox/rop313/functionals/pbe0_full.json")
+    parser.add_argument("--panel", type=Path, default=OUTPUT / "redox/rop313/rop313_panel.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "redox/rop313/bias/redox_bias_cv.json")
     raise SystemExit(run_report(parser, run))

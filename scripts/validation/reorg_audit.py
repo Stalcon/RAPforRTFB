@@ -106,7 +106,7 @@ def run(args):
                     float(ref[channel.title() + " Reorganisation Energy (eV)"]) != r["reference"]):
                 raise ValueError(f"DS1 mismatch for {r['id']}")
         external = []
-        other = OUTPUT / "v3" / f"d3tales_{channel}_30.json"
+        other = OUTPUT / "inner/d3tales/v3" / f"d3tales_{channel}_30.json"
         if other.exists():
             external, _ = matched(json.loads(other.read_text()))
             files.append(other)
@@ -123,7 +123,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--directory", type=Path, default=OUTPUT / "zollner30")
+    parser.add_argument("--directory", type=Path, default=OUTPUT / "inner/zollner30")
     parser.add_argument("--csv", type=Path, default=REFERENCE_DATA / "DS1.csv")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "zollner30" / "audit.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "inner/zollner30" / "audit.json")
     raise SystemExit(run_report(parser, run))

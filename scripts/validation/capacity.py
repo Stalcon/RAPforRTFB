@@ -44,5 +44,5 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=OUTPUT / "capacity.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "capacity" / "capacity.json")
     raise SystemExit(run_report(parser, run))

@@ -280,8 +280,8 @@ def run(args):
     if (args.baseline or args.recover_negative or args.check_scf or args.match_window is not None) and args.mode != "screening":
         raise ValueError("Benchmark options require --mode screening")
     if args.mode == "outer":
-        if args.out == OUTPUT / "reorganization.json":
-            args.out = OUTPUT / "outer_audit.json"
+        if args.out == OUTPUT / "inner/d3tales/baseline/reorganization.json":
+            args.out = OUTPUT / "outer/outer_audit.json"
         return audit_outer(args.refined)
     previous = None
     if args.baseline:
@@ -295,8 +295,8 @@ def run(args):
         if not ids or missing:
             raise ValueError(f"Expected a nonempty baseline containing all IDs. Missing: {sorted(missing)}")
         previous = [available[gid] for gid in ids]
-        if args.out == OUTPUT / "reorganization.json":
-            args.out = OUTPUT / f"{args.baseline.stem}_retry.json"
+        if args.out == OUTPUT / "inner/d3tales/baseline/reorganization.json":
+            args.out = OUTPUT / "inner" / args.dataset_format / "retries" / f"{args.baseline.stem}_retry.json"
         if args.out.resolve() == args.baseline.resolve():
             raise ValueError("Choose an output separate from the baseline")
     else:
@@ -324,8 +324,8 @@ def run(args):
             reports.append({"id": gid, "status": "failed", "error": str(exc)})
     if args.mode != "screening" and len(ids) == 1:
         return reports[0]
-    if args.out == OUTPUT / "reorganization.json":
-        args.out = OUTPUT / f"reorganization_{args.mode}_{args.channel}.json"
+    if args.out == OUTPUT / "inner/d3tales/baseline/reorganization.json":
+        args.out = OUTPUT / "inner" / args.dataset_format / "baseline" / f"reorganization_{args.mode}_{args.channel}.json"
     paired = [r for r in reports if all(r.get("comparisons", {}).get(stage, {}).get("minimum_consistent")
                                         for stage in ("initial_gas", "refined_gas"))]
     metrics = {}
@@ -368,7 +368,7 @@ if __name__ == "__main__":
     parser.add_argument("--id", dest="ids", action="append", help="Exact dataset ID, repeatable.")
     parser.add_argument("--channel", choices=CHANNELS, default="hole")
     parser.add_argument("--mode", choices=("replay", "fresh", "screening", "outer"), default="replay")
-    parser.add_argument("--work-dir", type=Path, default=OUTPUT / "reorganization_states")
-    parser.add_argument("--out", type=Path, default=OUTPUT / "reorganization.json")
+    parser.add_argument("--work-dir", type=Path, default=OUTPUT / "inner/states")
+    parser.add_argument("--out", type=Path, default=OUTPUT / "inner/d3tales/baseline/reorganization.json")
     calculation_options(parser)
     raise SystemExit(run_report(parser, run))

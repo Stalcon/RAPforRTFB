@@ -73,7 +73,7 @@ def run(args):
         raise ValueError("Empty experimental benchmark")
     args.panel = safe_name(benchmark.get("name", args.benchmark.stem))
     if args.out is None:
-        args.out = OUTPUT / f"screening_{args.panel}.json"
+        args.out = OUTPUT / "redox" / args.panel / "screening" / f"screening_{args.panel}.json"
     hashes = {**benchmark.get("input_hashes", {}), **input_hashes(args.benchmark)}
     if args.ids:
         unknown = set(args.ids) - {row["id"] for row in rows}
@@ -299,7 +299,7 @@ if __name__ == "__main__":
                         help="Experimental benchmark JSON in acetonitrile vs Fc+/Fc.")
     parser.add_argument("--mode", choices=("screening",), default="screening", help=argparse.SUPPRESS)
     parser.add_argument("--id", dest="ids", action="append", help="Select an exact benchmark ID, repeatable.")
-    parser.add_argument("--work-dir", type=Path, default=OUTPUT / "redox_states")
+    parser.add_argument("--work-dir", type=Path, default=OUTPUT / "redox" / "states")
     parser.add_argument("--out", type=Path)
     calculation_options(parser)
     raise SystemExit(run_report(parser, run))
