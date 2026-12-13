@@ -1,0 +1,442 @@
+{
+  "doi": "10.1063/5.0102238",
+  "source": "https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/62a06bf9f85b595ec4019378/original/electron-transfer-of-functionalised-quinones-in-acetonitrile.pdf",
+  "method": "MDFT, acetonitrile, neutral to radical anion",
+  "figure_7_dielectrics": {
+    "eps_static": 31.6,
+    "eps_optical": 1.0
+  },
+  "compounds": [
+    {
+      "id": "BQ",
+      "name": "1,4-benzoquinone",
+      "smiles": "O=C1C=CC(=O)C=C1",
+      "page": 7,
+      "mdft_kJ_mol": [
+        86.8
+      ],
+      "origin": "text"
+    },
+    {
+      "id": "DQ",
+      "name": "duroquinone",
+      "smiles": "O=C1C(C)=C(C)C(=O)C(C)=C1C",
+      "page": 7,
+      "mdft_kJ_mol": [
+        74.0
+      ],
+      "origin": "text"
+    },
+    {
+      "id": "AQ",
+      "name": "9,10-anthraquinone",
+      "smiles": "O=C1c2ccccc2C(=O)c2ccccc21",
+      "page": 6,
+      "mdft_kJ_mol": [
+        66.8,
+        69.3
+      ],
+      "origin": "text"
+    },
+    {
+      "id": "A_ethyl",
+      "smiles": "CCC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        77.9
+      ]
+    },
+    {
+      "id": "B_ethyl",
+      "smiles": "CCC1=C(CC)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        72.6
+      ]
+    },
+    {
+      "id": "C_ethyl",
+      "smiles": "CCC1=CC(=O)C=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        71.8
+      ]
+    },
+    {
+      "id": "D_ethyl",
+      "smiles": "CCC1=CC(=O)C(CC)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        71.1
+      ]
+    },
+    {
+      "id": "E_ethyl",
+      "smiles": "CCC1=CC(=O)C(CC)=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.4
+      ]
+    },
+    {
+      "id": "F_ethyl",
+      "smiles": "CCC1=C(CC)C(=O)C(CC)=C(CC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        63.6
+      ]
+    },
+    {
+      "id": "A_methoxy",
+      "smiles": "COC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.1
+      ]
+    },
+    {
+      "id": "B_methoxy",
+      "smiles": "COC1=C(OC)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.6
+      ]
+    },
+    {
+      "id": "C_methoxy",
+      "smiles": "COC1=CC(=O)C=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.1
+      ]
+    },
+    {
+      "id": "D_methoxy",
+      "smiles": "COC1=CC(=O)C(OC)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.5
+      ]
+    },
+    {
+      "id": "E_methoxy",
+      "smiles": "COC1=CC(=O)C(OC)=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        70.0
+      ]
+    },
+    {
+      "id": "F_methoxy",
+      "smiles": "COC1=C(OC)C(=O)C(OC)=C(OC)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.6
+      ]
+    },
+    {
+      "id": "A_fluoro",
+      "smiles": "O=C1C=CC(=O)C(F)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        85.8
+      ]
+    },
+    {
+      "id": "B_fluoro",
+      "smiles": "O=C1C=CC(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        85.0
+      ]
+    },
+    {
+      "id": "C_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C(F)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.9
+      ]
+    },
+    {
+      "id": "D_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.4
+      ]
+    },
+    {
+      "id": "E_fluoro",
+      "smiles": "O=C1C=C(F)C(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.0
+      ]
+    },
+    {
+      "id": "F_fluoro",
+      "smiles": "O=C1C(F)=C(F)C(=O)C(F)=C1F",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.2
+      ]
+    },
+    {
+      "id": "A_chloro",
+      "smiles": "O=C1C=CC(=O)C(Cl)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.6
+      ]
+    },
+    {
+      "id": "B_chloro",
+      "smiles": "O=C1C=CC(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.4
+      ]
+    },
+    {
+      "id": "C_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C(Cl)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.3
+      ]
+    },
+    {
+      "id": "D_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        81.1
+      ]
+    },
+    {
+      "id": "E_chloro",
+      "smiles": "O=C1C=C(Cl)C(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.6
+      ]
+    },
+    {
+      "id": "F_chloro",
+      "smiles": "O=C1C(Cl)=C(Cl)C(=O)C(Cl)=C1Cl",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        76.8
+      ]
+    },
+    {
+      "id": "A_hydroxy",
+      "smiles": "O=C1C=CC(=O)C(O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        84.7
+      ]
+    },
+    {
+      "id": "B_hydroxy",
+      "smiles": "O=C1C=CC(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.6
+      ]
+    },
+    {
+      "id": "C_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C(O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.0
+      ]
+    },
+    {
+      "id": "D_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.6
+      ]
+    },
+    {
+      "id": "E_hydroxy",
+      "smiles": "O=C1C=C(O)C(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.7
+      ]
+    },
+    {
+      "id": "F_hydroxy",
+      "smiles": "O=C1C(O)=C(O)C(=O)C(O)=C1O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.2
+      ]
+    },
+    {
+      "id": "A_methyl",
+      "smiles": "CC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.2
+      ]
+    },
+    {
+      "id": "B_methyl",
+      "smiles": "CC1=C(C)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.0
+      ]
+    },
+    {
+      "id": "C_methyl",
+      "smiles": "CC1=CC(=O)C=C(C)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.4
+      ]
+    },
+    {
+      "id": "D_methyl",
+      "smiles": "CC1=CC(=O)C(C)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.1
+      ]
+    },
+    {
+      "id": "E_methyl",
+      "smiles": "CC1=CC(=O)C(C)=C(C)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        76.0
+      ]
+    },
+    {
+      "id": "A_thiol",
+      "smiles": "O=C1C=CC(=O)C(S)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        83.2
+      ]
+    },
+    {
+      "id": "B_thiol",
+      "smiles": "O=C1C=CC(=O)C(S)=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.3
+      ]
+    },
+    {
+      "id": "C_thiol",
+      "smiles": "O=C1C=C(S)C(=O)C(S)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.2
+      ]
+    },
+    {
+      "id": "D_thiol",
+      "smiles": "O=C1C=C(S)C(=O)C=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.4
+      ]
+    },
+    {
+      "id": "F_thiol",
+      "smiles": "O=C1C(S)=C(S)C(=O)C(S)=C1S",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        74.9
+      ]
+    },
+    {
+      "id": "A_carboxylic",
+      "smiles": "O=C1C=CC(=O)C(C(=O)O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.2
+      ]
+    },
+    {
+      "id": "B_carboxylic",
+      "smiles": "O=C(O)C1=C(C(=O)O)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.5
+      ]
+    },
+    {
+      "id": "C_carboxylic",
+      "smiles": "O=C1C=C(C(=O)O)C(=O)C(C(=O)O)=C1",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.2
+      ]
+    },
+    {
+      "id": "D_carboxylic",
+      "smiles": "O=C(O)C1=CC(=O)C(C(=O)O)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        73.0
+      ]
+    },
+    {
+      "id": "E_carboxylic",
+      "smiles": "O=C(O)C1=CC(=O)C(C(=O)O)=C(C(=O)O)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        67.0
+      ]
+    },
+    {
+      "id": "A_amino",
+      "smiles": "NC1=CC(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        82.4
+      ]
+    },
+    {
+      "id": "B_amino",
+      "smiles": "NC1=C(N)C(=O)C=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        80.6
+      ]
+    },
+    {
+      "id": "C_amino",
+      "smiles": "NC1=CC(=O)C=C(N)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        79.5
+      ]
+    },
+    {
+      "id": "D_amino",
+      "smiles": "NC1=CC(=O)C(N)=CC1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        78.6
+      ]
+    },
+    {
+      "id": "F_amino",
+      "smiles": "NC1=C(N)C(=O)C(N)=C(N)C1=O",
+      "origin": "figure_6",
+      "mdft_kJ_mol": [
+        75.4
+      ]
+    }
+  ]
+}
