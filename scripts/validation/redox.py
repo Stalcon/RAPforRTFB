@@ -86,6 +86,8 @@ def archived_record(total, identity, charge, label):
 
 
 def run(args):
+    if getattr(args, "compare_functional", None) and args.mode != "screening":
+        raise ValueError("--compare-functional requires --mode screening")
     if args.dft_geometry and args.mode != "screening":
         raise ValueError("--dft-geometry requires --mode screening")
     if args.benchmark is None:
@@ -258,6 +260,13 @@ def paired_screening(args, rows, requirements, hashes):
         "state_qc": {stage: {f"{gid}:{state}": rec["qc"] for (gid, state), rec in records.items()}
                      for stage, records in states.items()},
     }
+    if getattr(args, "compare_functional", None):
+        stage = "dft" if args.dft_geometry else "refined"
+        comparison = compare_functionals(args.compare_functional, results, stage, states[stage],
+                                         neutral, oxidized, root / "functionals" / stage, limits)
+        report["functional_comparison"] = comparison
+        if comparison["failures"] or comparison["matched_endpoints"] != len(results):
+            report["status"] = "incomplete"
     if paired:
         report["absolute_error_improved"] = sum(abs(r["refined_error_V"]) < abs(r["initial_error_V"]) for r in paired)
         report["change_in_MAE_V"] = (report["matched"]["refined"]["overall"]["MAE_V"]
@@ -266,6 +275,63 @@ def paired_screening(args, rows, requirements, hashes):
         atomic_write_json(args.out, report)
         plot_errors(paired, args.out)
     return report
+
+
+def compare_functionals(functionals, rows, stage, states, neutral, oxidized, root, limits):
+    """Change only the single-point functional on the same geometries and spins."""
+    from core.modeling.sp import single_point
+    from core.properties.context import require_compatible
+    from core.protocol import ACTIVE_SP
+
+    baseline = ACTIVE_SP["xc"]
+    methods = list(dict.fromkeys([baseline, *functionals]))
+    references, failures, hashes = {}, {}, {}
+    results = [{k: row[k] for k in ("id", "event", "exp_V")} for row in rows]
+    for xc in methods:
+        records = {}
+        hashes[xc] = {}
+        inputs = {("ferrocene", "neutral"): neutral, ("ferrocene", "oxidized"): oxidized}
+        for (gid, state), source in {**inputs, **states}.items():
+            try:
+                record = source
+                if xc != baseline:
+                    print(f"Single point {xc} {gid} {state}", flush=True)
+                    record = single_point(source["geometry"], source["charge"], source["mult"],
+                                          settings={"xc": xc}, retry_scf=True,
+                                          out=root / xc / gid / (state + ".json"), **limits)
+                if record["method"]["xc"] != xc:
+                    raise ValueError("unexpected functional")
+                records[gid, state] = record
+                hashes[xc][f"{gid}:{state}"] = record["record_hash"]
+            except Exception as exc:
+                failures[f"{xc}:{gid}:{state}"] = str(exc)
+                print(f"{xc} failed for {gid} {state}: {exc}", flush=True)
+                if gid == "ferrocene":
+                    break
+        if not inputs.keys() <= records.keys():
+            continue
+        require_compatible(list(records.values()))
+        fc = records["ferrocene", "oxidized"]["e_smd_eV"] - records["ferrocene", "neutral"]["e_smd_eV"]
+        references[xc] = fc
+        for row in results:
+            gid, high, low = endpoints(row)
+            if (gid, high) in records and (gid, low) in records:
+                value = records[gid, high]["e_smd_eV"] - records[gid, low]["e_smd_eV"] - fc
+                row[xc] = {"calc_V": value, "error_V": value - row["exp_V"]}
+
+    matched = [r for r in results if all(xc in r for xc in methods)]
+    metrics = {}
+    for xc in methods:
+        stats = scores([dict(r, **r[xc]) for r in matched])
+        if len(matched) > 1:
+            # Removing the mean error cancels any common reference offset.
+            stats["centered_MAE_V"] = sum(abs(r[xc]["error_V"] - stats["bias_V"])
+                                          for r in matched) / len(matched)
+        metrics[xc] = stats
+        print(f"{xc} on {stage} geometries: {stats}", flush=True)
+    return {"geometry_stage": stage, "baseline": baseline, "reference_eV": references,
+            "matched_endpoints": len(matched), "matched_metrics": metrics,
+            "results": results, "state_hashes": hashes, "failures": failures}
 
 
 def plot_errors(rows, path):
@@ -299,6 +365,9 @@ def plot_errors(rows, path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compare-functional", action="append", choices=("pbe0", "b3lyp"),
+                        help="Compare single points against the baseline on DFT geometries "
+                             "if requested, otherwise refined geometries. Repeatable.")
     parser.add_argument("--dft-geometry", action="store_true",
                         help="Also optimize the refined geometries with DFT/SMD for comparison")
     parser.add_argument("--benchmark", type=Path, help="External MeCN benchmark JSON for screening mode.")
